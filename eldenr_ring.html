@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lore e Historia | La Gracia Perdida</title>
+    
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-643C6E8NYQ"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-643C6E8NYQ');
+    </script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;800&family=Cormorant+Garamond:wght@400;600&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-deep: #050505;
+            --bg-panel: #0e0e0e;
+            --gold-main: #c9a959;
+            --gold-glow: #ffeebb;
+            --gold-dim: #5c4d26;
+            --text-main: #e0e0e0;
+            --text-bright: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            background-image: radial-gradient(circle at 50% 0%, #1a1a0a 0%, #050505 60%);
+            background-attachment: fixed;
+            color: var(--text-main);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 19px;
+            overflow-x: hidden;
+        }
+
+        .back-link {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            color: var(--gold-main);
+            text-decoration: none;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            padding: 10px 20px;
+            border: 1px solid var(--gold-main);
+            border-radius: 4px;
+            background: rgba(0, 0, 0, 0.7);
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+
+        .back-link:hover {
+            background: var(--gold-main);
+            color: #000;
+        }
+
+        main {
+            max-width: 900px;
+            margin: 100px auto 50px;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--gold-main);
+            font-family: 'Cinzel', serif;
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 0 0 20px rgba(201, 169, 89, 0.3);
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #888;
+            font-style: italic;
+            margin-bottom: 50px;
+            font-size: 1.1rem;
+        }
+
+        article {
+            margin-bottom: 60px;
+            border-left: 3px solid var(--gold-main);
+            padding-left: 20px;
+            background: rgba(10, 10, 10, 0.5);
+            padding: 30px;
+            border-radius: 4px;
+        }
+
+        article h2 {
+            color: #fff;
+            font-family: 'Cinzel', serif;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--gold-main);
+        }
+
+        article p {
+            line-height: 1.8;
+            margin-bottom: 15px;
+            color: var(--text-main);
+        }
+
+        article strong {
+            color: var(--gold-main);
+            font-weight: 600;
+        }
+
+        .dlc-section {
+            background: #111;
+            padding: 30px;
+            border: 1px solid var(--gold-main);
+            text-align: center;
+            border-radius: 4px;
+            margin-top: 40px;
+        }
+
+        .dlc-section h2 {
+            color: var(--gold-main);
+            font-family: 'Cinzel', serif;
+            margin-bottom: 20px;
+        }
+
+        .dlc-button {
+            display: inline-block;
+            background-color: var(--gold-main);
+            color: black;
+            padding: 15px 30px;
+            text-decoration: none;
+            font-weight: bold;
+            font-family: 'Cinzel', serif;
+            border-radius: 4px;
+            transition: all 0.3s;
+            margin-top: 20px;
+        }
+
+        .dlc-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(201, 169, 89, 0.5);
+        }
+
+        .return-link {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 1px solid #333;
+        }
+
+        .return-link a {
+            color: #888;
+            text-decoration: none;
+            border-bottom: 1px solid #888;
+            transition: color 0.3s;
+        }
+
+        .return-link a:hover {
+            color: var(--gold-main);
+            border-bottom-color: var(--gold-main);
+        }
+
+        @media (max-width: 768px) {
+            main {
+                margin: 80px auto 50px;
+                padding: 15px;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            article {
+                padding: 20px;
+            }
+
+            .back-link {
+                position: relative;
+                top: 0;
+                left: 0;
+                margin-bottom: 20px;
+                display: inline-block;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <a href="index.html" class="back-link">← Volver al Inicio</a>
+
+    <main>
+
+        <h1>CRÓNICAS DE LAS TIERRAS INTERMEDIAS</h1>
+        <p class="subtitle">"Lo que ocurrió mucho antes de que la Gracia nos fuera devuelta."</p>
+
+        <article>
+            <h2>I. La Era del Árbol Áureo</h2>
+            <p>
+                Hace eones, la <strong>Voluntad Mayor</strong>, una entidad cósmica exterior, envió una estrella dorada a las Tierras Intermedias. Esa estrella se convertiría en el <strong>Círculo de Elden</strong> (Elden Ring), la fuente que dicta las leyes de la realidad.
+            </p>
+            <p>
+                La Reina <strong>Márika la Eterna</strong> fue elegida como recipiente del Círculo. En su deseo de un mundo sin fin, Márika extrajo la <strong>Runa de la Muerte</strong> del Círculo, eliminando la muerte natural del mundo. Así nació la "Orden Dorada", una era de inmortalidad y prosperidad bajo la luz del gran Árbol Áureo.
+            </p>
+        </article>
+
+        <article>
+            <h2>II. La Noche de los Cuchillos Negros</h2>
+            <p>
+                La perfección de la Orden Dorada se rompió en una noche de invierno. Un grupo de asesinas numen robaron un fragmento de la Runa de la Muerte.
+            </p>
+            <p>
+                En un ritual oscuro, asesinaron a <strong>Godwyn el Dorado</strong>, el hijo predilecto de Márika. Fue la primera vez que un semidiós moría. Este evento llevó a la Reina Márika al borde de la locura, cuestionando los dogmas de la Voluntad Mayor y desencadenando el fin de la paz.
+            </p>
+        </article>
+
+        <article>
+            <h2>III. La Devastación (The Shattering)</h2>
+            <p>
+                Márika alzó su martillo y destruyó el Círculo de Elden, esparciendo sus fragmentos (Grandes Runas) por el mundo. Sus hijos, los semidioses, reclamaron estos fragmentos. La fuerza corruptora de las runas les otorgó poder, pero también envenenó sus mentes.
+            </p>
+            <p>
+                Estalló una guerra total. Los dos semidioses más fuertes quedaron en un punto muerto: el <strong>General Radahn</strong>, conquistador de las estrellas, y <strong>Malenia, la Espada de Miquella</strong>. Su batalla final en Caelid no tuvo vencedor, solo dejó un continente podrido por la Putrefacción Roja.
+            </p>
+        </article>
+
+        <article>
+            <h2>IV. El Retorno de los Sinluz</h2>
+            <p>
+                Sin un señor que gobierne, la Voluntad Mayor ha extendido su gracia a aquellos que fueron exiliados antaño: los <strong>Sinluz</strong> (Tarnished). Tú eres uno de ellos.
+            </p>
+            <p>
+                Tu misión es viajar a las Tierras Intermedias, cruzar el mar de niebla, derrotar a los semidioses caídos para reclamar sus Grandes Runas y restaurar el Círculo de Elden. Solo entonces podrás sentarte en el trono como el nuevo Señor del Círculo.
+            </p>
+        </article>
+
+        <article class="dlc-section">
+            <h2>V. La Sombra del Árbol (DLC)</h2>
+            <p>
+                Pero hay una historia que la Orden Dorada ocultó. <strong>Miquella el Inquisidor</strong> ha viajado a las Tierras de las Sombras, siguiendo los pasos de su madre Márika. Allí aguarda Messmer el Empalador y secretos que podrían cambiar nuestra comprensión del mundo.
+            </p>
+            <a href="https://www.instant-gaming.com/es/13652-comprar-elden-ring-shadow-of-the-erdtree-pc-juego-steam-europe/?igr=gamer-2b6d645" target="_blank" class="dlc-button">DESCUBRIR LA VERDAD (COMPRAR DLC)</a>
+        </article>
+
+        <div class="return-link">
+            <a href="index.html">← Volver al Inicio</a>
+        </div>
+
+    </main>
+
+</body>
+</html>
+

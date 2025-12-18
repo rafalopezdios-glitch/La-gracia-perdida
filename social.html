@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Social | La Gracia Perdida</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;800&family=Cormorant+Garamond:wght@400;600&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-deep: #050505;
+            --bg-panel: #0e0e0e;
+            --gold-main: #c9a959;
+            --gold-dim: #5c4d26;
+            --text-main: #e0e0e0;
+            --text-bright: #ffffff;
+            --danger: #9e1a1a;
+            --youtube: #ff0000;
+            --msg-bg: #0a0a0a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            background-image: radial-gradient(circle at 50% 0%, #1a1a0a 0%, #050505 60%);
+            color: var(--text-main);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 19px;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 40px;
+        }
+
+        h1, h2 {
+            font-family: 'Cinzel', serif;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--gold-main);
+        }
+
+        h1 {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin: 20px 0;
+            padding: 12px 24px;
+            background: var(--gold-main);
+            color: #000;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 4px;
+            transition: 0.3s;
+        }
+
+        .back-link:hover {
+            transform: scale(1.05);
+        }
+
+        section {
+            padding: 60px 0;
+            border-bottom: 1px solid #1a1a1a;
+        }
+
+        .section-header {
+            margin-bottom: 40px;
+            border-left: 4px solid var(--gold-main);
+            padding-left: 20px;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+        }
+
+        .community-container {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 50px;
+        }
+
+        .post-form {
+            background: var(--bg-panel);
+            padding: 30px;
+            border: 1px solid #333;
+            border-radius: 8px;
+            height: fit-content;
+        }
+
+        .post-form h3 {
+            color: var(--gold-main);
+            margin-bottom: 20px;
+        }
+
+        .post-form input,
+        .post-form textarea {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 15px;
+            background: #000;
+            border: 1px solid #333;
+            color: #fff;
+            font-family: 'Inter';
+        }
+
+        .post-form button {
+            width: 100%;
+            padding: 15px;
+            background: var(--gold-main);
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+
+        .message-board {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-height: 800px;
+            overflow-y: auto;
+        }
+
+        .msg-card {
+            background: var(--msg-bg);
+            padding: 20px;
+            border-left: 3px solid var(--gold-dim);
+            animation: fadeIn 0.5s;
+            position: relative;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* BUSCADOR */
+        .search-container {
+            max-width: 600px;
+            margin: 0 auto 40px;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 15px 50px 15px 20px;
+            background: var(--bg-panel);
+            border: 2px solid var(--gold-dim);
+            border-radius: 8px;
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--gold-main);
+            box-shadow: 0 0 10px rgba(201, 169, 89, 0.3);
+        }
+
+        .search-input::placeholder {
+            color: #666;
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gold-main);
+            font-size: 1.2rem;
+        }
+
+        .search-results {
+            text-align: center;
+            color: #888;
+            margin-top: 20px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .msg-card.hidden {
+            display: none;
+        }
+
+        @media (max-width: 900px) {
+            .community-container {
+                grid-template-columns: 1fr;
+            }
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="back-link">← Volver al Inicio</a>
+        
+        <h1>La Mesa Redonda</h1>
+        <p style="text-align: center; color: #888; margin-bottom: 40px;">Comunidad de Sinluzes</p>
+
+        <div class="search-container">
+            <input type="text" id="searchInput" class="search-input" placeholder="🔍 Buscar en mensajes..." onkeyup="filterMessages(this.value)">
+            <i class="fas fa-search search-icon"></i>
+            <div id="searchResults" class="search-results"></div>
+        </div>
+
+        <section id="comunidad">
+            <div class="section-header">
+                <h2>La Mesa Redonda (Comunidad)</h2>
+            </div>
+            <div class="community-container">
+                <div class="post-form">
+                    <h3>Dejar un Mensaje</h3>
+                    <input type="text" id="username" placeholder="Tu Nombre (Sinluz)">
+                    <textarea id="userMsg" rows="5" placeholder="Escribe tu pregunta o consejo..."></textarea>
+                    <button onclick="addPost()">Publicar Mensaje</button>
+                </div>
+                <div class="message-board" id="messageBoard"></div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // --- SISTEMA DE COMUNIDAD ---
+        let posts = JSON.parse(localStorage.getItem('eldenPosts')) || [
+            { id: 1, user: 'Melina', msg: '¡Bienvenidos a la Mesa Redonda! Dejad vuestras dudas aquí.', date: 'Hoy', replies: [] }
+        ];
+
+        function renderPosts() {
+            const board = document.getElementById('messageBoard');
+            board.innerHTML = '';
+            posts.forEach(post => {
+                let repliesHtml = '';
+                post.replies.forEach(r => { repliesHtml += `<div style="background:#111; padding:10px; margin-top:5px; color:#aaa;"><strong>${r.user}:</strong> ${r.msg}</div>`; });
+                const div = document.createElement('div');
+                div.className = 'msg-card';
+                div.setAttribute('data-user', post.user.toLowerCase());
+                div.setAttribute('data-msg', post.msg.toLowerCase());
+                div.innerHTML = `
+                    <div style="display:flex; justify-content:space-between; margin-bottom:5px; color:#666;">
+                        <span style="color:var(--gold-main); font-weight:bold;">${post.user}</span>
+                        <span>${post.date}</span>
+                    </div>
+                    <div style="margin-bottom:10px; color:#ddd;">${post.msg}</div>
+                    <button style="background:none; border:1px solid #444; color:#888; cursor:pointer;" onclick="addReply(${post.id})">Responder</button>
+                    <div style="margin-top:10px; padding-left:15px; border-left:1px solid #333;">${repliesHtml}</div>
+                `;
+                board.prepend(div);
+            });
+        }
+
+        function addPost() {
+            const user = document.getElementById('username').value || 'Sinluz Anónimo';
+            const msg = document.getElementById('userMsg').value;
+            if (!msg) return;
+            posts.push({ id: Date.now(), user, msg, date: new Date().toLocaleDateString(), replies: [] });
+            localStorage.setItem('eldenPosts', JSON.stringify(posts));
+            renderPosts();
+            document.getElementById('userMsg').value = '';
+        }
+
+        function addReply(postId) {
+            const replyMsg = prompt("Tu respuesta:");
+            if (!replyMsg) return;
+            const post = posts.find(p => p.id === postId);
+            if (post) {
+                post.replies.push({ user: 'Otro Sinluz', msg: replyMsg });
+                localStorage.setItem('eldenPosts', JSON.stringify(posts));
+                renderPosts();
+            }
+        }
+
+        // BUSCADOR
+        function filterMessages(searchText) {
+            const search = searchText.toLowerCase().trim();
+            const allCards = document.querySelectorAll('.msg-card');
+            const resultsDiv = document.getElementById('searchResults');
+            let visibleCount = 0;
+
+            allCards.forEach(card => {
+                const user = card.getAttribute('data-user') || '';
+                const msg = card.getAttribute('data-msg') || '';
+                
+                const matches = user.includes(search) || msg.includes(search);
+                
+                if (matches || search === '') {
+                    card.classList.remove('hidden');
+                    visibleCount++;
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+
+            // Mostrar resultados
+            if (search === '') {
+                resultsDiv.textContent = '';
+            } else {
+                resultsDiv.textContent = visibleCount > 0 
+                    ? `${visibleCount} mensaje${visibleCount !== 1 ? 's' : ''} encontrado${visibleCount !== 1 ? 's' : ''}`
+                    : 'No se encontraron mensajes';
+            }
+        }
+
+        // INIT
+        renderPosts();
+    </script>
+</body>
+</html>
+

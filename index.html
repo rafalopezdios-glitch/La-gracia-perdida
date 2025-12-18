@@ -1004,43 +1004,43 @@
 
         <div class="nav-group">
             <h4>Progreso</h4>
-            <a href="#runas" onclick="toggleMenu()">Grandes Runas</a>
-            <a href="#builds" onclick="toggleMenu()">Builds Meta (OP)</a>
-            <a href="#jefes" onclick="toggleMenu()">Jefes (Bosses)</a>
-            <a href="#checklist" onclick="toggleMenu()"> Checklist</a>
+            <a href="progreso.html#runas" onclick="toggleMenu()">Grandes Runas</a>
+            <a href="progreso.html#builds" onclick="toggleMenu()">Builds Meta (OP)</a>
+            <a href="progreso.html#jefes" onclick="toggleMenu()">Jefes (Bosses)</a>
+            <a href="progreso.html#checklist" onclick="toggleMenu()">Checklist</a>
         </div>
 
         <div class="nav-group">
             <h4>Personaje</h4>
-            <a href="#clases" onclick="toggleMenu()">Clases Iniciales</a>
-            <a href="#viales" onclick="toggleMenu()">Médika Milagrosa</a>
-            <a href="#talismanes" onclick="toggleMenu()">Talismanes</a>
+            <a href="personaje.html#clases" onclick="toggleMenu()">Clases Iniciales</a>
+            <a href="personaje.html#viales" onclick="toggleMenu()">Médika Milagrosa</a>
+            <a href="personaje.html#talismanes" onclick="toggleMenu()">Talismanes</a>
         </div>
 
         <div class="nav-group">
             <h4>Combate</h4>
-            <a href="#armas" onclick="toggleMenu()">Armas Meta</a>
-            <a href="#magia" onclick="toggleMenu()">Magia y Cenizas</a>
-            <a href="#espiritus" onclick="toggleMenu()">Invocaciones</a>
+            <a href="combate.html#armas" onclick="toggleMenu()">Armas Meta</a>
+            <a href="combate.html#magia" onclick="toggleMenu()">Magia y Cenizas</a>
+            <a href="combate.html#espiritus" onclick="toggleMenu()">Invocaciones</a>
         </div>
 
         <div class="nav-group">
             <h4>Exploración</h4>
-            <a href="#piedras" onclick="toggleMenu()">Esferas (Piedras)</a>
-            <a href="#cuevas" onclick="toggleMenu()">Cuevas Secretas</a>
-            <a href="#maps" onclick="toggleMenu()">Mapa</a>
+            <a href="exploracion.html#piedras" onclick="toggleMenu()">Esferas (Piedras)</a>
+            <a href="exploracion.html#cuevas" onclick="toggleMenu()">Cuevas Secretas</a>
+            <a href="exploracion.html#mapa" onclick="toggleMenu()">Mapa</a>
         </div>
 
         <div class="nav-group">
             <h4>Historia</h4>
-            <a href="#npcs" onclick="toggleMenu()">Personajes</a>
-            <a href="#items" onclick="toggleMenu()">Objetos Clave</a>
-            <a href="#endings" onclick="toggleMenu()">Finales</a>
+            <a href="historia.html#npcs" onclick="toggleMenu()">Personajes</a>
+            <a href="historia.html#items" onclick="toggleMenu()">Objetos Clave</a>
+            <a href="historia.html#endings" onclick="toggleMenu()">Finales</a>
         </div>
 
         <div class="nav-group">
             <h4>Social</h4>
-            <a href="#comunidad" onclick="toggleMenu()">Mesa Redonda</a>
+            <a href="social.html#comunidad" onclick="toggleMenu()">Mesa Redonda</a>
         </div>
     </aside>
 
@@ -1079,6 +1079,29 @@
 
     <main class="container" id="mainContent">
 
+        <!-- SECCIÓN DE HISTORIA -->
+        <section id="historia-intro" style="padding: 60px 0; border-bottom: 2px solid var(--gold-dim); background: linear-gradient(135deg, rgba(201, 169, 89, 0.05) 0%, rgba(5, 5, 5, 0.95) 100%);">
+            <div class="section-header">
+                <h2 class="cinzel" style="color: var(--gold-main); font-size: 2.5rem; margin-bottom: 20px;">LA FRACTURA DEL MUNDO</h2>
+            </div>
+            <div style="max-width: 900px; margin: 0 auto; line-height: 1.8; font-size: 1.1rem;">
+                <p style="margin-bottom: 20px; color: var(--text-main);">
+                    En las <strong>Tierras Intermedias</strong>, gobernadas por la Reina <strong>Márika la Eterna</strong>, el <strong>Círculo de Elden</strong> ha sido destruido.
+                </p>
+                <p style="margin-bottom: 20px; color: var(--text-main);">
+                    Los descendientes de Márika, todos semidioses, reclamaron los fragmentos del Círculo conocidos como <strong>Grandes Runas</strong>. La locura de su nueva fuerza provocó una guerra: <strong>La Devastación</strong>. Una guerra que supuso el abandono de la Voluntad Mayor.
+                </p>
+                <p style="margin-bottom: 30px; color: var(--text-main);">
+                    Ahora, la gracia que nos fue negada vuelve para guiar a los <strong>Sinluz</strong>. Debes cruzar la niebla, reclamar el poder de los semidioses y convertirte en el <strong>Señor del Círculo</strong>.
+                </p>
+                <div style="text-align: center; margin-top: 40px;">
+                    <a href="eldenr_ring.html" style="display: inline-block; background: var(--gold-main); color: #000; padding: 15px 40px; text-decoration: none; font-weight: bold; font-family: 'Cinzel', serif; border-radius: 4px; transition: all 0.3s; box-shadow: 0 4px 15px rgba(201, 169, 89, 0.3);" onmouseover="this.style.transform='scale(1.05)'; this.style.boxShadow='0 6px 20px rgba(201, 169, 89, 0.5)';" onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='0 4px 15px rgba(201, 169, 89, 0.3)';">
+                        📖 LEER MÁS
+                    </a>
+                </div>
+            </div>
+        </section>
+
         <section id="runas">
             <div class="section-header">
                 <h2>Las 7 Grandes Runas</h2>
@@ -1086,20 +1109,8 @@
             <div class="grid" id="runes-grid"></div>
         </section>
 
-        <section id="clases">
-            <div class="section-header">
-                <h2>Origen: Clases Iniciales</h2>
-            </div>
-            <div class="grid" id="classes-grid"></div>
-        </section>
-
-        <section id="viales">
-            <div class="section-header">
-                <h2>La Médika Milagrosa</h2>
-            </div>
-            <div class="grid" id="tears-grid"></div>
-        </section>
-
+        <!-- === MOVIDO A exploracion.html === -->
+        <!--
         <section id="piedras">
             <div class="section-header">
                 <h2>Esferas de Minero</h2>
@@ -1108,78 +1119,13 @@
             <div class="grid" id="stones-grid"></div>
         </section>
 
-        <section id="talismanes">
-            <div class="section-header">
-                <h2>Talismanes Legendarios</h2>
-            </div>
-            <div class="grid" id="talismans-grid"></div>
-        </section>
-
-        <section id="espiritus">
-            <div class="section-header">
-                <h2>Cenizas de Invocación</h2>
-            </div>
-            <div class="grid" id="spirits-grid"></div>
-        </section>
-
-        <section id="armas">
-            <div class="section-header">
-                <h2>Arsenal Legendario</h2>
-            </div>
-            <div class="grid" id="weapons-preview"></div>
-            <div class="view-all-btn" onclick="toggleArsenal(true)">
-                <i class="fas fa-dungeon"></i> ABRIR BIBLIOTECA DE ARMAS (VER TODAS)
-            </div>
-        </section>
-
-        <section id="magia">
-            <div class="section-header">
-                <h2>Magia y Cenizas</h2>
-            </div>
-            <div class="grid" id="magic-grid"></div>
-        </section>
-
-        <section id="jefes">
-            <div class="section-header">
-                <h2>Semidioses y Leyendas</h2>
-            </div>
-            <div class="grid" id="bosses-grid"></div>
-        </section>
-
         <section id="cuevas">
             <div class="section-header">
                 <h2>Cuevas y Secretos</h2>
             </div>
             <div class="grid" id="caves-grid"></div>
         </section>
-
-        <section id="npcs" class="fade-in">
-            <div class="section-header">
-                <h2 class="cinzel">NPCs y Quests</h2>
-            </div>
-            <div class="grid" id="npcs-grid"></div>
-        </section>
-
-        <section id="items" class="fade-in">
-            <div class="section-header">
-                <h2 class="cinzel">Objetos Vitales</h2>
-            </div>
-            <div class="grid" id="items-grid"></div>
-        </section>
-
-        <section id="maps" class="fade-in">
-            <div class="section-header">
-                <h2 class="cinzel">Cartografía</h2>
-            </div>
-            <div class="grid" id="maps-grid"></div>
-        </section>
-
-        <section id="endings" class="fade-in">
-            <div class="section-header">
-                <h2 class="cinzel">Destinos (Finales)</h2>
-            </div>
-            <div class="grid" id="endings-grid"></div>
-        </section>
+        -->
 
         <a href="#" onclick="toggleDLC(true)" style="color:#ffcc00; border:1px solid #ffcc00;">★ SHADOW OF THE
             ERDTREE</a>
@@ -1205,36 +1151,6 @@
             <div class="grid" id="dlc-page-grid"></div>
         </div>
 
-        <section id="builds">
-            <div class="section-header">
-                <h2>Builds Meta (OP)</h2>
-            </div>
-            <div class="grid" id="builds-grid"></div>
-        </section>
-
-        <section id="checklist">
-            <div class="section-header">
-                <h2>Checklist de Progreso</h2>
-            </div>
-            <p style="margin-bottom:30px; color:#aaa;">Marca lo que ya has completado. Se guardará automáticamente.</p>
-            <div class="checklist-grid" id="checklistContainer">
-            </div>
-        </section>
-
-        <section id="comunidad">
-            <div class="section-header">
-                <h2>La Mesa Redonda (Comunidad)</h2>
-            </div>
-            <div class="community-container">
-                <div class="post-form">
-                    <h3>Dejar un Mensaje</h3>
-                    <input type="text" id="username" placeholder="Tu Nombre (Sinluz)">
-                    <textarea id="userMsg" rows="5" placeholder="Escribe tu pregunta o consejo..."></textarea>
-                    <button onclick="addPost()">Publicar Mensaje</button>
-                </div>
-                <div class="message-board" id="messageBoard"></div>
-            </div>
-        </section>
 
     </main>
 
@@ -1343,11 +1259,14 @@
             img.parentElement.innerHTML += `<div class="fallback-card"><i class="fas ${icon}"></i></div>`;
         }
 
+        // === FUNCIÓN MOVIDA A combate.html ===
+        /*
         function toggleArsenal(show) {
             const page = document.getElementById('fullArsenalPage');
             if (show) { page.style.display = 'block'; document.body.style.overflow = 'hidden'; render('weapons', 'full-weapons-grid'); }
             else { page.style.display = 'none'; document.body.style.overflow = 'auto'; }
         }
+        */
 
         function filterWeapons(text) {
             const val = text.toLowerCase();
@@ -1359,52 +1278,7 @@
             });
         }
 
-        // --- SISTEMA DE COMUNIDAD ---
-        let posts = JSON.parse(localStorage.getItem('eldenPosts')) || [
-            { id: 1, user: 'Melina', msg: '¡Bienvenidos a la Mesa Redonda! Dejad vuestras dudas aquí.', date: 'Hoy', replies: [] }
-        ];
-
-        function renderPosts() {
-            const board = document.getElementById('messageBoard');
-            board.innerHTML = '';
-            posts.forEach(post => {
-                let repliesHtml = '';
-                post.replies.forEach(r => { repliesHtml += `<div style="background:#111; padding:10px; margin-top:5px; color:#aaa;"><strong>${r.user}:</strong> ${r.msg}</div>`; });
-                const div = document.createElement('div');
-                div.className = 'msg-card';
-                div.innerHTML = `
-                    <div style="display:flex; justify-content:space-between; margin-bottom:5px; color:#666;">
-                        <span style="color:var(--gold-main); font-weight:bold;">${post.user}</span>
-                        <span>${post.date}</span>
-                    </div>
-                    <div style="margin-bottom:10px; color:#ddd;">${post.msg}</div>
-                    <button style="background:none; border:1px solid #444; color:#888; cursor:pointer;" onclick="addReply(${post.id})">Responder</button>
-                    <div style="margin-top:10px; padding-left:15px; border-left:1px solid #333;">${repliesHtml}</div>
-                `;
-                board.prepend(div);
-            });
-        }
-
-        function addPost() {
-            const user = document.getElementById('username').value || 'Sinluz Anónimo';
-            const msg = document.getElementById('userMsg').value;
-            if (!msg) return;
-            posts.push({ id: Date.now(), user, msg, date: new Date().toLocaleDateString(), replies: [] });
-            localStorage.setItem('eldenPosts', JSON.stringify(posts));
-            renderPosts();
-            document.getElementById('userMsg').value = '';
-        }
-
-        function addReply(postId) {
-            const replyMsg = prompt("Tu respuesta:");
-            if (!replyMsg) return;
-            const post = posts.find(p => p.id === postId);
-            if (post) {
-                post.replies.push({ user: 'Otro Sinluz', msg: replyMsg });
-                localStorage.setItem('eldenPosts', JSON.stringify(posts));
-                renderPosts();
-            }
-        }
+        // --- SISTEMA DE COMUNIDAD MOVIDO A social.html ---
 
         // --- CHECKLIST ---
         const checkItems = [
@@ -1438,126 +1312,8 @@
 
         // --- BASE DE DATOS MASIVA (FOTOS JEFES ARREGLADAS IGN) ---
         const db = {
-            runes: [
-                {
-                    id: 'godrick',
-                    name: 'Gran Runa de Godrick',
-                    sub: 'La Mejor para Empezar',
-                    img: 'img/runa_godrick.jpg',
-                    stats: [{ l: 'Efecto', v: '+5 Todos los Stats' }, { l: 'Total', v: '+40 Niveles' }],
-                    guide: `
-                        <p>Al activarla con un Arco Rúnico, te da +5 en TODOS los atributos. Es brutal para el inicio del juego.</p>
-                        <br>
-                        <h4>📍 Dónde activarla (Torre Divina):</h4>
-                        <ul>
-                            <li>Torre Divina de Necrolimbo.</li>
-                            <li>Entra por la puerta principal del Castillo de Velo Tormenta y corre hacia el puente lleno de Golems gigantes (hacia el este).</li>
-                            <li>Usa el teletransportador al final del puente.</li>
-                        </ul>
-                    `,
-                    videoId: 'ID_VIDEO_AQUI'
-                },
-                {
-                    id: 'radahn',
-                    name: 'Gran Runa de Radahn',
-                    sub: 'Endgame Tank',
-                    img: 'img/runa_radahn.jpg',
-                    stats: [{ l: 'Vida', v: '+15%' }, { l: 'Stamina/PC', v: '+15%' }],
-                    guide: `
-                        <p>Perfecta para niveles altos donde +5 stats ya no importa tanto. Aumenta porcentualmente tu Vida, Aguante y Maná.</p>
-                        <br>
-                        <h4>📍 Dónde activarla:</h4>
-                        <ul>
-                            <li>Torre Divina de Caelid (al norte del pantano).</li>
-                            <li>Tienes que hacer parkour por las raíces y cornisas exteriores para subir. Cuidado con los soldados.</li>
-                        </ul>
-                    `,
-                    videoId: 'ID_VIDEO_AQUI'
-                },
-                {
-                    id: 'rykard',
-                    name: 'Gran Runa de Rykard',
-                    sub: 'Sustento Infinito',
-                    img: 'img/runa_rykard.jpg',
-                    stats: [{ l: 'Efecto', v: 'Robo de Vida' }, { l: 'Uso', v: 'Exploración' }],
-                    guide: `
-                        <p>Recuperas una gran cantidad de vida cada vez que matas a un enemigo. Te permite explorar mazmorras sin gastar viales.</p>
-                        <br>
-                        <h4>📍 Dónde activarla:</h4>
-                        <ul>
-                            <li>Torre Divina de Altus Oeste.</li>
-                            <li>Entra por la "Mina del Túnel Sellado" (donde conseguiste la Esfera de Minero 2) para salir por detrás hacia la torre.</li>
-                        </ul>
-                    `,
-                    videoId: 'ID_VIDEO_AQUI'
-                },
-                {
-                    id: 'morgott',
-                    name: 'Gran Runa de Morgott',
-                    sub: 'La Runa con Más Vida',
-                    img: 'img/runa_morgoptt.jpg',
-                    stats: [{ l: 'Vida Máxima', v: '+25%' }, { l: 'Uso', v: 'Jefes Difíciles' }],
-                    guide: `
-                        <p>Otorga el mayor aumento de vida del juego (más que la de Radahn). Es vital para no morir de un golpe contra Malenia o el jefe final.</p>
-                        <br>
-                        <h4>📍 Dónde activarla:</h4>
-                        <ul>
-                            <li>Torre Divina de Altus Este.</li>
-                            <li>Mismo camino que para ir al elevador de Rold (camino a los Picos de los Gigantes), pero toma el puente de la derecha. Te atacarán dos jefes (Mellizos).</li>
-                        </ul>
-                    `,
-                    videoId: 'ID_VIDEO_AQUI'
-                },
-                {
-                    id: 'malenia',
-                    name: 'Gran Runa de Malenia',
-                    sub: 'Riesgo / Recompensa',
-                    img: 'img/runa_malenia.jpg',
-                    stats: [{ l: 'Efecto', v: 'Recuperación' }, { l: 'Debuff', v: '-Curación Vial' }],
-                    guide: `
-                        <p>Funciona como Bloodborne: si te golpean, tienes unos segundos para devolver el golpe y recuperar la vida perdida. Pero tus frascos curan menos.</p>
-                        <br>
-                        <h4>📍 Dónde activarla:</h4>
-                        <ul>
-                            <li>Torre Divina Aislada (en medio del mar).</li>
-                            <li>Usa el teletransportador en el "Puente Divino" de Leyndell (donde está el Golem gigante) o desde la trampa del cofre en la Torre del Retorno.</li>
-                        </ul>
-                    `,
-                    videoId: 'ID_VIDEO_AQUI'
-                },
-                {
-                    id: 'mohg',
-                    name: 'Gran Runa de Mohg',
-                    sub: 'Buff para Invocaciones',
-                    img: 'img/runa_mohg.jpg',
-                    stats: [{ l: 'Efecto', v: 'Buff Espíritus' }, { l: 'Invasión', v: 'Mejorada' }],
-                    guide: `
-                        <p>Otorga una bendición de sangre a tus cenizas de invocación (o a los monstruos cercanos si invades). Cuando matan a alguien, te curas.</p>
-                        <br>
-                        <h4>📍 Dónde activarla:</h4>
-                        <ul>
-                            <li>Torre Divina de Altus Este (La misma que la de Morgott).</li>
-                        </ul>
-                    `,
-                    videoId: 'ID_VIDEO_AQUI'
-                },
-                {
-                    id: 'unborn',
-                    name: 'Runa de los Nonatos',
-                    sub: 'Renacer (Respec)',
-                    img: 'img/runa_renala.jpg',
-                    stats: [{ l: 'Uso', v: 'Cambiar Stats' }, { l: 'Item', v: 'Lágrima Larvaria' }],
-                    guide: `
-                        <p>No se puede equipar. Simplemente te permite hablar con Rennala para reasignar todos tus puntos de nivel y cambiar tu apariencia.</p>
-                        <br>
-                        <h4>📍 Ubicación:</h4>
-                        <ul>
-                            <li>Gran Biblioteca de Raya Lucaria (tras vencer a Rennala).</li>
-                        </ul>
-                    `,
-                    videoId: 'ID_VIDEO_AQUI'
-                }
-            ],
+            // === MOVIDO A personaje.html ===
+            /*
             classes: [
                 {
                     id: 'samurai',
@@ -1664,81 +1420,10 @@
                     videoId: 'ID_VIDEO_AQUI'
                 }
             ],
-            builds: [
-                {
-                    id: 'bleed',
-                    name: 'Samurái de Sangre',
-                    sub: 'Build Sangrado (Arcano)',
-                    img: 'https://eldenring.wiki.fextralife.com/file/Elden-Ring/white_mask_helm_elden_ring_wiki_guide_200px.png',
-                    stats: [{ l: 'Arma', v: 'Ríos de Sangre' }, { l: 'Stat', v: 'Arcano 50+' }],
-                    guide: `
-                        <p>La build más famosa y "rota" del juego. Derrite a los jefes provocando hemorragias constantes.</p>
-                        <br>
-                        <h4>🛠️ Equipamiento Clave:</h4>
-                        <ul>
-                            <li><strong>Arma:</strong> Ríos de Sangre (Mano Dcha) + Uchigatana Oculta (Mano Izq).</li>
-                            <li><strong>Casco:</strong> Máscara Blanca (Aumenta daño al sangrar).</li>
-                            <li><strong>Talismán:</strong> Exaltación del Señor de la Sangre.</li>
-                            <li><strong>Buffs:</strong> Seppuku y Llama, dame fuerza.</li>
-                        </ul>
-                    `,
-                    videoId: 'ID_VIDEO_AQUI'
-                },
-                {
-                    id: 'mage',
-                    name: 'Mago Oneshot (Cometa)',
-                    sub: 'Build Inteligencia Pura',
-                    img: 'https://eldenring.wiki.fextralife.com/file/Elden-Ring/lusats_glintstone_staff_weapon_elden_ring_wiki_guide_200px.png',
-                    stats: [{ l: 'Hechizo', v: 'Cometa Azur' }, { l: 'Stat', v: 'Inteligencia 80' }],
-                    guide: `
-                        <p>Diseñada para borrar a los jefes del mapa en 5 segundos sin que te toquen. El famoso "Kamehameha".</p>
-                        <br>
-                        <h4>🛠️ Equipamiento Clave:</h4>
-                        <ul>
-                            <li><strong>Bastón:</strong> Bastón de Lusat (Potencia daño, gasta más maná).</li>
-                            <li><strong>Vial:</strong> Lágrima Oculta Cerúlea (Maná infinito 15s).</li>
-                            <li><strong>Hechizo:</strong> Cometa Azur + Terra Magica.</li>
-                        </ul>
-                    `,
-                    videoId: 'ID_VIDEO_AQUI'
-                },
-                {
-                    id: 'paladin',
-                    name: 'Paladín Inmortal',
-                    sub: 'Build Fuerza / Fe',
-                    img: 'img/blasfema.jpg',
-                    stats: [{ l: 'Arma', v: 'Blasfema' }, { l: 'Supervivencia', v: 'Infinita' }],
-                    guide: `
-                        <p>Literalmente no puedes morir. Cada golpe te cura, y tienes defensa y daño de fuego masivo.</p>
-                        <br>
-                        <h4>🛠️ Equipamiento Clave:</h4>
-                        <ul>
-                            <li><strong>Arma:</strong> Hoja Blasfema (Su skill cura mucha vida).</li>
-                            <li><strong>Talismán:</strong> Fragmento de Alexander + Icono de Godfrey.</li>
-                            <li><strong>Encantamientos:</strong> Voto Dorado y Llama, dame fuerza.</li>
-                        </ul>
-                    `,
-                    videoId: 'ID_VIDEO_AQUI'
-                },
-                {
-                    id: 'bonk',
-                    name: 'Gigante Aplastador',
-                    sub: 'Build Fuerza Pura',
-                    img: 'https://eldenring.wiki.fextralife.com/file/Elden-Ring/giant-crusher_colossal_hammer_elden_ring_wiki_guide_200px.png',
-                    stats: [{ l: 'Arma', v: 'Trituradora' }, { l: 'Stat', v: 'Fuerza 99' }],
-                    guide: `
-                        <p>La estrategia es simple: saltar y golpear (Bonk). Rompe la postura de casi cualquier enemigo de 2 golpes.</p>
-                        <br>
-                        <h4>🛠️ Equipamiento Clave:</h4>
-                        <ul>
-                            <li><strong>Arma:</strong> Trituradora de Gigantes (con ceniza Determinación de Caballero Real).</li>
-                            <li><strong>Pecho:</strong> Plumas Negras (Potencia salto).</li>
-                            <li><strong>Talismán:</strong> Insignia con Garra (+Daño salto).</li>
-                        </ul>
-                    `,
-                    videoId: 'ID_VIDEO_AQUI'
-                }
-            ],
+            */
+
+            // === MOVIDO A personaje.html ===
+            /*
             tears: [
                 {
                     id: 'hidden',
@@ -1813,6 +1498,8 @@
                     videoId: 'ID_VIDEO_AQUI'
                 }
             ],
+            // === MOVIDO A exploracion.html ===
+            /*
             stones: [
                 // --- PIEDRAS DE FORJA NORMALES (1-24) ---
                 {
@@ -1992,6 +1679,8 @@
 
             // --- SECCIÓN OPTIMIZADA CON SEO (Copia y pega esto) ---
 
+            // === MOVIDO A historia.html ===
+            /*
             npcs: [
                 { 
                     id:'ranni', name:'Ranni la Bruja', sub:'Quest Principal (Final)', img:'img/npc_ranni.jpg', 
@@ -2101,6 +1790,8 @@
                 }
             ],
 
+            // === MOVIDO A exploracion.html ===
+            /*
             maps: [
                 { 
                     id:'worldmap', name:'Tierras Intermedias', sub:'Mapa Completo', img:'img/mapa_eldenring.jpg', 
@@ -2115,7 +1806,10 @@
                     `, videoId:'ID_VIDEO' 
                 }
             ],
+            */
 
+            // === MOVIDO A personaje.html ===
+            /*
             talismans: [
                 // --- EL MÁS BUSCADO (FARMEO) ---
                 {
@@ -2247,7 +1941,10 @@
                     videoId: 'ID_VIDEO_AQUI'
                 }
             ],
+            */
 
+            // === MOVIDO A combate.html ===
+            /*
             spirits: [
                 {
                     id: 'mimic',
@@ -2322,7 +2019,10 @@
                     videoId: 'ID_VIDEO_AQUI'
                 }
             ],
+            */
 
+            // === MOVIDO A combate.html ===
+            /*
             weapons: [
                 // --- TOP META (LAS MÁS BUSCADAS) ---
                 {
@@ -2665,7 +2365,10 @@
                     videoId:'ID_VIDEO' 
                 }
             ],
+            */
 
+            // === MOVIDO A combate.html ===
+            /*
             magic: [
                 // --- HECHIZOS (SORCERIES) ---
                 {
@@ -2814,7 +2517,9 @@
                     videoId: 'ID_VIDEO_AQUI'
                 }
             ],
-            // === JEFES (IMÁGENES IGN) ===
+            */
+            // === JEFES MOVIDOS A progreso.html ===
+            /*
             bosses: [
                 // --- JEFES DE HISTORIA (OBLIGATORIOS Y PORTADORES) ---
                 {
@@ -3068,6 +2773,9 @@
                     videoId: 'ID_VIDEO_AQUI'
                 }
             ],
+            */
+            // === MOVIDO A exploracion.html ===
+            /*
             caves: [
                 {
                     id: 'nokron',
@@ -3208,6 +2916,7 @@
                     videoId: 'ID_VIDEO_AQUI'
                 }
             ],
+            */
             dlc: [
                 {
                     id: 'messmer',
@@ -3248,7 +2957,108 @@
             ]
         };
 
-        // --- MEJORA DE INTERFAZ: BUSCADOR GLOBAL Y REORDENAMIENTO ---
+        // --- BUSCADOR GLOBAL CON TODOS LOS DATOS ---
+        // Mapeo de categorías a páginas y secciones (usando los IDs reales de las secciones)
+        const categoryMap = {
+            // Personaje
+            // Personaje
+            'classes': { page: 'personaje.html', section: 'clases' },
+            'tears': { page: 'personaje.html', section: 'viales' },
+            'talismans': { page: 'personaje.html', section: 'talismanes' },
+            // Combate
+            'spirits': { page: 'combate.html', section: 'espiritus' },
+            'weapons': { page: 'combate.html', section: 'armas' },
+            'magic': { page: 'combate.html', section: 'magia' },
+            // Progreso
+            'runes': { page: 'progreso.html', section: 'runas' },
+            'builds': { page: 'progreso.html', section: 'builds' },
+            'bosses': { page: 'progreso.html', section: 'jefes' },
+            // Exploración
+            'stones': { page: 'exploracion.html', section: 'piedras' },
+            'caves': { page: 'exploracion.html', section: 'cuevas' },
+            'maps': { page: 'exploracion.html', section: 'mapa' },
+            // Historia
+            'npcs': { page: 'historia.html', section: 'npcs' },
+            'items': { page: 'historia.html', section: 'items' },
+            'endings': { page: 'historia.html', section: 'endings' },
+            // Index (DLC)
+            'dlc': { page: 'index.html', section: 'dlc' }
+        };
+
+        // Función para obtener todos los datos de todas las páginas
+        async function getAllData() {
+            // Datos del index (ya están cargados)
+            const allData = { ...db };
+            
+            // Intentar cargar datos de otras páginas usando fetch
+            try {
+                // Personaje
+                const personajeResponse = await fetch('personaje.html');
+                const personajeText = await personajeResponse.text();
+                const personajeMatch = personajeText.match(/const db = \{([\s\S]*?)\};/);
+                if (personajeMatch) {
+                    try {
+                        const personajeDb = eval('(' + personajeMatch[0].replace('const db =', '').replace(';', '') + ')');
+                        Object.assign(allData, personajeDb);
+                    } catch(e) {}
+                }
+            } catch(e) {}
+
+            try {
+                // Combate
+                const combateResponse = await fetch('combate.html');
+                const combateText = await combateResponse.text();
+                const combateMatch = combateText.match(/const db = \{([\s\S]*?)\};/);
+                if (combateMatch) {
+                    try {
+                        const combateDb = eval('(' + combateMatch[0].replace('const db =', '').replace(';', '') + ')');
+                        Object.assign(allData, combateDb);
+                    } catch(e) {}
+                }
+            } catch(e) {}
+
+            try {
+                // Progreso
+                const progresoResponse = await fetch('progreso.html');
+                const progresoText = await progresoResponse.text();
+                const progresoMatch = progresoText.match(/const db = \{([\s\S]*?)\};/);
+                if (progresoMatch) {
+                    try {
+                        const progresoDb = eval('(' + progresoMatch[0].replace('const db =', '').replace(';', '') + ')');
+                        Object.assign(allData, progresoDb);
+                    } catch(e) {}
+                }
+            } catch(e) {}
+
+            try {
+                // Historia
+                const historiaResponse = await fetch('historia.html');
+                const historiaText = await historiaResponse.text();
+                const historiaMatch = historiaText.match(/const db = \{([\s\S]*?)\};/);
+                if (historiaMatch) {
+                    try {
+                        const historiaDb = eval('(' + historiaMatch[0].replace('const db =', '').replace(';', '') + ')');
+                        Object.assign(allData, historiaDb);
+                    } catch(e) {}
+                }
+            } catch(e) {}
+
+            try {
+                // Exploración
+                const exploracionResponse = await fetch('exploracion.html');
+                const exploracionText = await exploracionResponse.text();
+                const exploracionMatch = exploracionText.match(/const db = \{([\s\S]*?)\};/);
+                if (exploracionMatch) {
+                    try {
+                        const exploracionDb = eval('(' + exploracionMatch[0].replace('const db =', '').replace(';', '') + ')');
+                        Object.assign(allData, exploracionDb);
+                    } catch(e) {}
+                }
+            } catch(e) {}
+
+            return allData;
+        }
+
         // 1. Inyectar Buscador en el Header (Hero)
         const header = document.querySelector('header');
         if (header) {
@@ -3257,7 +3067,7 @@
                 <div style="margin-top: 30px; position: relative;">
                     <input type="text" id="globalSearch" placeholder="¿Qué buscas, Sinluz? (Ej: Ríos de Sangre, Malenia...)" 
                     style="padding: 15px 25px; width: 300px; max-width: 90vw; border-radius: 30px; border: 2px solid var(--gold-main); background: rgba(0,0,0,0.8); color: #fff; font-family: 'Inter'; outline: none; box-shadow: 0 0 20px rgba(201,169,89,0.2);">
-                    <div id="searchResults" style="position: absolute; top: 110%; left: 0; width: 100%; background: #111; border: 1px solid #333; border-radius: 8px; max-height: 300px; overflow-y: auto; display: none; z-index: 100;"></div>
+                    <div id="searchResults" style="position: absolute; top: 110%; left: 0; width: 100%; background: #111; border: 1px solid #333; border-radius: 8px; max-height: 400px; overflow-y: auto; display: none; z-index: 100;"></div>
                 </div>
             `;
             header.appendChild(heroSearch);
@@ -3269,10 +3079,14 @@
             // Función de respaldo: cleanTextSmart (sin tildes ni mayúsculas)
             const cleanTextSmart = (str) => { return str.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); };
 
-            // Función para "limpiar" texto (Quitar tildes y pasar a minúsculas)
-            const cleanText = (str) => {
-                return str.normalize("NFD").replace(/[ 3020-\u036f]/g, "").toLowerCase();
-            };
+            // Cargar todos los datos al inicio
+            let globalData = { ...db };
+            getAllData().then(data => {
+                globalData = data;
+            }).catch(() => {
+                // Si falla, usar solo los datos del index
+                globalData = db;
+            });
 
             if (searchInput) {
                 searchInput.addEventListener('keyup', (e) => {
@@ -3286,8 +3100,9 @@
 
                     let matches = [];
 
-                    // Buscar en todas las categorías de la DB
-                    for (const [cat, items] of Object.entries(db)) {
+                    // Buscar en todas las categorías de la DB global
+                    for (const [cat, items] of Object.entries(globalData)) {
+                        if (!Array.isArray(items)) continue;
                         items.forEach(item => {
                             // Limpiamos el nombre del objeto también antes de comparar
                             const itemName = cleanTextSmart(item.name || '');
@@ -3301,7 +3116,7 @@
 
                     if (matches.length > 0) {
                         resultsBox.style.display = 'block';
-                        matches.slice(0, 6).forEach(m => { // Mostrar max 6 resultados
+                        matches.slice(0, 10).forEach(m => { // Mostrar max 10 resultados
                             const div = document.createElement('div');
                             div.style.padding = '10px';
                             div.style.borderBottom = '1px solid #222';
@@ -3309,17 +3124,39 @@
                             div.style.display = 'flex';
                             div.style.alignItems = 'center';
                             div.style.gap = '10px';
-                            div.innerHTML = `<img src="${m.img}" style="width:35px; height:35px; object-fit:cover; border-radius:4px; border:1px solid #333;"> 
-                                             <div>
+                            
+                            // Obtener información de la página
+                            const pageInfo = categoryMap[m.cat] || { page: 'index.html', section: m.cat };
+                            const pageName = pageInfo.page === 'index.html' ? 'Inicio' : 
+                                           pageInfo.page === 'personaje.html' ? 'Personaje' :
+                                           pageInfo.page === 'combate.html' ? 'Combate' :
+                                           pageInfo.page === 'progreso.html' ? 'Progreso' :
+                                           pageInfo.page === 'historia.html' ? 'Historia' : 'Otro';
+                            
+                            div.innerHTML = `<img src="${m.img}" style="width:35px; height:35px; object-fit:cover; border-radius:4px; border:1px solid #333;" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2235%22 height=%2235%22%3E%3Crect fill=%22%23333%22 width=%2235%22 height=%2235%22/%3E%3C/svg%3E';"> 
+                                             <div style="flex:1;">
                                                 <div style="color:#e0e0e0; font-weight:bold; font-size:0.9rem;">${m.name}</div>
                                                 <div style="color:#888; font-size:0.75rem;">${m.sub}</div>
+                                                <div style="color:#c9a959; font-size:0.7rem; margin-top:2px;">📄 ${pageName}</div>
                                              </div>`;
 
                             // Efecto Hover en JS
                             div.onmouseover = () => div.style.background = '#1a1a1a';
                             div.onmouseout = () => div.style.background = 'transparent';
 
-                            div.onclick = () => { openModal(m.cat, m.id); resultsBox.style.display = 'none'; searchInput.value = ''; };
+                            // Redirigir a la página correspondiente
+                            div.onclick = () => {
+                                const pageInfo = categoryMap[m.cat] || { page: 'index.html', section: m.cat };
+                                if (pageInfo.page === 'index.html') {
+                                    // Si está en index, abrir modal
+                                    openModal(m.cat, m.id);
+                                } else {
+                                    // Redirigir a la página con anchor
+                                    window.location.href = `${pageInfo.page}#${pageInfo.section}`;
+                                }
+                                resultsBox.style.display = 'none';
+                                searchInput.value = '';
+                            };
                             resultsBox.appendChild(div);
                         });
                     } else {
@@ -3352,7 +3189,7 @@
             const container = document.getElementById(containerId);
             container.innerHTML = '';
             let items = db[cat];
-            if (containerId === 'weapons-preview') items = items.slice(0, 8);
+            // if (containerId === 'weapons-preview') items = items.slice(0, 8); // Comentado: weapons movido a combate.html
 
             items.forEach(item => {
                 const card = document.createElement('div');
@@ -3465,25 +3302,12 @@
         }
 
         // INIT
-        render('runes', 'runes-grid');
-        render('classes', 'classes-grid');
-        render('tears', 'tears-grid');
-        render('stones', 'stones-grid');
-        render('talismans', 'talismans-grid');
-        render('spirits', 'spirits-grid');
-        render('weapons', 'weapons-preview');
-        render('magic', 'magic-grid');
-        render('bosses', 'bosses-grid');
-        render('caves', 'caves-grid');
-        render('builds', 'builds-grid');
+        // Secciones movidas a personaje.html: render('classes', 'classes-grid'); render('tears', 'tears-grid'); render('talismans', 'talismans-grid');
+        // Secciones movidas a combate.html: render('spirits', 'spirits-grid'); render('weapons', 'weapons-preview'); render('magic', 'magic-grid');
+        // Secciones movidas a exploracion.html: render('stones', 'stones-grid'); render('caves', 'caves-grid');
         render('dlc', 'dlc-grid');
-        // Renderizar las nuevas secciones
-        render('npcs', 'npcs-grid');
-        render('items', 'items-grid');
-        render('maps', 'maps-grid');
-        render('endings', 'endings-grid');
-        renderPosts();
-        renderChecklist();
+        // Secciones movidas a historia.html: render('npcs', 'npcs-grid'); render('items', 'items-grid'); render('endings', 'endings-grid');
+        // Sección movida a social.html: renderPosts();
 
         // --- LÓGICA DEL MAPA INTERACTIVO ---
         function openMapModal() {

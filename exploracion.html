@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exploración | La Gracia Perdida</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;800&family=Cormorant+Garamond:wght@400;600&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-deep: #050505;
+            --bg-panel: #0e0e0e;
+            --gold-main: #c9a959;
+            --gold-dim: #5c4d26;
+            --text-main: #e0e0e0;
+            --text-bright: #ffffff;
+            --danger: #9e1a1a;
+            --youtube: #ff0000;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            background-image: radial-gradient(circle at 50% 0%, #1a1a0a 0%, #050505 60%);
+            color: var(--text-main);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 19px;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 40px;
+        }
+
+        h1, h2 {
+            font-family: 'Cinzel', serif;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--gold-main);
+        }
+
+        h1 {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin: 20px 0;
+            padding: 12px 24px;
+            background: var(--gold-main);
+            color: #000;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 4px;
+            transition: 0.3s;
+        }
+
+        .back-link:hover {
+            transform: scale(1.05);
+        }
+
+        section {
+            padding: 60px 0;
+            border-bottom: 1px solid #1a1a1a;
+        }
+
+        .section-header {
+            margin-bottom: 40px;
+            border-left: 4px solid var(--gold-main);
+            padding-left: 20px;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--bg-panel);
+            border: 1px solid #222;
+            border-radius: 6px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+            border-color: var(--gold-main);
+        }
+
+        .card-img-wrap {
+            height: 180px;
+            background: #000;
+            position: relative;
+            border-bottom: 1px solid #333;
+        }
+
+        .card-img-wrap img {
+            width: 100%;
+            height: 180px;
+            object-fit: contain;
+            background-color: #050505;
+            padding: 10px;
+        }
+
+        .card-content {
+            padding: 20px;
+        }
+
+        .card-content h3 {
+            color: var(--text-main);
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .tag {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            padding: 4px 10px;
+            font-size: 0.75rem;
+            background: #333;
+            color: #fff;
+            border-radius: 2px;
+            text-transform: uppercase;
+            font-family: 'Inter';
+            font-weight: bold;
+        }
+
+        .tag.legend {
+            background: var(--gold-main);
+            color: #000;
+        }
+
+        .tag.meta {
+            background: var(--danger);
+        }
+
+        /* Modal */
+        #itemModal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 5000;
+            display: none;
+            overflow-y: auto;
+        }
+
+        .modal-inner {
+            max-width: 1200px;
+            margin: 50px auto;
+            background: #111;
+            border: 1px solid var(--gold-dim);
+            padding: 0;
+            display: grid;
+            grid-template-columns: 1fr;
+            border-radius: 8px;
+            overflow: hidden;
+            opacity: 0;
+            transform: scale(0.9);
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        .modal-inner.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .close-btn {
+            position: fixed;
+            top: 30px;
+            right: 40px;
+            font-size: 3rem;
+            color: #fff;
+            cursor: pointer;
+            z-index: 5010;
+            transition: 0.3s;
+        }
+
+        .close-btn:hover {
+            color: var(--danger);
+            transform: rotate(90deg);
+        }
+
+        .modal-hero {
+            height: auto;
+            min-height: 250px;
+            position: relative;
+            border-bottom: 4px solid var(--gold-main);
+        }
+
+        .modal-img-container {
+            width: 100%;
+            background: radial-gradient(circle at center, #222 0%, #000 100%);
+            border-bottom: 2px solid var(--gold-dim);
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        #modalImg {
+            width: auto;
+            max-width: 100%;
+            height: 250px;
+            object-fit: contain;
+            filter: drop-shadow(0 0 15px rgba(201, 169, 89, 0.3));
+        }
+
+        .modal-content {
+            padding: 40px;
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 40px;
+            color: var(--text-bright);
+        }
+
+        .stat-panel {
+            background: #080808;
+            padding: 25px;
+            border: 1px solid #333;
+            height: fit-content;
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid #222;
+            padding: 12px 0;
+            font-family: 'Inter';
+            font-size: 0.9rem;
+            color: #fff;
+        }
+
+        .stat-label {
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .stat-val {
+            color: var(--gold-main);
+            font-weight: bold;
+            text-align: right;
+        }
+
+        .video-btn {
+            display: block;
+            width: 100%;
+            margin-top: 20px;
+            padding: 15px;
+            background: #222;
+            color: #fff;
+            text-decoration: none;
+            text-align: center;
+            font-family: 'Inter';
+            font-weight: bold;
+            border: 1px solid var(--youtube);
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .video-btn:hover {
+            background: var(--youtube);
+        }
+
+        .guide-panel h4 {
+            color: var(--gold-main);
+            font-size: 1.4rem;
+            margin: 30px 0 15px;
+            border-left: 3px solid var(--danger);
+            padding-left: 15px;
+        }
+
+        .guide-panel p {
+            color: #ddd;
+            line-height: 1.8;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        @media (max-width: 900px) {
+            .modal-content {
+                grid-template-columns: 1fr;
+            }
+            h1 {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            #modalImg {
+                height: 180px;
+            }
+        }
+
+        /* BUSCADOR */
+        .search-container {
+            max-width: 600px;
+            margin: 0 auto 40px;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 15px 50px 15px 20px;
+            background: var(--bg-panel);
+            border: 2px solid var(--gold-dim);
+            border-radius: 8px;
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--gold-main);
+            box-shadow: 0 0 10px rgba(201, 169, 89, 0.3);
+        }
+
+        .search-input::placeholder {
+            color: #666;
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gold-main);
+            font-size: 1.2rem;
+        }
+
+        .search-results {
+            text-align: center;
+            color: #888;
+            margin-top: 20px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .card.hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="back-link">← Volver al Inicio</a>
+        
+        <h1>Exploración de las Tierras Intermedias</h1>
+        <p style="text-align: center; color: #888; margin-bottom: 40px;">Descubre mapas, cuevas y secretos del mundo</p>
+
+        <div class="search-container">
+            <input type="text" id="searchInput" class="search-input" placeholder="🔍 Buscar esferas, cuevas, mapas..." onkeyup="filterCards(this.value)">
+            <i class="fas fa-search search-icon"></i>
+            <div id="searchResults" class="search-results"></div>
+        </div>
+
+        <section id="piedras">
+            <div class="section-header">
+                <h2>Esferas de Minero</h2>
+            </div>
+            <p style="margin-bottom:30px; color:#aaa;">Haz clic para ver el vídeo de ubicación.</p>
+            <div class="grid" id="stones-grid"></div>
+        </section>
+
+        <section id="cuevas">
+            <div class="section-header">
+                <h2>Cuevas y Secretos</h2>
+            </div>
+            <div class="grid" id="caves-grid"></div>
+        </section>
+
+        <section id="mapa">
+            <div class="section-header">
+                <h2>Mapa Interactivo</h2>
+            </div>
+            <div class="grid" id="maps-grid"></div>
+        </section>
+    </div>
+
+    <div id="mapModalOverlay" onclick="closeMapModal()" 
+         style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.95); z-index:9999; cursor:zoom-out; align-items:center; justify-content:center;">
+        
+        <img id="fullMapImage" src="img/mapa_eldenring.jpg" 
+             style="max-width:95%; max-height:95%; border: 2px solid var(--gold-main); box-shadow: 0 0 50px rgba(201, 169, 89, 0.3); transition: transform 0.3s ease;">
+        
+        <div style="position:absolute; bottom:20px; color:white; font-family:'Inter'; background:rgba(0,0,0,0.7); padding:10px 20px; border-radius:20px;">
+            Haz clic para cerrar | Rueda del ratón para Zoom (Próximamente)
+        </div>
+    </div>
+
+    <div id="itemModal">
+        <div class="close-btn" onclick="closeModal()">×</div>
+        <div class="modal-inner">
+            <div class="modal-hero" id="modalHero"></div>
+            <div class="modal-content">
+                <div>
+                    <h2 class="cinzel" id="modalTitle" style="color:var(--gold-main); font-size:2.5rem; margin-bottom:5px;"></h2>
+                    <p id="modalSubtitle" style="color:#888; font-style:italic; margin-bottom:20px;"></p>
+                    <div class="stat-panel" id="modalStats"></div>
+                    <div id="videoContainer"></div>
+                </div>
+                <div class="guide-panel" id="modalGuide"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // FUNCIÓN ANTI-IMÁGENES ROTAS
+        const handleImgError = (img) => {
+            img.src = 'img/Logo.png';
+            img.onerror = null;
+            img.style.objectFit = 'contain';
+            img.style.padding = '10px';
+            img.style.background = '#000';
+        };
+
+        // BASE DE DATOS
+        const db = {
+            stones: [
+                // --- PIEDRAS DE FORJA NORMALES (1-24) ---
+                {
+                    id: 's1',
+                    name: 'Esfera de Minero [1]',
+                    sub: 'Piedras Normales +3/+6',
+                    img: 'img/esferas.jpg',
+                    stats: [{ l: 'Desbloquea', v: 'Piedras [1] y [2]' }, { l: 'Zona', v: 'Liurnia' }],
+                    guide: `
+                        <p>Entrega esta esfera a las Doncellas Gemelas en la Mesa Redonda para comprar <strong>Piedras de Forja [1] y [2]</strong> de forma infinita.</p>
+                        <br>
+                        <h4>📍 Ubicación Paso a Paso:</h4>
+                        <ul>
+                            <li>Ve a la región de <strong>Liurnia de los Lagos</strong>.</li>
+                            <li>Busca la mazmorra <strong>"Mina de Cristal de Raya Lucaria"</strong> en la parte noreste del lago.</li>
+                            <li>Completa la mazmorra y derrota al jefe final: <strong>Cristaliano</strong>.</li>
+                        </ul>
+                        <br>
+                        <p><em>💡 Consejo: Los enemigos aquí son resistentes a los cortes. Usa armas contundentes (mazas) o ataques de salto, o equípate magia de piedra.</em></p>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 's2',
+                    name: 'Esfera de Minero [2]',
+                    sub: 'Piedras Normales +9/+12',
+                    img: 'img/esferas.jpg',
+                    stats: [{ l: 'Desbloquea', v: 'Piedras [3] y [4]' }, { l: 'Zona', v: 'Meseta Altus' }],
+                    guide: `
+                        <p>Desbloquea la compra ilimitada de <strong>Piedras de Forja [3] y [4]</strong>. Esencial para el mid-game.</p>
+                        <br>
+                        <h4>📍 Ubicación Paso a Paso:</h4>
+                        <ul>
+                            <li>Dirígete a la <strong>Meseta Altus</strong> (necesitas el Medallón de Dectus).</li>
+                            <li>Ve al <strong>"Túnel Sellado"</strong>, situado al sureste de la capital, bajando al lago cerca del muro exterior.</li>
+                            <li><strong>¡OJO!</strong> Esta esfera NO la tiene el jefe. Está dentro de un <strong>cofre</strong> en la primera zona secreta del túnel (golpea las paredes ilusorias).</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 's3',
+                    name: 'Esfera de Minero [3]',
+                    sub: 'Piedras Normales +15/+18',
+                    img: 'img/esferas.jpg',
+                    stats: [{ l: 'Desbloquea', v: 'Piedras [5] y [6]' }, { l: 'Zona', v: 'Picos Gigantes' }],
+                    guide: `
+                        <p>Permite comprar <strong>Piedras de Forja [5] y [6]</strong>.</p>
+                        <br>
+                        <h4>📍 Ubicación Paso a Paso:</h4>
+                        <ul>
+                            <li>Avanza hasta los <strong>Picos de los Gigantes</strong>.</li>
+                            <li>Busca las <strong>Ruinas de Zamor</strong> (justo al subir el Gran Elevador de Rold).</li>
+                            <li>Encontrarás unas escaleras que bajan a un sótano con un cofre. La esfera está dentro.</li>
+                        </ul>
+                        <br>
+                        <p><em>⚠️ Cuidado con los Caballeros de Zamor en la zona, son rápidos y hacen mucho daño de hielo.</em></p>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 's4',
+                    name: 'Esfera de Minero [4]',
+                    sub: 'Piedras Normales +21/+24',
+                    img: 'img/esferas.jpg',
+                    stats: [{ l: 'Desbloquea', v: 'Piedras [7] y [8]' }, { l: 'Zona', v: 'Farum Azula' }],
+                    guide: `
+                        <p>La última esfera para armas normales. Desbloquea <strong>Piedras de Forja [7] y [8]</strong>.</p>
+                        <br>
+                        <h4>📍 Ubicación:</h4>
+                        <ul>
+                            <li>Debes llegar a <strong>Farum Azula, la ciudad en ruinas</strong> (tras quemar el árbol).</li>
+                            <li>Derrota al jefe obligatorio: <strong>Dúo Sacrodermo</strong>.</li>
+                            <li>Soltarán la esfera automáticamente al morir.</li>
+                        </ul>
+                        <br>
+                        <p><em>💡 Estrategia: Usa bombas de sueño (Sleep Pots) para dormir a uno mientras matas al otro.</em></p>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+
+                // --- PIEDRAS SOMBRÍAS (ARMAS ESPECIALES) ---
+                {
+                    id: 'ss1',
+                    name: 'Esfera Sombría [1]',
+                    sub: 'Sombría +1 / +2',
+                    img: 'img/esferas.jpg',
+                    stats: [{ l: 'Desbloquea', v: 'Sombrías [1] y [2]' }, { l: 'Zona', v: 'Caelid' }],
+                    guide: `
+                        <p>Permite subir armas especiales (de jefes) hasta +2 rápidamente.</p>
+                        <br>
+                        <h4>📍 Ubicación:</h4>
+                        <ul>
+                            <li>Ve a la región de <strong>Caelid</strong> (pantano rojo).</li>
+                            <li>Entra en el <strong>"Túnel de Cristal de Sellia"</strong> (al noroeste del pantano).</li>
+                            <li>Derrota al jefe: <strong>Bestia de la Estrella Fugaz</strong>.</li>
+                        </ul>
+                        <br>
+                        <p><em>Es un combate difícil para nivel bajo. Se recomienda nivel 50+.</em></p>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'ss2',
+                    name: 'Esfera Sombría [2]',
+                    sub: 'Sombría +3 / +4',
+                    img: 'img/esferas.jpg',
+                    stats: [{ l: 'Desbloquea', v: 'Sombrías [3] y [4]' }, { l: 'Zona', v: 'Meseta Altus' }],
+                    guide: `
+                        <p>Permite comprar <strong>Piedras de Forja Sombrías [3] y [4]</strong>.</p>
+                        <br>
+                        <h4>📍 Ubicación:</h4>
+                        <ul>
+                            <li>Ve al <strong>"Túnel de Altus"</strong>, situado en el centro de la Meseta Altus (bosque).</li>
+                            <li>Derrota al jefe final: <strong>Dúo de Cristalianos</strong> (Lanza y Espada).</li>
+                        </ul>
+                        <br>
+                        <p><em>💡 Consejo: Usa armas contundentes para romper su postura.</em></p>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'ss3',
+                    name: 'Esfera Sombría [3]',
+                    sub: 'Sombría +5 / +6',
+                    img: 'img/esferas.jpg',
+                    stats: [{ l: 'Desbloquea', v: 'Sombrías [5] y [6]' }, { l: 'Zona', v: 'Picos Gigantes' }],
+                    guide: `
+                        <p>Desbloquea la compra de <strong>Piedras Sombrías [5] y [6]</strong>.</p>
+                        <br>
+                        <h4>📍 Ubicación:</h4>
+                        <ul>
+                            <li>En los <strong>Picos de los Gigantes</strong>, ve al lago congelado.</li>
+                            <li>Dirígete a la <strong>Primera Iglesia de Marika</strong> (al sur del lago).</li>
+                            <li>Encontrarás la esfera en un cadáver justo a la entrada de la iglesia. No hay jefe necesario, solo llegar allí.</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'ss4',
+                    name: 'Esfera Sombría [4]',
+                    sub: 'Sombría +7 / +8',
+                    img: 'img/esferas.jpg',
+                    stats: [{ l: 'Desbloquea', v: 'Sombrías [7] y [8]' }, { l: 'Zona', v: 'Farum Azula' }],
+                    guide: `
+                        <p>Permite comprar las muy escasas <strong>Piedras Sombrías [7] y [8]</strong>.</p>
+                        <br>
+                        <h4>📍 Ubicación:</h4>
+                        <ul>
+                            <li>En <strong>Farum Azula</strong>, desde la gracia "Balcón frente a la tempestad".</li>
+                            <li>Avanza y encontrarás un cadáver en el borde de un acantilado mirando hacia un templo.</li>
+                            <li>Recógela rápido antes de que te ataquen los hombres bestia.</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'ss5',
+                    name: 'Esfera Sombría [5]',
+                    sub: 'Sombría +9',
+                    img: 'img/esferas.jpg',
+                    stats: [{ l: 'Desbloquea', v: 'Sombría [9]' }, { l: 'Zona', v: 'Farum Azula' }],
+                    guide: `
+                        <p>La esfera definitiva. Permite comprar <strong>Piedras Sombrías [9]</strong> (aunque son caras).</p>
+                        <br>
+                        <h4>📍 Ubicación:</h4>
+                        <ul>
+                            <li>En <strong>Farum Azula</strong>, cerca de la gracia "Lateral del Gran Puente".</li>
+                            <li>Baja en el ascensor y entra en la sala llena de hombres bestia.</li>
+                            <li>La esfera está en el altar al fondo, custodiada por un hombre bestia, justo antes de salir hacia el dragón.</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                }
+            ],
+            caves: [
+                {
+                    id: 'nokron',
+                    name: 'Nokron, Ciudad Eterna',
+                    sub: 'Zona Secreta (Mimic)',
+                    img: 'https://oyster.ignimgs.com/mediawiki/apis.ign.com/elden-ring/4/4e/Nokron%2C_Eternal_City_Location.png',
+                    stats: [{ l: 'Requisito', v: 'Matar Radahn' }, { l: 'Loot', v: 'Lágrima Mimética' }],
+                    guide: `
+                        <p>Una ciudad subterránea llena de secretos. Es obligatoria para la quest de Ranni y para conseguir la invocación más fuerte del juego.</p>
+                        <br>
+                        <h4>📍 Cómo entrar:</h4>
+                        <ul>
+                            <li>Primero debes derrotar a <strong>Radahn, Azote de las Estrellas</strong> en Caelid.</li>
+                            <li>Una estrella caerá en el <strong>Necrolimbo (Este)</strong>, cerca del Fuerte Haight.</li>
+                            <li>Baja por el inmenso cráter que se ha formado en el suelo para llegar a la ciudad.</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'mohgwyn',
+                    name: 'Palacio de Mohgwyn',
+                    sub: 'El Mejor Farm de Runas',
+                    img: 'https://oyster.ignimgs.com/mediawiki/apis.ign.com/elden-ring/e/e1/Mohgwyn_Palace_Map_Fragment.jpg',
+                    stats: [{ l: 'Loot', v: '40k Runas/min' }, { l: 'Zona', v: 'Subsuelo' }],
+                    guide: `
+                        <p>El lugar definitivo para subir de nivel rápido. Aquí puedes disparar al "pájaro gigante" para que caiga por el barranco o usar la Espada Reliquia para matar a los albinaúricos.</p>
+                        <br>
+                        <h4>📍 Cómo llegar temprano:</h4>
+                        <ul>
+                            <li>Completa la quest de <strong>Varré</strong> (el primer NPC que conoces) en la Iglesia de la Rosa (Liurnia).</li>
+                            <li>Usa la "Medalla de Caballero de Sangre Pura" que te regala para teletransportarte directamente.</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'abdn',
+                    name: 'Cueva Abandonada',
+                    sub: 'Escarabeo de Oro',
+                    img: 'https://oyster.ignimgs.com/mediawiki/apis.ign.com/elden-ring/6/64/Abandoned_Cave.jpg',
+                    stats: [{ l: 'Loot', v: '+20% Runas' }, { l: 'Peligro', v: 'Putrefacción' }],
+                    guide: `
+                        <p>Esta cueva en Caelid esconde el talismán <strong>Escarabeo de Oro</strong>. El suelo está cubierto de putrefacción roja, lleva bolos o el encantamiento "Llama, límpiame".</p>
+                        <br>
+                        <h4>📍 Ubicación:</h4>
+                        <ul>
+                            <li>Desde la gracia "Muro en Llamas" en Caelid, ve hacia el este hasta el barranco.</li>
+                            <li>Cruza usando las ramas de los árboles secos hasta la cueva en la pared del acantilado.</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'fringe',
+                    name: 'Tumba del Héroe de los Aledaños',
+                    sub: 'Secreto del Inicio',
+                    img: 'https://oyster.ignimgs.com/mediawiki/apis.ign.com/elden-ring/e/e3/Fringefolk_Heros_Grave.jpg',
+                    stats: [{ l: 'Requisito', v: '2 Llaves Pétreas' }, { l: 'Loot', v: 'Favor del Árbol' }],
+                    guide: `
+                        <p>Justo donde empiezas el juego (Cementerio de los Náufragos), hay una niebla a la derecha. Es una mazmorra muy difícil con un carro asesino.</p>
+                        <br>
+                        <h4>📍 Secretos:</h4>
+                        <ul>
+                            <li>Debes correr cronometrando el movimiento del carro.</li>
+                            <li>En un punto donde el puente se estrecha, déjate caer al borde para encontrar el <strong>Talismán Favor del Árbol</strong>.</li>
+                            <li>Mata al jefe final para obtener la invocación "Caballero Proscrito Oleg".</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'castle_sol',
+                    name: 'Castillo Sól',
+                    sub: 'Acceso al Árbol Hierático',
+                    img: 'https://oyster.ignimgs.com/mediawiki/apis.ign.com/elden-ring/a/a5/Castle_Sol_Location.png',
+                    stats: [{ l: 'Jefe', v: 'Comandante Niall' }, { l: 'Loot', v: 'Medallón Secreto' }],
+                    guide: `
+                        <p>Una fortaleza helada en el norte de los Picos de los Gigantes. Es obligatoria para llegar a Malenia.</p>
+                        <br>
+                        <h4>📍 Guía Rápida:</h4>
+                        <ul>
+                            <li>Encuentra el <strong>Shotel del Eclipse</strong> (arma legendaria) en la iglesia del interior.</li>
+                            <li>Derrota al Comandante Niall para conseguir la mitad izquierda del <strong>Medallón Secreto del Árbol Hierático</strong>.</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'deeproot',
+                    name: 'Fondo de Raíz Profunda',
+                    sub: 'Final de Fia',
+                    img: 'https://oyster.ignimgs.com/mediawiki/apis.ign.com/elden-ring/5/5e/Deeproot_Depths_Location.png',
+                    stats: [{ l: 'Acceso', v: 'Ataúd' }, { l: 'Jefe', v: 'Dragón Liche' }],
+                    guide: `
+                        <p>Una zona secreta situada en las raíces del Árbol Áureo. Aquí termina la misión de Fia (la compañera de cama de muerte).</p>
+                        <br>
+                        <h4>📍 Cómo llegar:</h4>
+                        <ul>
+                            <li>Opción A: Desde el acueducto de Siofra, derrota a las Gárgolas Denodadas y métete en el ataúd de piedra al final de la cascada.</li>
+                            <li>Opción B: A través de una pared ilusoria cerca de la Llama Frenética en el subsuelo de Leyndell.</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'gaol',
+                    name: 'Cueva de la Cárcel',
+                    sub: 'Arma Regalia de Eochaid',
+                    img: 'https://oyster.ignimgs.com/mediawiki/apis.ign.com/elden-ring/c/c3/Gaol_Cave.jpg',
+                    stats: [{ l: 'Zona', v: 'Caelid' }, { l: 'Mecánica', v: 'Palancas' }],
+                    guide: `
+                        <p>Una cueva llena de celdas cerradas. Debes explorarla para abrir las palancas.</p>
+                        <br>
+                        <h4>📍 El Secreto:</h4>
+                        <ul>
+                            <li>Al completar la cueva, NO salgas por la entrada. Sal por el otro lado.</li>
+                            <li>Aparecerás en una cornisa de Necrolimbo inaccesible de otra forma, donde encontrarás la espada <strong>Regalia de Eochaid</strong> (una de las mejores armas arcanas).</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'sellia',
+                    name: 'Túnel de Cristal de Sellia',
+                    sub: 'Trampa de Cofre',
+                    img: 'https://oyster.ignimgs.com/mediawiki/apis.ign.com/elden-ring/f/f3/Sellia_Crystal_Tunnel.jpg',
+                    stats: [{ l: 'Loot', v: 'Esfera Sombría [1]' }, { l: 'Dificultad', v: 'Alta' }],
+                    guide: `
+                        <p>Seguramente llegaste aquí porque un cofre trampa en el lago de Agheel te teletransportó. Es una zona de alto nivel.</p>
+                        <br>
+                        <h4>📍 Cómo salir y Loot:</h4>
+                        <ul>
+                            <li>Corre hacia abajo (ignorando a los enemigos ciempiés) para encontrar la gracia.</li>
+                            <li>El jefe final (Bestia de la Estrella Fugaz) suelta la <strong>Esfera de Minero de Piedra Sombría [1]</strong>.</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                }
+            ],
+            maps: [
+                { 
+                    id:'worldmap', name:'Tierras Intermedias', sub:'Mapa Completo', img:'img/mapa_eldenring.jpg', 
+                    stats:[{l:'Resolución',v:'4K'}, {l:'Zonas',v:'Todas'}], 
+                    // AQUÍ ESTÁ EL TRUCO DEL MAPA INTERACTIVO:
+                    guide:`
+                        <p>Este es el mapa completo de las Tierras Intermedias.</p>
+                        <br>
+                        <button onclick="openMapModal()" style="background:var(--gold-main); color:black; border:none; padding:10px 20px; font-weight:bold; cursor:pointer; border-radius:4px; width:100%;">
+                            🔍 ABRIR MAPA INTERACTIVO (ZOOM)
+                        </button>
+                    `, videoId:'ID_VIDEO' 
+                }
+            ]
+        };
+
+        // RENDERIZADO
+        function render(cat, containerId) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            
+            container.innerHTML = '';
+            const items = db[cat];
+
+            items.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.onclick = () => openModal(cat, item.id);
+
+                let tagClass = 'legend';
+                if (item.sub.includes('Sangre') || item.sub.includes('Sangrado')) tagClass = 'meta';
+                else if (item.sub.includes('Legendaria') || item.sub.includes('Legendario')) tagClass = 'legend';
+
+                card.innerHTML = `
+                    <div class="card-img-wrap">
+                        <img src="${item.img}" loading="lazy" decoding="async" onerror="handleImgError(this)">
+                        <span class="tag ${tagClass}">${item.sub || 'Objeto'}</span>
+                    </div>
+                    <div class="card-content">
+                        <h3>${item.name}</h3>
+                        <p style="color:#666;">${item.stats[0]?.v || ''}</p>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // MODAL
+        function openModal(cat, id) {
+            const item = db[cat].find(i => i.id === id);
+            if (!item) return;
+
+            const modalHero = document.getElementById('modalHero');
+            if (modalHero) {
+                modalHero.innerHTML = `
+                    <div class="modal-img-container">
+                        <img src="${item.img}" id="modalImg" onerror="handleImgError(this)">
+                    </div>
+                `;
+            }
+
+            document.getElementById('modalTitle').innerText = item.name;
+            document.getElementById('modalSubtitle').innerText = item.sub;
+
+            let stats = '';
+            if (item.stats) {
+                item.stats.forEach(s => stats += `<div class="stat-row"><span class="stat-label">${s.l}</span><span class="stat-val">${s.v}</span></div>`);
+            }
+            document.getElementById('modalStats').innerHTML = stats;
+            document.getElementById('modalGuide').innerHTML = `<h4>GUÍA</h4><div>${item.guide}</div>`;
+
+            const vidContainer = document.getElementById('videoContainer');
+            if (item.videoId && item.videoId !== 'ID_VIDEO' && item.videoId !== 'ID_VIDEO_AQUI') {
+                vidContainer.innerHTML = `<a href="https://www.youtube.com/watch?v=${item.videoId}" target="_blank" class="video-btn"><i class="fab fa-youtube"></i> VER VÍDEO GUÍA</a>`;
+            } else {
+                vidContainer.innerHTML = `<a href="https://www.youtube.com/results?search_query=Elden+Ring+${encodeURIComponent(item.name)}+Location" target="_blank" class="video-btn"><i class="fab fa-youtube"></i> BUSCAR GUÍA</a>`;
+            }
+
+            const modal = document.getElementById('itemModal');
+            const inner = modal.querySelector('.modal-inner');
+            modal.style.display = 'block';
+            void modal.offsetWidth;
+            inner.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('itemModal');
+            const inner = modal.querySelector('.modal-inner');
+            inner.classList.remove('active');
+
+            setTimeout(() => {
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+                document.getElementById('videoContainer').innerHTML = '';
+            }, 300);
+        }
+
+        // INIT
+        render('stones', 'stones-grid');
+        render('caves', 'caves-grid');
+        render('maps', 'maps-grid');
+
+        // Cerrar modal con ESC
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeModal();
+                closeMapModal();
+            }
+        });
+
+        // --- LÓGICA DEL MAPA INTERACTIVO ---
+        function openMapModal() {
+            const modal = document.getElementById('mapModalOverlay');
+            modal.style.display = 'flex';
+            // Efecto de entrada suave
+            modal.style.opacity = '0';
+            setTimeout(() => modal.style.opacity = '1', 10);
+        }
+
+        function closeMapModal() {
+            document.getElementById('mapModalOverlay').style.display = 'none';
+        }
+
+        // Permitir cerrar con la tecla ESC
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeMapModal();
+        });
+
+        // BUSCADOR
+        function filterCards(searchText) {
+            const search = searchText.toLowerCase().trim();
+            const allCards = document.querySelectorAll('.card');
+            const resultsDiv = document.getElementById('searchResults');
+            let visibleCount = 0;
+
+            allCards.forEach(card => {
+                const name = card.querySelector('h3')?.textContent.toLowerCase() || '';
+                const sub = card.querySelector('.tag')?.textContent.toLowerCase() || '';
+                const stats = card.querySelector('.card-content p')?.textContent.toLowerCase() || '';
+                
+                const matches = name.includes(search) || sub.includes(search) || stats.includes(search);
+                
+                if (matches || search === '') {
+                    card.classList.remove('hidden');
+                    visibleCount++;
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+
+            // Mostrar resultados
+            if (search === '') {
+                resultsDiv.textContent = '';
+            } else {
+                resultsDiv.textContent = visibleCount > 0 
+                    ? `${visibleCount} resultado${visibleCount !== 1 ? 's' : ''} encontrado${visibleCount !== 1 ? 's' : ''}`
+                    : 'No se encontraron resultados';
+            }
+        }
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Progreso | La Gracia Perdida</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;800&family=Cormorant+Garamond:wght@400;600&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-deep: #050505;
+            --bg-panel: #0e0e0e;
+            --gold-main: #c9a959;
+            --gold-dim: #5c4d26;
+            --text-main: #e0e0e0;
+            --text-bright: #ffffff;
+            --danger: #9e1a1a;
+            --youtube: #ff0000;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            background-image: radial-gradient(circle at 50% 0%, #1a1a0a 0%, #050505 60%);
+            color: var(--text-main);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 19px;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 40px;
+        }
+
+        h1, h2 {
+            font-family: 'Cinzel', serif;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--gold-main);
+        }
+
+        h1 {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin: 20px 0;
+            padding: 12px 24px;
+            background: var(--gold-main);
+            color: #000;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 4px;
+            transition: 0.3s;
+        }
+
+        .back-link:hover {
+            transform: scale(1.05);
+        }
+
+        section {
+            padding: 60px 0;
+            border-bottom: 1px solid #1a1a1a;
+        }
+
+        .section-header {
+            margin-bottom: 40px;
+            border-left: 4px solid var(--gold-main);
+            padding-left: 20px;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--bg-panel);
+            border: 1px solid #222;
+            border-radius: 6px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+            border-color: var(--gold-main);
+        }
+
+        .card-img-wrap {
+            height: 180px;
+            background: #000;
+            position: relative;
+            border-bottom: 1px solid #333;
+        }
+
+        .card-img-wrap img {
+            width: 100%;
+            height: 180px;
+            object-fit: contain;
+            background-color: #050505;
+            padding: 10px;
+        }
+
+        .card-content {
+            padding: 20px;
+        }
+
+        .card-content h3 {
+            color: var(--text-main);
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .tag {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            padding: 4px 10px;
+            font-size: 0.75rem;
+            background: #333;
+            color: #fff;
+            border-radius: 2px;
+            text-transform: uppercase;
+            font-family: 'Inter';
+            font-weight: bold;
+        }
+
+        .tag.legend {
+            background: var(--gold-main);
+            color: #000;
+        }
+
+        .tag.meta {
+            background: var(--danger);
+        }
+
+        /* Checklist */
+        .checklist-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .check-item {
+            background: #111;
+            padding: 15px;
+            border: 1px solid #333;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .check-item:hover {
+            border-color: var(--gold-main);
+        }
+
+        .check-item.completed {
+            background: #0f1c0f;
+            border-color: #2d7d32;
+        }
+
+        .check-item.completed span {
+            text-decoration: line-through;
+            color: #555;
+        }
+
+        .check-box {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #555;
+            border-radius: 3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .check-item.completed .check-box {
+            background: #2d7d32;
+            border-color: #2d7d32;
+            color: #fff;
+        }
+
+        /* Modal */
+        #itemModal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 5000;
+            display: none;
+            overflow-y: auto;
+        }
+
+        .modal-inner {
+            max-width: 1200px;
+            margin: 50px auto;
+            background: #111;
+            border: 1px solid var(--gold-dim);
+            padding: 0;
+            display: grid;
+            grid-template-columns: 1fr;
+            border-radius: 8px;
+            overflow: hidden;
+            opacity: 0;
+            transform: scale(0.9);
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        .modal-inner.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .close-btn {
+            position: fixed;
+            top: 30px;
+            right: 40px;
+            font-size: 3rem;
+            color: #fff;
+            cursor: pointer;
+            z-index: 5010;
+            transition: 0.3s;
+        }
+
+        .close-btn:hover {
+            color: var(--danger);
+            transform: rotate(90deg);
+        }
+
+        .modal-hero {
+            height: auto;
+            min-height: 250px;
+            position: relative;
+            border-bottom: 4px solid var(--gold-main);
+        }
+
+        .modal-img-container {
+            width: 100%;
+            background: radial-gradient(circle at center, #222 0%, #000 100%);
+            border-bottom: 2px solid var(--gold-dim);
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        #modalImg {
+            width: auto;
+            max-width: 100%;
+            height: 250px;
+            object-fit: contain;
+            filter: drop-shadow(0 0 15px rgba(201, 169, 89, 0.3));
+        }
+
+        .modal-content {
+            padding: 40px;
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 40px;
+            color: var(--text-bright);
+        }
+
+        .stat-panel {
+            background: #080808;
+            padding: 25px;
+            border: 1px solid #333;
+            height: fit-content;
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid #222;
+            padding: 12px 0;
+            font-family: 'Inter';
+            font-size: 0.9rem;
+            color: #fff;
+        }
+
+        .stat-label {
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .stat-val {
+            color: var(--gold-main);
+            font-weight: bold;
+            text-align: right;
+        }
+
+        .video-btn {
+            display: block;
+            width: 100%;
+            margin-top: 20px;
+            padding: 15px;
+            background: #222;
+            color: #fff;
+            text-decoration: none;
+            text-align: center;
+            font-family: 'Inter';
+            font-weight: bold;
+            border: 1px solid var(--youtube);
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .video-btn:hover {
+            background: var(--youtube);
+        }
+
+        .guide-panel h4 {
+            color: var(--gold-main);
+            font-size: 1.4rem;
+            margin: 30px 0 15px;
+            border-left: 3px solid var(--danger);
+            padding-left: 15px;
+        }
+
+        .guide-panel p {
+            color: #ddd;
+            line-height: 1.8;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        @media (max-width: 900px) {
+            .modal-content {
+                grid-template-columns: 1fr;
+            }
+            h1 {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            #modalImg {
+                height: 180px;
+            }
+        }
+
+        /* BUSCADOR */
+        .search-container {
+            max-width: 600px;
+            margin: 0 auto 40px;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 15px 50px 15px 20px;
+            background: var(--bg-panel);
+            border: 2px solid var(--gold-dim);
+            border-radius: 8px;
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--gold-main);
+            box-shadow: 0 0 10px rgba(201, 169, 89, 0.3);
+        }
+
+        .search-input::placeholder {
+            color: #666;
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gold-main);
+            font-size: 1.2rem;
+        }
+
+        .search-results {
+            text-align: center;
+            color: #888;
+            margin-top: 20px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .card.hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="back-link">← Volver al Inicio</a>
+        
+        <h1>Progreso del Sinluz</h1>
+        <p style="text-align: center; color: #888; margin-bottom: 40px;">Tu camino hacia convertirte en Señor del Círculo</p>
+
+        <div class="search-container">
+            <input type="text" id="searchInput" class="search-input" placeholder="🔍 Buscar runas, builds, jefes..." onkeyup="filterCards(this.value)">
+            <i class="fas fa-search search-icon"></i>
+            <div id="searchResults" class="search-results"></div>
+        </div>
+
+        <section id="runas">
+            <div class="section-header">
+                <h2>Las 7 Grandes Runas</h2>
+            </div>
+            <div class="grid" id="runes-grid"></div>
+        </section>
+
+        <section id="builds">
+            <div class="section-header">
+                <h2>Builds Meta (OP)</h2>
+            </div>
+            <div class="grid" id="builds-grid"></div>
+        </section>
+
+        <section id="jefes">
+            <div class="section-header">
+                <h2>Semidioses y Leyendas</h2>
+            </div>
+            <div class="grid" id="bosses-grid"></div>
+        </section>
+
+        <section id="checklist">
+            <div class="section-header">
+                <h2>Checklist de Progreso</h2>
+            </div>
+            <p style="margin-bottom:30px; color:#aaa;">Marca lo que ya has completado. Se guardará automáticamente.</p>
+            <div class="checklist-grid" id="checklistContainer"></div>
+        </section>
+    </div>
+
+    <div id="itemModal">
+        <div class="close-btn" onclick="closeModal()">×</div>
+        <div class="modal-inner">
+            <div class="modal-hero" id="modalHero"></div>
+            <div class="modal-content">
+                <div>
+                    <h2 class="cinzel" id="modalTitle" style="color:var(--gold-main); font-size:2.5rem; margin-bottom:5px;"></h2>
+                    <p id="modalSubtitle" style="color:#888; font-style:italic; margin-bottom:20px;"></p>
+                    <div class="stat-panel" id="modalStats"></div>
+                    <div id="videoContainer"></div>
+                </div>
+                <div class="guide-panel" id="modalGuide"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // FUNCIÓN ANTI-IMÁGENES ROTAS
+        const handleImgError = (img) => {
+            img.src = 'img/Logo.png';
+            img.onerror = null;
+            img.style.objectFit = 'contain';
+            img.style.padding = '10px';
+            img.style.background = '#000';
+        };
+
+        // BASE DE DATOS
+        const db = {
+            runes: [
+                {
+                    id: 'godrick',
+                    name: 'Gran Runa de Godrick',
+                    sub: 'La Mejor para Empezar',
+                    img: 'img/runa_godrick.jpg',
+                    stats: [{ l: 'Efecto', v: '+5 Todos los Stats' }, { l: 'Total', v: '+40 Niveles' }],
+                    guide: `
+                        <p>Al activarla con un Arco Rúnico, te da +5 en TODOS los atributos. Es brutal para el inicio del juego.</p>
+                        <br>
+                        <h4>📍 Dónde activarla (Torre Divina):</h4>
+                        <ul>
+                            <li>Torre Divina de Necrolimbo.</li>
+                            <li>Entra por la puerta principal del Castillo de Velo Tormenta y corre hacia el puente lleno de Golems gigantes (hacia el este).</li>
+                            <li>Usa el teletransportador al final del puente.</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'radahn',
+                    name: 'Gran Runa de Radahn',
+                    sub: 'Endgame Tank',
+                    img: 'img/runa_radahn.jpg',
+                    stats: [{ l: 'Vida', v: '+15%' }, { l: 'Stamina/PC', v: '+15%' }],
+                    guide: `
+                        <p>Perfecta para niveles altos donde +5 stats ya no importa tanto. Aumenta porcentualmente tu Vida, Aguante y Maná.</p>
+                        <br>
+                        <h4>📍 Dónde activarla:</h4>
+                        <ul>
+                            <li>Torre Divina de Caelid (al norte del pantano).</li>
+                            <li>Tienes que hacer parkour por las raíces y cornisas exteriores para subir. Cuidado con los soldados.</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'rykard',
+                    name: 'Gran Runa de Rykard',
+                    sub: 'Sustento Infinito',
+                    img: 'img/runa_rykard.jpg',
+                    stats: [{ l: 'Efecto', v: 'Robo de Vida' }, { l: 'Uso', v: 'Exploración' }],
+                    guide: `
+                        <p>Recuperas una gran cantidad de vida cada vez que matas a un enemigo. Te permite explorar mazmorras sin gastar viales.</p>
+                        <br>
+                        <h4>📍 Dónde activarla:</h4>
+                        <ul>
+                            <li>Torre Divina de Altus Oeste.</li>
+                            <li>Entra por la "Mina del Túnel Sellado" (donde conseguiste la Esfera de Minero 2) para salir por detrás hacia la torre.</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'morgott',
+                    name: 'Gran Runa de Morgott',
+                    sub: 'La Runa con Más Vida',
+                    img: 'img/runa_morgoptt.jpg',
+                    stats: [{ l: 'Vida Máxima', v: '+25%' }, { l: 'Uso', v: 'Jefes Difíciles' }],
+                    guide: `
+                        <p>Otorga el mayor aumento de vida del juego (más que la de Radahn). Es vital para no morir de un golpe contra Malenia o el jefe final.</p>
+                        <br>
+                        <h4>📍 Dónde activarla:</h4>
+                        <ul>
+                            <li>Torre Divina de Altus Este.</li>
+                            <li>Mismo camino que para ir al elevador de Rold (camino a los Picos de los Gigantes), pero toma el puente de la derecha. Te atacarán dos jefes (Mellizos).</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'malenia',
+                    name: 'Gran Runa de Malenia',
+                    sub: 'Riesgo / Recompensa',
+                    img: 'img/runa_malenia.jpg',
+                    stats: [{ l: 'Efecto', v: 'Recuperación' }, { l: 'Debuff', v: '-Curación Vial' }],
+                    guide: `
+                        <p>Funciona como Bloodborne: si te golpean, tienes unos segundos para devolver el golpe y recuperar la vida perdida. Pero tus frascos curan menos.</p>
+                        <br>
+                        <h4>📍 Dónde activarla:</h4>
+                        <ul>
+                            <li>Torre Divina Aislada (en medio del mar).</li>
+                            <li>Usa el teletransportador en el "Puente Divino" de Leyndell (donde está el Golem gigante) o desde la trampa del cofre en la Torre del Retorno.</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'mohg',
+                    name: 'Gran Runa de Mohg',
+                    sub: 'Buff para Invocaciones',
+                    img: 'img/runa_mohg.jpg',
+                    stats: [{ l: 'Efecto', v: 'Buff Espíritus' }, { l: 'Invasión', v: 'Mejorada' }],
+                    guide: `
+                        <p>Otorga una bendición de sangre a tus cenizas de invocación (o a los monstruos cercanos si invades). Cuando matan a alguien, te curas.</p>
+                        <br>
+                        <h4>📍 Dónde activarla:</h4>
+                        <ul>
+                            <li>Torre Divina de Altus Este (La misma que la de Morgott).</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'unborn',
+                    name: 'Runa de los Nonatos',
+                    sub: 'Renacer (Respec)',
+                    img: 'img/runa_renala.jpg',
+                    stats: [{ l: 'Uso', v: 'Cambiar Stats' }, { l: 'Item', v: 'Lágrima Larvaria' }],
+                    guide: `
+                        <p>No se puede equipar. Simplemente te permite hablar con Rennala para reasignar todos tus puntos de nivel y cambiar tu apariencia.</p>
+                        <br>
+                        <h4>📍 Ubicación:</h4>
+                        <ul>
+                            <li>Gran Biblioteca de Raya Lucaria (tras vencer a Rennala).</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                }
+            ],
+            builds: [
+                {
+                    id: 'bleed',
+                    name: 'Samurái de Sangre',
+                    sub: 'Build Sangrado (Arcano)',
+                    img: 'https://eldenring.wiki.fextralife.com/file/Elden-Ring/white_mask_helm_elden_ring_wiki_guide_200px.png',
+                    stats: [{ l: 'Arma', v: 'Ríos de Sangre' }, { l: 'Stat', v: 'Arcano 50+' }],
+                    guide: `
+                        <p>La build más famosa y "rota" del juego. Derrite a los jefes provocando hemorragias constantes.</p>
+                        <br>
+                        <h4>🛠️ Equipamiento Clave:</h4>
+                        <ul>
+                            <li><strong>Arma:</strong> Ríos de Sangre (Mano Dcha) + Uchigatana Oculta (Mano Izq).</li>
+                            <li><strong>Casco:</strong> Máscara Blanca (Aumenta daño al sangrar).</li>
+                            <li><strong>Talismán:</strong> Exaltación del Señor de la Sangre.</li>
+                            <li><strong>Buffs:</strong> Seppuku y Llama, dame fuerza.</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'mage',
+                    name: 'Mago Oneshot (Cometa)',
+                    sub: 'Build Inteligencia Pura',
+                    img: 'https://eldenring.wiki.fextralife.com/file/Elden-Ring/lusats_glintstone_staff_weapon_elden_ring_wiki_guide_200px.png',
+                    stats: [{ l: 'Hechizo', v: 'Cometa Azur' }, { l: 'Stat', v: 'Inteligencia 80' }],
+                    guide: `
+                        <p>Diseñada para borrar a los jefes del mapa en 5 segundos sin que te toquen. El famoso "Kamehameha".</p>
+                        <br>
+                        <h4>🛠️ Equipamiento Clave:</h4>
+                        <ul>
+                            <li><strong>Bastón:</strong> Bastón de Lusat (Potencia daño, gasta más maná).</li>
+                            <li><strong>Vial:</strong> Lágrima Oculta Cerúlea (Maná infinito 15s).</li>
+                            <li><strong>Hechizo:</strong> Cometa Azur + Terra Magica.</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'paladin',
+                    name: 'Paladín Inmortal',
+                    sub: 'Build Fuerza / Fe',
+                    img: 'img/blasfema.jpg',
+                    stats: [{ l: 'Arma', v: 'Blasfema' }, { l: 'Supervivencia', v: 'Infinita' }],
+                    guide: `
+                        <p>Literalmente no puedes morir. Cada golpe te cura, y tienes defensa y daño de fuego masivo.</p>
+                        <br>
+                        <h4>🛠️ Equipamiento Clave:</h4>
+                        <ul>
+                            <li><strong>Arma:</strong> Hoja Blasfema (Su skill cura mucha vida).</li>
+                            <li><strong>Talismán:</strong> Fragmento de Alexander + Icono de Godfrey.</li>
+                            <li><strong>Encantamientos:</strong> Voto Dorado y Llama, dame fuerza.</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'bonk',
+                    name: 'Gigante Aplastador',
+                    sub: 'Build Fuerza Pura',
+                    img: 'https://eldenring.wiki.fextralife.com/file/Elden-Ring/giant-crusher_colossal_hammer_elden_ring_wiki_guide_200px.png',
+                    stats: [{ l: 'Arma', v: 'Trituradora' }, { l: 'Stat', v: 'Fuerza 99' }],
+                    guide: `
+                        <p>La estrategia es simple: saltar y golpear (Bonk). Rompe la postura de casi cualquier enemigo de 2 golpes.</p>
+                        <br>
+                        <h4>🛠️ Equipamiento Clave:</h4>
+                        <ul>
+                            <li><strong>Arma:</strong> Trituradora de Gigantes (con ceniza Determinación de Caballero Real).</li>
+                            <li><strong>Pecho:</strong> Plumas Negras (Potencia salto).</li>
+                            <li><strong>Talismán:</strong> Insignia con Garra (+Daño salto).</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                }
+            ],
+            bosses: [
+                {
+                    id: 'margit',
+                    name: 'Margit, el Augurio Caído',
+                    sub: 'Primer Gran Filtro',
+                    img: 'img/biss_margit.jpg',
+                    stats: [{ l: 'Debilidad', v: 'Sangrado/Grilletes' }, { l: 'Nivel Rec.', v: '20-25' }],
+                    guide: `
+                        <p>El jefe que enseña a jugar. Sus ataques retardados castigan el "panic roll" (rodar sin pensar).</p>
+                        <br>
+                        <h4>💡 Estrategia para ganar:</h4>
+                        <ul>
+                            <li><strong>Objeto Clave:</strong> Compra los "Grilletes de Margit" a Parches para aturdirlo 2 veces en la primera fase.</li>
+                            <li><strong>Invocación:</strong> Usa los Lobos Solitarios o la Medusa para distraerlo.</li>
+                            <li>Invoca al hechicero Rogier justo antes de la niebla.</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'godrick',
+                    name: 'Godrick el Injertado',
+                    sub: 'Señor de Velo Tormenta',
+                    img: 'img/boss_godrick.jpg',
+                    stats: [{ l: 'Recompensa', v: 'Gran Runa' }, { l: 'Fase 2', v: 'Dragón' }],
+                    guide: `
+                        <p>El semidiós más débil, pero peligroso por su fuego. "¡Contemplad, un verdadero dragón!"</p>
+                        <br>
+                        <h4>📍 Consejos de Combate:</h4>
+                        <ul>
+                            <li>En la fase 2, cuando empiece a gritar y cortarse el brazo, CORRE hacia él para ponerte a su espalda. Es el lugar más seguro.</li>
+                            <li>Salta sus ataques de terremoto (golpe al suelo) en lugar de rodar.</li>
+                            <li>Habla con la guerrera Nepheli Loux cerca de la celda aislada para invocarla.</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'rennala',
+                    name: 'Rennala, Reina de la Luna',
+                    sub: 'La Maga de Raya Lucaria',
+                    img: 'img/boss_renala.jpg',
+                    stats: [{ l: 'Resistencia', v: 'Alta a Magia' }, { l: 'Debilidad', v: 'Físico' }],
+                    guide: `
+                        <p>Un combate visualmente hermoso dividido en dos fases muy distintas. Es vital para poder renacer (cambiar stats).</p>
+                        <br>
+                        <h4>💡 Cómo vencerla:</h4>
+                        <ul>
+                            <li><strong>Fase 1:</strong> Golpea a los estudiantes que tienen un aura dorada ("cantando") para hacer caer a Rennala.</li>
+                            <li><strong>Fase 2:</strong> Es muy fácil aturdirla (stagger). Usa armas pesadas o agresivas.</li>
+                            <li>Si invoca dragones o gigantes, simplemente corre hasta que desaparezcan.</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'radahn',
+                    name: 'Radahn, Azote de las Estrellas',
+                    sub: 'Festival de Combate (Raid)',
+                    img: 'img/boss_radahn.jpg',
+                    stats: [{ l: 'Debilidad', v: 'Putrefacción Roja' }, { l: 'Mecánica', v: 'Invocar NPCs' }],
+                    guide: `
+                        <p>El combate más épico del early-mid game. Permite invocar a decenas de NPCs a la vez.</p>
+                        <br>
+                        <h4>📍 Estrategia "Queso" (Fácil):</h4>
+                        <ul>
+                            <li>No pelees cuerpo a cuerpo si te cuesta. Cabalga con Torrente resucitando a los NPCs infinitamente.</li>
+                            <li>Usa el encantamiento "Aliento Podrido" (Dragón) para infectarlo y huye hasta que muera.</li>
+                            <li>Cuidado con el meteorito en la Fase 2: corre en línea recta hacia un lado.</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'rykard',
+                    name: 'Rykard, Señor de la Blasfemia',
+                    sub: 'Gimmick Boss (Arma Especial)',
+                    img: 'img/boss_rykard.jpg',
+                    stats: [{ l: 'Arma Clave', v: 'Cazador de Serpientes' }, { l: 'Daño', v: 'Fuego/Lava' }],
+                    guide: `
+                        <p>No uses tus armas normales. Al entrar, coge la lanza <strong>"Cazador de Serpientes"</strong> a la izquierda. No necesitas stats para usarla.</p>
+                        <br>
+                        <h4>💡 Truco:</h4>
+                        <ul>
+                            <li>Mejora la lanza un poco en la herrería si te cuesta.</li>
+                            <li>El ataque especial de la lanza (L2/LT) lo aturde casi siempre. Spamea ese ataque con frascos de maná azules.</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'morgott',
+                    name: 'Morgott, Rey de los Augurios',
+                    sub: 'El Guardián de la Capital',
+                    img: 'img/boss_morgott.jpg',
+                    stats: [{ l: 'Debilidad', v: 'Grilletes Margit' }, { l: 'Requisito', v: 'Nivel 80+' }],
+                    guide: `
+                        <p>La verdadera forma de Margit. Es mucho más rápido y agresivo, mezclando espadas santas con martillos y dagas.</p>
+                        <br>
+                        <h4>📍 Consejos:</h4>
+                        <ul>
+                            <li>El objeto "Grilletes de Margit" TAMBIÉN funciona aquí en la primera fase.</li>
+                            <li>Invoca a Melina (sí, ella pelea) justo antes de la puerta. Es una gran ayuda curando y atacando.</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'giant',
+                    name: 'Gigante de Fuego',
+                    sub: 'El Portero del Final',
+                    img: 'img/boss_firegiant.jpg',
+                    stats: [{ l: 'HP', v: 'Masiva' }, { l: 'Punto Débil', v: 'Tobillo Izq / Ojo' }],
+                    guide: `
+                        <p>Uno de los jefes más odiados por su enorme vida y capacidad de rodar lejos.</p>
+                        <br>
+                        <h4>💡 Estrategia:</h4>
+                        <ul>
+                            <li><strong>Fase 1:</strong> Pégale siempre en el tobillo izquierdo (el que tiene una cuerda) hasta que se rompa.</li>
+                            <li><strong>Fase 2:</strong> Cuando se arranque la pierna, ataca a las manos o al ojo si puedes, pero lo más seguro es quedarse detrás y tener paciencia.</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'godskin',
+                    name: 'Dúo Sacrodermo',
+                    sub: 'El Muro de Farum Azula',
+                    img: 'img/boss_duo.jpg',
+                    stats: [{ l: 'Debilidad', v: 'SUEÑO (Sleep)' }, { l: 'Dificultad', v: 'Injusta' }],
+                    guide: `
+                        <p>Dos jefes a la vez que reviven si matas a uno. Es considerado uno de los combates más molestos.</p>
+                        <br>
+                        <h4>📍 La Solución Maestra (Sleep Pots):</h4>
+                        <ul>
+                            <li>Fabrica <strong>Frascos de Sueño</strong> (necesitas Lirios de Trina).</li>
+                            <li>Tírale uno al grandullón (Noble) para dormirlo.</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'maliketh',
+                    name: 'Maliketh, la Hoja Negra',
+                    sub: 'Vínculo de Farum Azula',
+                    img: 'img/maliketh.jpg',
+                    stats: [{ l: 'Debilidad', v: 'Sagrado' }, { l: 'Nivel Rec.', v: '120+' }],
+                    guide: `
+                        <p>Un jefe final con movimientos rápidos y letales. Evita el estado "mutilación" manteniendo distancia cuando carga.</p>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'godfrey',
+                    name: 'Godfrey, Primer Señor Elden',
+                    sub: 'Antiguo Señor',
+                    img: 'img/godfrey.jpg',
+                    stats: [{ l: 'Recompensa', v: 'Gran Runa' }, { l: 'Fase 2', v: 'Ilíada' }],
+                    guide: `
+                        <p>Rápido y con golpes aplastantes. Permanece a su espalda y esquiva en el momento justo tras el rugido.</p>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'radagon',
+                    name: 'Radagon de la Orden Dorada',
+                    sub: 'Combinación Final',
+                    img: 'https://oyster.ignimgs.com/mediawiki/apis.ign.com/elden-ring/a/a9/Radagon_of_the_Golden_Order.jpg',
+                    stats: [{ l: 'Debilidad', v: 'Sagrado' }, { l: 'HP', v: '13k aprox.' }],
+                    guide: `
+                        <p>Formidable en agilidad. Prefiere ataques rápidos y combos; responde con parry o esquiva hacia atrás.</p>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'beast',
+                    name: 'Bestia del Anillo',
+                    sub: 'Elden Beast (Final)',
+                    img: 'img/elden beast.jpg',
+                    stats: [{ l: 'HP', v: 'Masiva' }, { l: 'Fase', v: 'Eterea' }],
+                    guide: `
+                        <p>Combate final con movimientos espectrales; es más una coreografía que un enfrentamiento tradicional.</p>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'malenia',
+                    name: 'Malenia, La Desgarradora',
+                    sub: 'Jefa Única (Malenia)',
+                    img: 'img/malenia_boss.jpg',
+                    stats: [{ l: 'Debilidad', v: 'Parry/Poise' }, { l: 'Peligro', v: 'Alto' }],
+                    guide: `
+                        <p>Considerada la jefa más difícil. Su habilidad para curarse con cada golpe te obliga a interrumpir y esquivar perfectamente.</p>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'mohg',
+                    name: 'Mohg, Señor de la Sangre',
+                    sub: 'Culto Carmesí',
+                    img: 'img/boss_mohj.jpg',
+                    stats: [{ l: 'Debilidad', v: 'Sagrado' }, { l: 'Mecánica', v: 'Sangre' }],
+                    guide: `
+                        <p>Controla maldiciones de sangre y puede teletransportarse. Lleva resistencia alta a sangrado o usa curaciones frecuentes.</p>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'placi',
+                    name: 'Placidusax, Señor Dragón',
+                    sub: 'Recuerdo Antiguo',
+                    img: 'img/boss_placidusax.jpg',
+                    stats: [{ l: 'HP', v: '26k' }],
+                    guide: `
+                        <p>Un combate fácil si evitas sus saltos y rodillas; dispara a su cabeza cuando aterriza para daño extra.</p>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'forti',
+                    name: 'Fortissax, Guardián Lich',
+                    sub: 'Secreto (Recuerdo)',
+                    img: 'https://oyster.ignimgs.com/mediawiki/apis.ign.com/elden-ring/2/2e/Lichdragon_Fortissax.jpg',
+                    stats: [{ l: 'HP', v: '12k' }],
+                    guide: `
+                        <p>Jefe con fases y ataques mágicos; usa resistencia mágica o grandes curaciones entre fases.</p>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'astel',
+                    name: 'Astel, Nacido del Vacío',
+                    sub: 'Recuerdo',
+                    img: 'https://oyster.ignimgs.com/mediawiki/apis.ign.com/elden-ring/1/18/Astel_Naturalborn_of_the_Void.jpg',
+                    stats: [{ l: 'HP', v: '11k' }],
+                    guide: `
+                        <p>Jefe de aire y gravedad; evita volver la mirada cuando invoca rayos celestes.</p>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'ancestor',
+                    name: 'Espíritu Ancestral',
+                    sub: 'Recuerdo',
+                    img: 'https://oyster.ignimgs.com/mediawiki/apis.ign.com/elden-ring/3/3e/Regal_Ancestor_Spirit.jpg',
+                    stats: [{ l: 'HP', v: '6k' }],
+                    guide: `
+                        <p>Un adversario ágil con combos rápidos y cambios de dirección; intenta golpear tras su combo principal.</p>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                }
+            ]
+        };
+
+        // RENDERIZADO
+        function render(cat, containerId) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            
+            container.innerHTML = '';
+            const items = db[cat];
+
+            items.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.onclick = () => openModal(cat, item.id);
+
+                let tagClass = 'legend';
+                if (item.sub.includes('Sangre') || item.sub.includes('Sangrado')) tagClass = 'meta';
+                else if (item.sub.includes('Legendaria') || item.sub.includes('Legendario')) tagClass = 'legend';
+
+                card.innerHTML = `
+                    <div class="card-img-wrap">
+                        <img src="${item.img}" loading="lazy" decoding="async" onerror="handleImgError(this)">
+                        <span class="tag ${tagClass}">${item.sub || 'Objeto'}</span>
+                    </div>
+                    <div class="card-content">
+                        <h3>${item.name}</h3>
+                        <p style="color:#666;">${item.stats[0]?.v || ''}</p>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // MODAL
+        function openModal(cat, id) {
+            const item = db[cat].find(i => i.id === id);
+            if (!item) return;
+
+            const modalHero = document.getElementById('modalHero');
+            if (modalHero) {
+                modalHero.innerHTML = `
+                    <div class="modal-img-container">
+                        <img src="${item.img}" id="modalImg" onerror="handleImgError(this)">
+                    </div>
+                `;
+            }
+
+            document.getElementById('modalTitle').innerText = item.name;
+            document.getElementById('modalSubtitle').innerText = item.sub;
+
+            let stats = '';
+            if (item.stats) {
+                item.stats.forEach(s => stats += `<div class="stat-row"><span class="stat-label">${s.l}</span><span class="stat-val">${s.v}</span></div>`);
+            }
+            document.getElementById('modalStats').innerHTML = stats;
+            document.getElementById('modalGuide').innerHTML = `<h4>GUÍA</h4><div>${item.guide}</div>`;
+
+            const vidContainer = document.getElementById('videoContainer');
+            if (item.videoId && item.videoId !== 'ID_VIDEO' && item.videoId !== 'ID_VIDEO_AQUI') {
+                vidContainer.innerHTML = `<a href="https://www.youtube.com/watch?v=${item.videoId}" target="_blank" class="video-btn"><i class="fab fa-youtube"></i> VER VÍDEO GUÍA</a>`;
+            } else {
+                vidContainer.innerHTML = `<a href="https://www.youtube.com/results?search_query=Elden+Ring+${encodeURIComponent(item.name)}+Location" target="_blank" class="video-btn"><i class="fab fa-youtube"></i> BUSCAR GUÍA</a>`;
+            }
+
+            const modal = document.getElementById('itemModal');
+            const inner = modal.querySelector('.modal-inner');
+            modal.style.display = 'block';
+            void modal.offsetWidth;
+            inner.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('itemModal');
+            const inner = modal.querySelector('.modal-inner');
+            inner.classList.remove('active');
+
+            setTimeout(() => {
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+                document.getElementById('videoContainer').innerHTML = '';
+            }, 300);
+        }
+
+        // Checklist
+        const checkItems = [
+            "Obtener Torrente", "Matar a Margit", "Matar a Godrick",
+            "Activar Gran Runa Godrick", "Academia Raya Lucaria", "Matar a Rennala",
+            "Matar a Radahn", "Entrar en Nokron", "Conseguir Lágrima Mimética", "Hoja Dactilocida (Ranni)",
+            "Matar a Rykard", "Leyndell Capital", "Matar a Morgott", "Picos de los Gigantes", "Matar Gigante de Fuego",
+            "Quemar el Árbol", "Matar Dúo Sacrodermo", "Matar a Maliketh", "Godfrey / Hoarah Loux", "Radagon / Elden Beast"
+        ];
+
+        function renderChecklist() {
+            const container = document.getElementById('checklistContainer');
+            const saved = JSON.parse(localStorage.getItem('eldenChecklist')) || {};
+            container.innerHTML = '';
+            checkItems.forEach(item => {
+                const isChecked = saved[item];
+                const div = document.createElement('div');
+                div.className = `check-item ${isChecked ? 'completed' : ''}`;
+                div.onclick = () => toggleCheck(item);
+                div.innerHTML = `<div class="check-box">${isChecked ? '✓' : ''}</div><span>${item}</span>`;
+                container.appendChild(div);
+            });
+        }
+
+        function toggleCheck(item) {
+            const saved = JSON.parse(localStorage.getItem('eldenChecklist')) || {};
+            saved[item] = !saved[item];
+            localStorage.setItem('eldenChecklist', JSON.stringify(saved));
+            renderChecklist();
+        }
+
+        // INIT
+        render('runes', 'runes-grid');
+        render('builds', 'builds-grid');
+        render('bosses', 'bosses-grid');
+        renderChecklist();
+
+        // Cerrar modal con ESC
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+
+        // BUSCADOR
+        function filterCards(searchText) {
+            const search = searchText.toLowerCase().trim();
+            const allCards = document.querySelectorAll('.card');
+            const resultsDiv = document.getElementById('searchResults');
+            let visibleCount = 0;
+
+            allCards.forEach(card => {
+                const name = card.querySelector('h3')?.textContent.toLowerCase() || '';
+                const sub = card.querySelector('.tag')?.textContent.toLowerCase() || '';
+                const stats = card.querySelector('.card-content p')?.textContent.toLowerCase() || '';
+                
+                const matches = name.includes(search) || sub.includes(search) || stats.includes(search);
+                
+                if (matches || search === '') {
+                    card.classList.remove('hidden');
+                    visibleCount++;
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+
+            // Mostrar resultados
+            if (search === '') {
+                resultsDiv.textContent = '';
+            } else {
+                resultsDiv.textContent = visibleCount > 0 
+                    ? `${visibleCount} resultado${visibleCount !== 1 ? 's' : ''} encontrado${visibleCount !== 1 ? 's' : ''}`
+                    : 'No se encontraron resultados';
+            }
+        }
+    </script>
+</body>
+</html>
