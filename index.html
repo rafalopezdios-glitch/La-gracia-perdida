@@ -1,0 +1,3492 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO / Open Graph -->
+    <meta name="description"
+        content="La mejor guía de Elden Ring en español (2025). Mapas del DLC Shadow of the Erdtree, ubicaciones de armas, mejores builds, jefes y secretos.">
+    <meta name="keywords"
+        content="Elden Ring, Guía, Shadow of the Erdtree, Builds, Armas, Jefes, Mapa, Español, Trucos, Runas">
+    <meta name="author" content="Elden Archive">
+
+    <meta property="og:title" content="Elden Ring: La Guía Definitiva (DLC Incluido)">
+    <meta property="og:description"
+        content="Encuentra todas las armas, piedras y secretos. Mapa interactivo y builds rotas para pasarte el juego.">
+    <meta property="og:image"
+        content="https://image.api.playstation.com/vulcan/ap/rnd/202110/2000/phvVT0qZfcRms5qDAk0SI3CM.png">
+    <meta property="og:type" content="website">
+
+    <link rel="icon"
+        href="https://eldenring.wiki.fextralife.com/file/Elden-Ring/rune_arc_icon_elden_ring_wiki_guide_200px.png"
+        type="image/x-icon">
+
+    <title>La Gracia Perdida | Guía de Elden Ring Paso a Paso (100%)</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;800&family=Cormorant+Garamond:wght@400;600&family=Inter:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- CORE VISUALS --- */
+        :root {
+            --bg-deep: #050505;
+            --bg-panel: #0e0e0e;
+            --gold-main: #c9a959;
+            --gold-glow: #ffeebb;
+            --gold-dim: #5c4d26;
+            --text-main: #e0e0e0;
+            --text-bright: #ffffff;
+            --danger: #9e1a1a;
+            --magic: #1d5b7a;
+            --youtube: #ff0000;
+            --msg-bg: #1a1a1a;
+            --check-bg: #111;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            /* Fondo radial sutil y estático que no consume recursos */
+            background-image: radial-gradient(circle at 50% 0%, #1a1a0a 0%, #050505 60%);
+            background-attachment: fixed;
+            /* El fondo se queda quieto al hacer scroll */
+            color: var(--text-main);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 19px;
+            overflow-x: hidden;
+        }
+
+        /* --- ANIMACIONES DE FONDO --- */
+        /* Partículas removidas */
+
+
+        /* --- SCROLLBAR PERSONALIZADA (Adiós barra blanca fea) --- */
+
+        /* Esto afecta a TODA la web (Sidebar, Página principal, DLC) */
+        ::-webkit-scrollbar {
+            width: 8px;
+            /* Más fina y elegante */
+            height: 8px;
+            /* Para barras horizontales */
+        }
+
+        /* El fondo de la barra (El carril) */
+        ::-webkit-scrollbar-track {
+            background: #050505;
+            /* Negro profundo para que no se note */
+        }
+
+        /* La parte que se mueve (El pulgar) */
+        ::-webkit-scrollbar-thumb {
+            background: var(--gold-dim);
+            /* Dorado oscuro por defecto */
+            border-radius: 4px;
+            /* Bordes redondeados */
+            border: 1px solid #000;
+            /* Un pequeño borde para separarla */
+        }
+
+        /* Cuando pasas el ratón por encima */
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--gold-main);
+            /* Brilla en dorado intenso */
+            box-shadow: 0 0 10px var(--gold-main);
+            /* Efecto neón sutil */
+        }
+
+        /* Soporte para Firefox (Navegadores alternativos) */
+        * {
+            scrollbar-width: thin;
+            scrollbar-color: var(--gold-dim) #050505;
+        }
+
+
+        /* --- TIPOGRAFÍA & NAV --- */
+        h1,
+        h2,
+        h3,
+        .cinzel {
+            font-family: 'Cinzel', serif;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(5, 5, 5, 0.98);
+            border-bottom: 1px solid var(--gold-dim);
+            padding: 10px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 5px 20px #000;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--gold-main);
+            text-shadow: 0 0 10px rgba(201, 169, 89, 0.5);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            transition: 0.3s;
+            padding: 5px 8px;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold-main);
+            text-shadow: 0 0 8px var(--gold-main);
+        }
+
+        .nav-links a.special {
+            color: #fff;
+            border: 1px solid var(--gold-main);
+            border-radius: 4px;
+        }
+
+        /* --- HERO --- */
+        header {
+            height: 85vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.6), var(--bg-deep)), url('https://image.api.playstation.com/vulcan/ap/rnd/202110/2000/phvVT0qZfcRms5qDAk0SI3CM.png');
+            background-size: cover;
+            background-position: center;
+            border-bottom: 2px solid var(--gold-dim);
+        }
+
+        header h1 {
+            font-size: 5rem;
+            color: var(--gold-main);
+            text-shadow: 0 0 30px #000;
+            text-align: center;
+            margin-bottom: 0;
+        }
+
+        header p {
+            font-size: 1.5rem;
+            letter-spacing: 5px;
+            margin-top: 10px;
+            color: #fff;
+        }
+
+        /* --- LAYOUT --- */
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        section {
+            padding: 80px 0;
+            border-bottom: 1px solid #1a1a1a;
+        }
+
+        .section-header {
+            margin-bottom: 50px;
+            border-left: 4px solid var(--gold-main);
+            padding-left: 20px;
+        }
+
+        .section-header h2 {
+            font-size: 2.8rem;
+            color: var(--text-main);
+        }
+
+        /* --- ESTILOS PÁGINA DLC --- */
+        #dlcPage {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: #050505;
+            /* Fondo muy oscuro */
+            z-index: 3000;
+            /* Por encima de todo */
+            overflow-y: auto;
+            display: none;
+            padding: 40px;
+            background-image: radial-gradient(circle at top, #2a1a05 0%, #000 60%);
+        }
+
+        .dlc-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #ffcc00;
+            padding-bottom: 20px;
+            margin-bottom: 40px;
+            position: sticky;
+            top: 0;
+            background: rgba(5, 5, 5, 0.95);
+            z-index: 10;
+            padding-top: 20px;
+        }
+
+        .back-btn {
+            background: transparent;
+            padding: 10px 18px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 700;
+            border: 1px solid rgba(255, 204, 0, 0.15);
+            color: #ffcc00;
+        }
+
+        /* --- NUEVA NAVEGACIÓN: SIDEBAR (Escritorio) & HAMBURGUESA (Móvil) --- */
+
+        /* Botón Móvil (Hamburguesa) */
+        .mobile-toggle {
+            display: none;
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 2000;
+            background: #000;
+            border: 1px solid var(--gold-main);
+            color: var(--gold-main);
+            padding: 10px 15px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        /* La Barra Lateral */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            width: 260px;
+            background: rgba(10, 10, 10, 0.98);
+            border-right: 1px solid var(--gold-dim);
+            padding: 30px 20px;
+            overflow-y: auto;
+            z-index: 1500;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            box-shadow: 5px 0 20px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s ease;
+        }
+
+        /* Logo en la Barra */
+        .sidebar-logo {
+            font-family: 'Cinzel', serif;
+            font-size: 1.6rem;
+            color: var(--gold-main);
+            text-align: center;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(201, 169, 89, 0.3);
+            border-bottom: 1px solid var(--gold-dim);
+            padding-bottom: 20px;
+        }
+
+        /* Grupos de Enlaces */
+        .nav-group {
+            margin-bottom: 15px;
+        }
+
+        .nav-group h4 {
+            color: #666;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            font-family: 'Inter';
+            border-left: 2px solid var(--danger);
+            padding-left: 10px;
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 10px 15px;
+            color: #ccc;
+            text-decoration: none;
+            font-family: 'Inter';
+            font-size: 0.9rem;
+            transition: 0.2s;
+            border-radius: 4px;
+        }
+
+        .sidebar a:hover {
+            background: linear-gradient(90deg, #1a1a1a, transparent);
+            color: var(--gold-main);
+            padding-left: 20px;
+            border-left: 2px solid var(--gold-main);
+        }
+
+        .sidebar a.highlight {
+            color: #000;
+            background: var(--gold-main);
+            font-weight: bold;
+            text-align: center;
+            border: none;
+            margin-bottom: 10px;
+        }
+
+        .sidebar a.highlight:hover {
+            padding-left: 15px;
+            opacity: 0.9;
+        }
+
+        /* Ajuste del contenido principal para que no se tape */
+        body {
+            padding-left: 260px;
+        }
+
+        /* Mueve todo a la derecha en PC */
+        nav {
+            display: none;
+        }
+
+        /* Ocultar nav antigua si quedaba algo */
+
+        /* --- RESPONSIVE (MÓVIL) --- */
+        @media (max-width: 900px) {
+            body {
+                padding-left: 0;
+            }
+
+            /* En móvil quitamos el margen */
+
+            .mobile-toggle {
+                display: block;
+            }
+
+            /* Mostrar botón menú */
+
+            .sidebar {
+                transform: translateX(-100%);
+                /* Ocultar barra a la izquierda */
+                width: 80%;
+                /* Que ocupe casi toda la pantalla al abrir */
+                background: #080808;
+            }
+
+            .sidebar.active {
+                transform: translateX(0);
+            }
+
+            /* Mostrar al activar */
+
+            /* Sombra oscura al abrir menú */
+            .overlay {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.8);
+                z-index: 1400;
+                display: none;
+            }
+
+            .overlay.active {
+                display: block;
+            }
+        }
+
+        /* --- GRID DE TARJETAS --- */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--bg-panel);
+            border: 1px solid #222;
+            border-radius: 6px;
+            overflow: hidden;
+            cursor: pointer;
+            position: relative;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px); /* Se levanta un poco */
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+            border-color: var(--gold-main); /* El borde se pone dorado brillante */
+        }
+        
+        .card:hover h3 {
+            color: var(--gold-main); /* El título también se ilumina */
+        }
+
+        .card-img-wrap {
+            height: 180px;
+            background: #000;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 1px solid #333;
+        }
+
+        .card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.5s;
+            opacity: 0.9;
+        }
+
+        .card-img-wrap img {
+            width: 100%;
+            height: 180px; /* Altura fija para que todas sean iguales */
+            object-fit: contain; /* TRUCO: 'contain' no estira la imagen, la ajusta */
+            background-color: #050505; /* Fondo negro suave para rellenar el hueco */
+            padding: 10px; /* Un poco de aire alrededor del objeto */
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover img {
+            transform: scale(1.1);
+            opacity: 1;
+        }
+
+        /* Fallback Elegante */
+        .fallback-card {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #111, #222);
+            color: #333;
+            font-size: 4rem;
+            position: absolute;
+            top: 0;
+            left: 0;
+            border-bottom: 2px solid var(--gold-dim);
+        }
+
+        .fallback-card i {
+            color: var(--gold-dim);
+            text-shadow: 0 0 20px rgba(201, 169, 89, 0.2);
+        }
+
+        .card-content {
+            padding: 20px;
+        }
+
+        .tag {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            padding: 4px 10px;
+            font-size: 0.75rem;
+            background: #333;
+            color: #fff;
+            border-radius: 2px;
+            text-transform: uppercase;
+            font-family: 'Inter';
+            font-weight: bold;
+            z-index: 5;
+            box-shadow: 0 2px 5px #000;
+        }
+
+        .tag.meta {
+            background: var(--danger);
+        }
+
+        .tag.legend {
+            background: var(--gold-main);
+            color: #000;
+        }
+
+        .tag.god {
+            background: #fff;
+            color: #000;
+            border: 2px solid var(--gold-main);
+            font-weight: 900;
+        }
+
+        .tag.spirit {
+            background: #4a6fa5;
+            border: 1px solid #fff;
+        }
+
+        .tag.class {
+            background: #fff;
+            color: #000;
+            font-weight: 900;
+        }
+
+        .tag.tear {
+            background: #205c75;
+            border: 1px solid #fff;
+        }
+
+        /* --- BUTTON VER TODO --- */
+        .view-all-btn {
+            display: block;
+            width: 100%;
+            padding: 20px;
+            margin-top: 40px;
+            background: linear-gradient(45deg, var(--gold-dim), var(--gold-main));
+            color: #000;
+            text-align: center;
+            font-family: 'Cinzel';
+            font-weight: bold;
+            font-size: 1.5rem;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .view-all-btn:hover {
+            transform: scale(1.02);
+            color: #fff;
+        }
+
+        /* --- ARSENAL COMPLETO PAGE --- */
+        #fullArsenalPage {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: var(--bg-deep);
+            z-index: 2000;
+            overflow-y: auto;
+            display: none;
+            padding: 40px;
+        }
+
+        .arsenal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--gold-main);
+            padding-bottom: 20px;
+            margin-bottom: 40px;
+            position: sticky;
+            top: 0;
+            background: var(--bg-deep);
+            z-index: 10;
+            padding-top: 20px;
+        }
+
+        .back-btn {
+            background: transparent;
+            border: 1px solid var(--text-muted);
+            color: var(--text-main);
+            padding: 10px 25px;
+            cursor: pointer;
+            font-family: 'Inter';
+            text-transform: uppercase;
+        }
+
+        .back-btn:hover {
+            border-color: var(--gold-main);
+            color: var(--gold-main);
+        }
+
+        .search-bar {
+            padding: 12px 20px;
+            width: 300px;
+            background: #111;
+            border: 1px solid #333;
+            color: #fff;
+            font-family: 'Inter';
+        }
+
+        /* --- COMUNIDAD & CHECKLIST --- */
+        .community-container {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 50px;
+        }
+
+        .post-form {
+            background: var(--bg-panel);
+            padding: 30px;
+            border: 1px solid #333;
+            border-radius: 8px;
+            height: fit-content;
+        }
+
+        .post-form h3 {
+            color: var(--gold-main);
+            margin-bottom: 20px;
+        }
+
+        .post-form input,
+        .post-form textarea {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 15px;
+            background: #000;
+            border: 1px solid #333;
+            color: #fff;
+            font-family: 'Inter';
+        }
+
+        .post-form button {
+            width: 100%;
+            padding: 15px;
+            background: var(--gold-main);
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+
+        .message-board {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-height: 800px;
+            overflow-y: auto;
+        }
+
+        .msg-card {
+            background: var(--msg-bg);
+            padding: 20px;
+            border-left: 3px solid var(--gold-dim);
+            animation: fadeIn 0.5s;
+            position: relative;
+        }
+
+        /* CHECKLIST ESTILOS */
+        .checklist-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .check-item {
+            background: var(--check-bg);
+            padding: 15px;
+            border: 1px solid #333;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .check-item:hover {
+            border-color: var(--gold-main);
+        }
+
+        .check-item.completed {
+            background: #0f1c0f;
+            border-color: #2d7d32;
+        }
+
+        .check-item.completed span {
+            text-decoration: line-through;
+            color: #555;
+        }
+
+        .check-box {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #555;
+            border-radius: 3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .check-item.completed .check-box {
+            background: #2d7d32;
+            border-color: #2d7d32;
+            color: #fff;
+        }
+
+        /* --- MODAL (VENTANA EMERGENTE) CORREGIDO AL 100% --- */
+        #itemModal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 5000;
+            display: none;
+            /* Controlado por JS */
+            overflow-y: auto;
+        }
+
+        .modal-inner {
+            max-width: 1200px;
+            margin: 50px auto;
+            background: #111;
+            border: 1px solid var(--gold-dim);
+            padding: 0;
+            display: grid;
+            grid-template-columns: 1fr;
+            border-radius: 8px;
+            overflow: hidden;
+            /* Animación simple y segura */
+            opacity: 0;
+            transform: scale(0.9);
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        /* Clase para activar la animación */
+        .modal-inner.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .close-btn {
+            position: fixed;
+            top: 30px;
+            right: 40px;
+            font-size: 3rem;
+            color: #fff;
+            cursor: pointer;
+            z-index: 5010;
+            transition: 0.3s;
+        }
+
+        .close-btn:hover {
+            color: var(--danger);
+            transform: rotate(90deg);
+        }
+
+        .modal-hero {
+            height: auto;
+            min-height: 250px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            border-bottom: 4px solid var(--gold-main);
+        }
+
+        .modal-content {
+            padding: 40px;
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 40px;
+            color: var(--text-bright);
+            /* FORZAR COLOR BLANCO */
+        }
+
+        .stat-panel {
+            background: #080808;
+            padding: 25px;
+            border: 1px solid #333;
+            height: fit-content;
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid #222;
+            padding: 12px 0;
+            font-family: 'Inter';
+            font-size: 0.9rem;
+            color: #fff;
+        }
+
+        .stat-label {
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .stat-val {
+            color: var(--gold-main);
+            font-weight: bold;
+            text-align: right;
+        }
+
+        .video-btn {
+            display: block;
+            width: 100%;
+            margin-top: 20px;
+            padding: 15px;
+            background: #222;
+            color: #fff;
+            text-decoration: none;
+            text-align: center;
+            font-family: 'Inter';
+            font-weight: bold;
+            border: 1px solid var(--youtube);
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .video-btn:hover {
+            background: var(--youtube);
+        }
+
+        .guide-panel h4 {
+            color: var(--gold-main);
+            font-size: 1.4rem;
+            margin: 30px 0 15px;
+            border-left: 3px solid var(--danger);
+            padding-left: 15px;
+        }
+
+        .guide-panel p {
+            color: #ddd;
+            line-height: 1.8;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        @media (max-width: 900px) {
+            .modal-content {
+                grid-template-columns: 1fr;
+            }
+
+            .community-container {
+                grid-template-columns: 1fr;
+            }
+
+            header h1 {
+                font-size: 3rem;
+            }
+        }
+
+        /* VERSIÓN MÓVIL */
+        @media (max-width: 768px) {
+            /* Mostrar el botón de menú */
+            #mobileMenuBtn { display: block !important; }
+            
+            /* Esconder la barra lateral por defecto */
+            .sidebar {
+                transform: translateX(-100%); /* La sacamos de la pantalla */
+                transition: transform 0.3s ease;
+                width: 250px; /* Un poco más ancha en móvil */
+            }
+
+            /* Clase para cuando abrimos el menú */
+            .sidebar.active {
+                transform: translateX(0); /* La volvemos a meter */
+                box-shadow: 5px 0 15px rgba(0,0,0,0.8);
+            }
+
+            /* Ajustar el contenido principal para que ocupe todo */
+            .main-content {
+                margin-left: 0;
+                width: 100%;
+                padding: 15px;
+            }
+        }
+
+        #backToTopBtn {
+            display: none; /* Oculto al principio */
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 99;
+            border: none;
+            outline: none;
+            background-color: var(--gold-main);
+            color: #000;
+            cursor: pointer;
+            padding: 15px;
+            border-radius: 50%; /* Redondo */
+            font-size: 18px;
+            box-shadow: 0 0 15px rgba(201, 169, 89, 0.5);
+            transition: 0.3s;
+        }
+
+        #backToTopBtn:hover {
+            background-color: #fff;
+            transform: scale(1.1);
+        }
+
+        /* --- ARREGLO IMÁGENES BORROSAS EN EL MODAL --- */
+        
+        .modal-img-container {
+            width: 100%;
+            background: radial-gradient(circle at center, #222 0%, #000 100%); /* Fondo "Premium" */
+            border-bottom: 2px solid var(--gold-dim);
+            text-align: center; /* Centrar la imagen */
+            padding: 20px 0;
+        }
+
+        #modalImg {
+            width: auto;       /* NO estirar a lo ancho */
+            max-width: 100%;   /* Que no se salga si es gigante */
+            height: 250px;     /* Altura fija: Ni muy grande ni muy pequeña */
+            object-fit: contain; /* LA CLAVE: Muestra la imagen entera sin recortar ni deformar */
+            
+            /* Sombra para que destaque sobre el fondo */
+            filter: drop-shadow(0 0 15px rgba(201, 169, 89, 0.3)); 
+        }
+
+        /* En móviles, la hacemos un pelín más pequeña para que quepa bien */
+        @media (max-width: 768px) {
+            #modalImg {
+                height: 180px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+
+    <nav>
+        <div class="logo">
+            <img src="img/Logo.png" alt="Logo" style="height: 40px; margin-right: 10px; vertical-align: middle;">
+            ELDEN RING ARCHIVE
+        </div>
+        <div class="nav-links">
+            <a href="#runas">Runas</a>
+            <a href="#clases">Clases</a>
+            <a href="#viales">Viales</a>
+            <a href="#piedras">Herrería</a>
+            <a href="#armas">Armas</a>
+            <a href="#jefes">Jefes</a>
+            <a href="#cuevas">Cuevas</a>
+            <a href="#" onclick="toggleDLC(true)" style="color:#ffcc00; border:1px solid #ffcc00;">★ SHADOW OF THE
+                ERDTREE</a>
+            <a href="#checklist" class="special">Checklist</a>
+            <a href="#comunidad" class="special">Comunidad</a>
+        </div>
+    </nav>
+
+    <button class="mobile-toggle" onclick="toggleMenu()">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <button id="mobileMenuBtn" onclick="toggleMobileMenu()" style="display:none; position:fixed; top:15px; left:15px; z-index:1001; background:var(--gold-main); border:none; padding:10px 15px; border-radius:4px; font-size:1.2rem; cursor:pointer;">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <div class="overlay" id="menuOverlay" onclick="toggleMenu()"></div>
+
+    <aside class="sidebar" id="mainSidebar">
+        <div class="sidebar-logo">
+            <img src="img/Logo.png" alt="Logo" style="height: 50px; margin-bottom: 10px; display: block; margin-left: auto; margin-right: auto;">
+            LA GRACIA PERDIDA
+        </div>
+
+        <a href="#" onclick="toggleDLC(true); toggleMenu()" class="highlight">★ SHADOW OF THE ERDTREE</a>
+
+        <div class="nav-group">
+            <h4>Progreso</h4>
+            <a href="#runas" onclick="toggleMenu()">Grandes Runas</a>
+            <a href="#builds" onclick="toggleMenu()">Builds Meta (OP)</a>
+            <a href="#jefes" onclick="toggleMenu()">Jefes (Bosses)</a>
+            <a href="#checklist" onclick="toggleMenu()"> Checklist</a>
+        </div>
+
+        <div class="nav-group">
+            <h4>Personaje</h4>
+            <a href="#clases" onclick="toggleMenu()">Clases Iniciales</a>
+            <a href="#viales" onclick="toggleMenu()">Médika Milagrosa</a>
+            <a href="#talismanes" onclick="toggleMenu()">Talismanes</a>
+        </div>
+
+        <div class="nav-group">
+            <h4>Combate</h4>
+            <a href="#armas" onclick="toggleMenu()">Armas Meta</a>
+            <a href="#magia" onclick="toggleMenu()">Magia y Cenizas</a>
+            <a href="#espiritus" onclick="toggleMenu()">Invocaciones</a>
+        </div>
+
+        <div class="nav-group">
+            <h4>Exploración</h4>
+            <a href="#piedras" onclick="toggleMenu()">Esferas (Piedras)</a>
+            <a href="#cuevas" onclick="toggleMenu()">Cuevas Secretas</a>
+            <a href="#maps" onclick="toggleMenu()">Mapa</a>
+        </div>
+
+        <div class="nav-group">
+            <h4>Historia</h4>
+            <a href="#npcs" onclick="toggleMenu()">Personajes</a>
+            <a href="#items" onclick="toggleMenu()">Objetos Clave</a>
+            <a href="#endings" onclick="toggleMenu()">Finales</a>
+        </div>
+
+        <div class="nav-group">
+            <h4>Social</h4>
+            <a href="#comunidad" onclick="toggleMenu()">Mesa Redonda</a>
+        </div>
+    </aside>
+
+    <header>
+        <h1 class="cinzel" style="margin-bottom: 10px;">LA GRACIA PERDIDA</h1>
+
+        <p style="letter-spacing: 3px; font-size: 1.2rem; color: #ccc; margin-top: 0;">
+            GUÍA DE ELDEN RING PASO A PASO
+        </p>
+
+    </header>
+
+
+
+    <div
+        style="text-align: center; margin: 60px 0; padding: 40px; background: rgba(255, 204, 0, 0.05); border-top: 1px solid var(--gold-dim); border-bottom: 1px solid var(--gold-dim);">
+
+        <h3 class="cinzel" style="color: var(--gold-main); margin-bottom: 30px; font-size: 1.8rem;">¿Aún no eres un
+            Sinluz?</h3>
+
+        <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 30px;">
+
+            <div style="text-align: center;">
+                <p style="color: #aaa; margin-bottom: 10px; font-size: 0.9rem;">Empieza la aventura</p>
+                <a href="TU_ENLACE_DEL_JUEGO_BASE" target="_blank"
+                    style="background: transparent; border: 2px solid var(--gold-main); color: var(--gold-main); padding: 15px 25px; font-weight: bold; text-decoration: none; border-radius: 4px; font-family: 'Inter'; display: block; transition: 0.3s;"
+                    onmouseover="this.style.background='var(--gold-main)'; this.style.color='#000'" onmouseout="this.style.background='transparent'; this.style.color='var(--gold-main)' >
+                         <i class=" fas fa-gamepad"></i> ELDEN RING (BASE)
+                </a>
+            </div>
+
+            <div style="text-align: center;">
+                <p style="color: #ffcc00; margin-bottom: 10px; font-size: 0.9rem;">¡La expansión del año!</p>
+                <a href="TU_ENLACE_DEL_DLC" target="_blank"
+                    style="background: var(--gold-main); color: #000; padding: 15px 25px; font-weight: bold; text-decoration: none; border-radius: 4px; font-family: 'Inter'; display: block; box-shadow: 0 0 15px rgba(201, 169, 89, 0.4); transition: 0.3s;"
+                    onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)' >
+                         <i class=" fas fa-shopping-cart"></i> SHADOW OF THE ERDTREE
+                </a>
+            </div>
+
+        </div>
+        <p style="margin-top: 20px; color: #666; font-size: 0.8rem;">*Enlaces de afiliado. Apoyas la web sin coste extra
+            para ti.</p>
+    </div>
+
+    <main class="container" id="mainContent">
+
+        <section id="runas">
+            <div class="section-header">
+                <h2>Las 7 Grandes Runas</h2>
+            </div>
+            <div class="grid" id="runes-grid"></div>
+        </section>
+
+        <section id="clases">
+            <div class="section-header">
+                <h2>Origen: Clases Iniciales</h2>
+            </div>
+            <div class="grid" id="classes-grid"></div>
+        </section>
+
+        <section id="viales">
+            <div class="section-header">
+                <h2>La Médika Milagrosa</h2>
+            </div>
+            <div class="grid" id="tears-grid"></div>
+        </section>
+
+        <section id="piedras">
+            <div class="section-header">
+                <h2>Esferas de Minero</h2>
+            </div>
+            <p style="margin-bottom:30px; color:#aaa;">Haz clic para ver el vídeo de ubicación.</p>
+            <div class="grid" id="stones-grid"></div>
+        </section>
+
+        <section id="talismanes">
+            <div class="section-header">
+                <h2>Talismanes Legendarios</h2>
+            </div>
+            <div class="grid" id="talismans-grid"></div>
+        </section>
+
+        <section id="espiritus">
+            <div class="section-header">
+                <h2>Cenizas de Invocación</h2>
+            </div>
+            <div class="grid" id="spirits-grid"></div>
+        </section>
+
+        <section id="armas">
+            <div class="section-header">
+                <h2>Arsenal Legendario</h2>
+            </div>
+            <div class="grid" id="weapons-preview"></div>
+            <div class="view-all-btn" onclick="toggleArsenal(true)">
+                <i class="fas fa-dungeon"></i> ABRIR BIBLIOTECA DE ARMAS (VER TODAS)
+            </div>
+        </section>
+
+        <section id="magia">
+            <div class="section-header">
+                <h2>Magia y Cenizas</h2>
+            </div>
+            <div class="grid" id="magic-grid"></div>
+        </section>
+
+        <section id="jefes">
+            <div class="section-header">
+                <h2>Semidioses y Leyendas</h2>
+            </div>
+            <div class="grid" id="bosses-grid"></div>
+        </section>
+
+        <section id="cuevas">
+            <div class="section-header">
+                <h2>Cuevas y Secretos</h2>
+            </div>
+            <div class="grid" id="caves-grid"></div>
+        </section>
+
+        <section id="npcs" class="fade-in">
+            <div class="section-header">
+                <h2 class="cinzel">NPCs y Quests</h2>
+            </div>
+            <div class="grid" id="npcs-grid"></div>
+        </section>
+
+        <section id="items" class="fade-in">
+            <div class="section-header">
+                <h2 class="cinzel">Objetos Vitales</h2>
+            </div>
+            <div class="grid" id="items-grid"></div>
+        </section>
+
+        <section id="maps" class="fade-in">
+            <div class="section-header">
+                <h2 class="cinzel">Cartografía</h2>
+            </div>
+            <div class="grid" id="maps-grid"></div>
+        </section>
+
+        <section id="endings" class="fade-in">
+            <div class="section-header">
+                <h2 class="cinzel">Destinos (Finales)</h2>
+            </div>
+            <div class="grid" id="endings-grid"></div>
+        </section>
+
+        <a href="#" onclick="toggleDLC(true)" style="color:#ffcc00; border:1px solid #ffcc00;">★ SHADOW OF THE
+            ERDTREE</a>
+        <section id="dlc">
+            <div class="section-header">
+                <h2>Shadow of the Erdtree</h2>
+            </div>
+            <div class="grid" id="dlc-grid"></div>
+        </section>
+
+        <div id="dlcPage">
+            <div class="dlc-header">
+                <div>
+                    <h2 class="cinzel"
+                        style="color:#ffcc00; font-size:2.5rem; text-shadow: 0 0 20px rgba(255, 204, 0, 0.4);">Reino de
+                        las Sombras</h2>
+                    <p style="color:#888;">Guía exclusiva de la expansión</p>
+                </div>
+                <button class="back-btn" onclick="toggleDLC(false)" style="border-color:#ffcc00; color:#ffcc00;">VOLVER
+                    A LAS TIERRAS INTERMEDIAS</button>
+            </div>
+
+            <div class="grid" id="dlc-page-grid"></div>
+        </div>
+
+        <section id="builds">
+            <div class="section-header">
+                <h2>Builds Meta (OP)</h2>
+            </div>
+            <div class="grid" id="builds-grid"></div>
+        </section>
+
+        <section id="checklist">
+            <div class="section-header">
+                <h2>Checklist de Progreso</h2>
+            </div>
+            <p style="margin-bottom:30px; color:#aaa;">Marca lo que ya has completado. Se guardará automáticamente.</p>
+            <div class="checklist-grid" id="checklistContainer">
+            </div>
+        </section>
+
+        <section id="comunidad">
+            <div class="section-header">
+                <h2>La Mesa Redonda (Comunidad)</h2>
+            </div>
+            <div class="community-container">
+                <div class="post-form">
+                    <h3>Dejar un Mensaje</h3>
+                    <input type="text" id="username" placeholder="Tu Nombre (Sinluz)">
+                    <textarea id="userMsg" rows="5" placeholder="Escribe tu pregunta o consejo..."></textarea>
+                    <button onclick="addPost()">Publicar Mensaje</button>
+                </div>
+                <div class="message-board" id="messageBoard"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <div id="fullArsenalPage">
+        <div class="arsenal-header">
+            <div>
+                <h2 class="cinzel" style="color:var(--gold-main); font-size:2.5rem;">La Armería Real</h2>
+                <p style="color:#666;">Base de datos completa</p>
+            </div>
+            <div style="display:flex; gap:20px; align-items:center;">
+                <input type="text" class="search-bar" placeholder="Buscar arma..." onkeyup="filterWeapons(this.value)">
+                <button class="back-btn" onclick="toggleArsenal(false)">CERRAR</button>
+            </div>
+        </div>
+        <div class="grid" id="full-weapons-grid"></div>
+    </div>
+
+    <div id="itemModal">
+        <div class="close-btn" onclick="closeModal()">×</div>
+        <div class="modal-inner">
+            <div class="modal-hero" id="modalHero"></div>
+            <div class="modal-content">
+                <div>
+                    <h2 class="cinzel" id="modalTitle"
+                        style="color:var(--gold-main); font-size:2.5rem; margin-bottom:5px;"></h2>
+                    <p id="modalSubtitle" style="color:#888; font-style:italic; margin-bottom:20px;"></p>
+                    <div class="stat-panel" id="modalStats"></div>
+                    <div id="videoContainer"></div>
+                </div>
+                <div class="guide-panel" id="modalGuide"></div>
+            </div>
+        </div>
+    </div>
+
+    <footer
+        style="background: #000; border-top: 2px solid var(--gold-dim); padding: 50px 20px; margin-top: 80px; text-align: center;">
+        <div style="max-width: 1000px; margin: 0 auto;">
+            <div class="logo" style="margin-bottom: 20px;">LA GRACIA PERDIDA</div>
+
+            <p style="color: #666; font-size: 0.9rem; margin-bottom: 30px;">
+                La guía definitiva para Sinluz, creada por fans para fans.<br>
+                Todas las imágenes son propiedad de FromSoftware / Bandai Namco.
+            </p>
+
+            <div style="display: flex; justify-content: center; gap: 20px; margin-bottom: 30px;">
+                <a href="#" style="color: #fff; font-size: 1.5rem; transition: 0.3s;"
+                    onmouseover="this.style.color='red'" onmouseout="this.style.color='white'">
+                    <i class="fab fa-youtube"></i>
+                </a>
+                <a href="#" style="color: #fff; font-size: 1.5rem; transition: 0.3s;"
+                    onmouseover="this.style.color='#1da1f2'" onmouseout="this.style.color='white'">
+                    <i class="fab fa-twitter"></i>
+                </a>
+                <a href="#" style="color: #fff; font-size: 1.5rem; transition: 0.3s;"
+                    onmouseover="this.style.color='#5865F2'" onmouseout="this.style.color='white'">
+                    <i class="fab fa-discord"></i>
+                </a>
+            </div>
+
+            <div
+                style="border-top: 1px solid #222; padding-top: 20px; color: #444; font-size: 0.8rem; font-family: 'Inter';">
+                &copy; 2024 Elden Archive. Designed by [Tu Nombre].
+            </div>
+        </div>
+    </footer>
+
+    <div id="mapModalOverlay" onclick="closeMapModal()" 
+         style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.95); z-index:9999; cursor:zoom-out; align-items:center; justify-content:center;">
+        
+        <img id="fullMapImage" src="img/mapa_eldenring.jpg" 
+             style="max-width:95%; max-height:95%; border: 2px solid var(--gold-main); box-shadow: 0 0 50px rgba(201, 169, 89, 0.3); transition: transform 0.3s ease;">
+        
+        <div style="position:absolute; bottom:20px; color:white; font-family:'Inter'; background:rgba(0,0,0,0.7); padding:10px 20px; border-radius:20px;">
+            Haz clic para cerrar | Rueda del ratón para Zoom (Próximamente)
+        </div>
+    </div>
+
+    <button onclick="scrollToTop()" id="backToTopBtn" title="Volver arriba">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // FUNCIÓN ANTI-IMÁGENES ROTAS
+        const handleImgError = (img) => {
+            // Si la imagen falla, ponemos el logo o una imagen genérica
+            img.src = 'img/Logo.png'; 
+            // Opcional: Si el logo también falla, ponemos un color de fondo para que no se vea feo
+            img.onerror = null; // Evita bucles infinitos
+            img.style.objectFit = 'contain';
+            img.style.padding = '10px';
+            img.style.background = '#000';
+        };
+
+        // --- MANEJO DE IMÁGENES (LEGACY) ---
+        function handleImgErrorLegacy(img) {
+            img.style.display = 'none';
+            // Elegimos un icono por defecto
+            let icon = 'fa-dragon';
+            let tag = img.parentElement.querySelector('.tag');
+            if (tag) {
+                if (tag.classList.contains('meta')) icon = 'fa-skull-crossbones';
+                if (tag.classList.contains('magic')) icon = 'fa-hat-wizard';
+                if (tag.classList.contains('class')) icon = 'fa-user-shield';
+                if (tag.classList.contains('tear')) icon = 'fa-flask';
+            }
+            img.parentElement.innerHTML += `<div class="fallback-card"><i class="fas ${icon}"></i></div>`;
+        }
+
+        function toggleArsenal(show) {
+            const page = document.getElementById('fullArsenalPage');
+            if (show) { page.style.display = 'block'; document.body.style.overflow = 'hidden'; render('weapons', 'full-weapons-grid'); }
+            else { page.style.display = 'none'; document.body.style.overflow = 'auto'; }
+        }
+
+        function filterWeapons(text) {
+            const val = text.toLowerCase();
+            const cards = document.querySelectorAll('#full-weapons-grid .card');
+            cards.forEach(card => {
+                const name = card.querySelector('h3').innerText.toLowerCase();
+                const sub = card.querySelector('p').innerText.toLowerCase();
+                card.style.display = (name.includes(val) || sub.includes(val)) ? 'block' : 'none';
+            });
+        }
+
+        // --- SISTEMA DE COMUNIDAD ---
+        let posts = JSON.parse(localStorage.getItem('eldenPosts')) || [
+            { id: 1, user: 'Melina', msg: '¡Bienvenidos a la Mesa Redonda! Dejad vuestras dudas aquí.', date: 'Hoy', replies: [] }
+        ];
+
+        function renderPosts() {
+            const board = document.getElementById('messageBoard');
+            board.innerHTML = '';
+            posts.forEach(post => {
+                let repliesHtml = '';
+                post.replies.forEach(r => { repliesHtml += `<div style="background:#111; padding:10px; margin-top:5px; color:#aaa;"><strong>${r.user}:</strong> ${r.msg}</div>`; });
+                const div = document.createElement('div');
+                div.className = 'msg-card';
+                div.innerHTML = `
+                    <div style="display:flex; justify-content:space-between; margin-bottom:5px; color:#666;">
+                        <span style="color:var(--gold-main); font-weight:bold;">${post.user}</span>
+                        <span>${post.date}</span>
+                    </div>
+                    <div style="margin-bottom:10px; color:#ddd;">${post.msg}</div>
+                    <button style="background:none; border:1px solid #444; color:#888; cursor:pointer;" onclick="addReply(${post.id})">Responder</button>
+                    <div style="margin-top:10px; padding-left:15px; border-left:1px solid #333;">${repliesHtml}</div>
+                `;
+                board.prepend(div);
+            });
+        }
+
+        function addPost() {
+            const user = document.getElementById('username').value || 'Sinluz Anónimo';
+            const msg = document.getElementById('userMsg').value;
+            if (!msg) return;
+            posts.push({ id: Date.now(), user, msg, date: new Date().toLocaleDateString(), replies: [] });
+            localStorage.setItem('eldenPosts', JSON.stringify(posts));
+            renderPosts();
+            document.getElementById('userMsg').value = '';
+        }
+
+        function addReply(postId) {
+            const replyMsg = prompt("Tu respuesta:");
+            if (!replyMsg) return;
+            const post = posts.find(p => p.id === postId);
+            if (post) {
+                post.replies.push({ user: 'Otro Sinluz', msg: replyMsg });
+                localStorage.setItem('eldenPosts', JSON.stringify(posts));
+                renderPosts();
+            }
+        }
+
+        // --- CHECKLIST ---
+        const checkItems = [
+            "Obtener Torrente", "Matar a Margit", "Matar a Godrick",
+            "Activar Gran Runa Godrick", "Academia Raya Lucaria", "Matar a Rennala",
+            "Matar a Radahn", "Entrar en Nokron", "Conseguir Lágrima Mimética", "Hoja Dactilocida (Ranni)",
+            "Matar a Rykard", "Leyndell Capital", "Matar a Morgott", "Picos de los Gigantes", "Matar Gigante de Fuego",
+            "Quemar el Árbol", "Matar Dúo Sacrodermo", "Matar a Maliketh", "Godfrey / Hoarah Loux", "Radagon / Elden Beast"
+        ];
+
+        function renderChecklist() {
+            const container = document.getElementById('checklistContainer');
+            const saved = JSON.parse(localStorage.getItem('eldenChecklist')) || {};
+            container.innerHTML = '';
+            checkItems.forEach(item => {
+                const isChecked = saved[item];
+                const div = document.createElement('div');
+                div.className = `check-item ${isChecked ? 'completed' : ''}`;
+                div.onclick = () => toggleCheck(item);
+                div.innerHTML = `<div class="check-box">${isChecked ? '✓' : ''}</div><span>${item}</span>`;
+                container.appendChild(div);
+            });
+        }
+
+        function toggleCheck(item) {
+            const saved = JSON.parse(localStorage.getItem('eldenChecklist')) || {};
+            saved[item] = !saved[item];
+            localStorage.setItem('eldenChecklist', JSON.stringify(saved));
+            renderChecklist();
+        }
+
+        // --- BASE DE DATOS MASIVA (FOTOS JEFES ARREGLADAS IGN) ---
+        const db = {
+            runes: [
+                {
+                    id: 'godrick',
+                    name: 'Gran Runa de Godrick',
+                    sub: 'La Mejor para Empezar',
+                    img: 'img/runa_godrick.jpg',
+                    stats: [{ l: 'Efecto', v: '+5 Todos los Stats' }, { l: 'Total', v: '+40 Niveles' }],
+                    guide: `
+                        <p>Al activarla con un Arco Rúnico, te da +5 en TODOS los atributos. Es brutal para el inicio del juego.</p>
+                        <br>
+                        <h4>📍 Dónde activarla (Torre Divina):</h4>
+                        <ul>
+                            <li>Torre Divina de Necrolimbo.</li>
+                            <li>Entra por la puerta principal del Castillo de Velo Tormenta y corre hacia el puente lleno de Golems gigantes (hacia el este).</li>
+                            <li>Usa el teletransportador al final del puente.</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'radahn',
+                    name: 'Gran Runa de Radahn',
+                    sub: 'Endgame Tank',
+                    img: 'img/runa_radahn.jpg',
+                    stats: [{ l: 'Vida', v: '+15%' }, { l: 'Stamina/PC', v: '+15%' }],
+                    guide: `
+                        <p>Perfecta para niveles altos donde +5 stats ya no importa tanto. Aumenta porcentualmente tu Vida, Aguante y Maná.</p>
+                        <br>
+                        <h4>📍 Dónde activarla:</h4>
+                        <ul>
+                            <li>Torre Divina de Caelid (al norte del pantano).</li>
+                            <li>Tienes que hacer parkour por las raíces y cornisas exteriores para subir. Cuidado con los soldados.</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'rykard',
+                    name: 'Gran Runa de Rykard',
+                    sub: 'Sustento Infinito',
+                    img: 'img/runa_rykard.jpg',
+                    stats: [{ l: 'Efecto', v: 'Robo de Vida' }, { l: 'Uso', v: 'Exploración' }],
+                    guide: `
+                        <p>Recuperas una gran cantidad de vida cada vez que matas a un enemigo. Te permite explorar mazmorras sin gastar viales.</p>
+                        <br>
+                        <h4>📍 Dónde activarla:</h4>
+                        <ul>
+                            <li>Torre Divina de Altus Oeste.</li>
+                            <li>Entra por la "Mina del Túnel Sellado" (donde conseguiste la Esfera de Minero 2) para salir por detrás hacia la torre.</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'morgott',
+                    name: 'Gran Runa de Morgott',
+                    sub: 'La Runa con Más Vida',
+                    img: 'img/runa_morgoptt.jpg',
+                    stats: [{ l: 'Vida Máxima', v: '+25%' }, { l: 'Uso', v: 'Jefes Difíciles' }],
+                    guide: `
+                        <p>Otorga el mayor aumento de vida del juego (más que la de Radahn). Es vital para no morir de un golpe contra Malenia o el jefe final.</p>
+                        <br>
+                        <h4>📍 Dónde activarla:</h4>
+                        <ul>
+                            <li>Torre Divina de Altus Este.</li>
+                            <li>Mismo camino que para ir al elevador de Rold (camino a los Picos de los Gigantes), pero toma el puente de la derecha. Te atacarán dos jefes (Mellizos).</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'malenia',
+                    name: 'Gran Runa de Malenia',
+                    sub: 'Riesgo / Recompensa',
+                    img: 'img/runa_malenia.jpg',
+                    stats: [{ l: 'Efecto', v: 'Recuperación' }, { l: 'Debuff', v: '-Curación Vial' }],
+                    guide: `
+                        <p>Funciona como Bloodborne: si te golpean, tienes unos segundos para devolver el golpe y recuperar la vida perdida. Pero tus frascos curan menos.</p>
+                        <br>
+                        <h4>📍 Dónde activarla:</h4>
+                        <ul>
+                            <li>Torre Divina Aislada (en medio del mar).</li>
+                            <li>Usa el teletransportador en el "Puente Divino" de Leyndell (donde está el Golem gigante) o desde la trampa del cofre en la Torre del Retorno.</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'mohg',
+                    name: 'Gran Runa de Mohg',
+                    sub: 'Buff para Invocaciones',
+                    img: 'img/runa_mohg.jpg',
+                    stats: [{ l: 'Efecto', v: 'Buff Espíritus' }, { l: 'Invasión', v: 'Mejorada' }],
+                    guide: `
+                        <p>Otorga una bendición de sangre a tus cenizas de invocación (o a los monstruos cercanos si invades). Cuando matan a alguien, te curas.</p>
+                        <br>
+                        <h4>📍 Dónde activarla:</h4>
+                        <ul>
+                            <li>Torre Divina de Altus Este (La misma que la de Morgott).</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'unborn',
+                    name: 'Runa de los Nonatos',
+                    sub: 'Renacer (Respec)',
+                    img: 'img/runa_renala.jpg',
+                    stats: [{ l: 'Uso', v: 'Cambiar Stats' }, { l: 'Item', v: 'Lágrima Larvaria' }],
+                    guide: `
+                        <p>No se puede equipar. Simplemente te permite hablar con Rennala para reasignar todos tus puntos de nivel y cambiar tu apariencia.</p>
+                        <br>
+                        <h4>📍 Ubicación:</h4>
+                        <ul>
+                            <li>Gran Biblioteca de Raya Lucaria (tras vencer a Rennala).</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                }
+            ],
+            classes: [
+                {
+                    id: 'samurai',
+                    name: 'Samurái',
+                    sub: 'Mejor Clase Destreza',
+                    img: 'img/samurai.jpg',
+                    stats: [{ l: 'Nivel', v: '9' }, { l: 'Arma', v: 'Uchigatana' }],
+                    guide: `
+                        <p>Considerada por muchos la <strong>mejor clase inicial de Elden Ring</strong>. Empiezas con la Uchigatana, una de las mejores katanas del juego que causa <strong>Sangrado (Bleed)</strong> desde el minuto 1.</p>
+                        <br>
+                        <h4>📍 Por qué elegirla:</h4>
+                        <ul>
+                            <li>Incluye un Arco Largo para atraer enemigos a distancia.</li>
+                            <li>Perfecta para evolucionar a builds de "Ríos de Sangre" o "Velo Lunar".</li>
+                            <li>La habilidad "Desenvainar" rompe la postura de los enemigos fácilmente.</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'astrologer',
+                    name: 'Astrólogo',
+                    sub: 'Mejor Clase Mago',
+                    img: 'img/astrologo.jpg',
+                    stats: [{ l: 'Nivel', v: '6' }, { l: 'Inteligencia', v: '16' }],
+                    guide: `
+                        <p>La elección definitiva para quienes quieren jugar a distancia con magia pura. Empiezas con dos hechizos y un bastón decente.</p>
+                        <br>
+                        <h4>📍 Por qué elegirla:</h4>
+                        <ul>
+                            <li>El hechizo "Guijarro de piedras refulgentes" tiene un DPS (daño por segundo) increíble para el inicio.</li>
+                            <li>La estadística de Mente e Inteligencia más alta.</li>
+                            <li>Débil cuerpo a cuerpo, pero letal a distancia.</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'vagabond',
+                    name: 'Vagante',
+                    sub: 'Tanque / Caballero',
+                    img: 'https://eldenring.wiki.fextralife.com/file/Elden-Ring/vagabond_class_elden_ring_wiki_guide_270px.png',
+                    stats: [{ l: 'Nivel', v: '9' }, { l: 'Vigor', v: '15' }],
+                    guide: `
+                        <p>La clase más resistente. Empiezas con una armadura pesada y un escudo que bloquea el 100% del daño físico. Ideal para novatos que reciben muchos golpes.</p>
+                        <br>
+                        <h4>📍 Consejo Pro:</h4>
+                        <ul>
+                            <li><strong>IMPORTANTE:</strong> Nada más empezar, quítate el casco o la alabarda. Si no, rodarás lento ("Fat Roll").</li>
+                            <li>Es la mejor base para "Quality Builds" (Fuerza + Destreza).</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'prisoner',
+                    name: 'Prisionero',
+                    sub: 'Híbrido Dex/Int',
+                    img: 'https://eldenring.wiki.fextralife.com/file/Elden-Ring/prisoner_class_elden_ring_wiki_guide_270px.png',
+                    stats: [{ l: 'Nivel', v: '9' }, { l: 'Magia', v: 'Espada Mágica' }],
+                    guide: `
+                        <p>Una clase avanzada pero muy potente. Empieza con un hechizo que carga y dispara solo, permitiéndote atacar cuerpo a cuerpo mientras casteas.</p>
+                        <br>
+                        <h4>📍 Por qué elegirla:</h4>
+                        <ul>
+                            <li>Diseñada específicamente para usar armas como el <strong>Velo Lunar</strong>.</li>
+                            <li>Estética única (casco de hierro).</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'confessor',
+                    name: 'Confesor',
+                    sub: 'Paladín (Fe/Melee)',
+                    img: 'https://eldenring.wiki.fextralife.com/file/Elden-Ring/confessor_class_elden_ring_wiki_guide_270px.png',
+                    stats: [{ l: 'Nivel', v: '10' }, { l: 'Escudo', v: '100% Físico' }],
+                    guide: `
+                        <p>La mejor opción si quieres usar encantamientos (curaciones, buffos) y espada a la vez. Es un "Agente de la Iglesia" sigiloso.</p>
+                        <br>
+                        <h4>📍 Estilo de juego:</h4>
+                        <ul>
+                            <li>Empieza con una cura de emergencia.</li>
+                            <li>Equilibrado entre fuerza y fe. Ideal para usar la Guadaña Alada o la Espada Blasfema más adelante.</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'wretch',
+                    name: 'Miserable',
+                    sub: 'Nivel 1 (Hardcore)',
+                    img: 'https://eldenring.wiki.fextralife.com/file/Elden-Ring/wretch_class_elden_ring_wiki_guide_270px.png',
+                    stats: [{ l: 'Nivel', v: '1' }, { l: 'Stats', v: '10 en Todo' }],
+                    guide: `
+                        <p>Empiezas desnudo y con un garrote. Solo para expertos o jugadores que quieren libertad total para crear su build desde cero.</p>
+                        <br>
+                        <h4>📍 La ventaja oculta:</h4>
+                        <ul>
+                            <li>Al ser nivel 1, subir los primeros niveles es muy barato.</li>
+                            <li>Es la mejor clase para "Min-Maxing" (optimizar stats al milímetro) en PvP al nivel 125/150.</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                }
+            ],
+            builds: [
+                {
+                    id: 'bleed',
+                    name: 'Samurái de Sangre',
+                    sub: 'Build Sangrado (Arcano)',
+                    img: 'https://eldenring.wiki.fextralife.com/file/Elden-Ring/white_mask_helm_elden_ring_wiki_guide_200px.png',
+                    stats: [{ l: 'Arma', v: 'Ríos de Sangre' }, { l: 'Stat', v: 'Arcano 50+' }],
+                    guide: `
+                        <p>La build más famosa y "rota" del juego. Derrite a los jefes provocando hemorragias constantes.</p>
+                        <br>
+                        <h4>🛠️ Equipamiento Clave:</h4>
+                        <ul>
+                            <li><strong>Arma:</strong> Ríos de Sangre (Mano Dcha) + Uchigatana Oculta (Mano Izq).</li>
+                            <li><strong>Casco:</strong> Máscara Blanca (Aumenta daño al sangrar).</li>
+                            <li><strong>Talismán:</strong> Exaltación del Señor de la Sangre.</li>
+                            <li><strong>Buffs:</strong> Seppuku y Llama, dame fuerza.</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'mage',
+                    name: 'Mago Oneshot (Cometa)',
+                    sub: 'Build Inteligencia Pura',
+                    img: 'https://eldenring.wiki.fextralife.com/file/Elden-Ring/lusats_glintstone_staff_weapon_elden_ring_wiki_guide_200px.png',
+                    stats: [{ l: 'Hechizo', v: 'Cometa Azur' }, { l: 'Stat', v: 'Inteligencia 80' }],
+                    guide: `
+                        <p>Diseñada para borrar a los jefes del mapa en 5 segundos sin que te toquen. El famoso "Kamehameha".</p>
+                        <br>
+                        <h4>🛠️ Equipamiento Clave:</h4>
+                        <ul>
+                            <li><strong>Bastón:</strong> Bastón de Lusat (Potencia daño, gasta más maná).</li>
+                            <li><strong>Vial:</strong> Lágrima Oculta Cerúlea (Maná infinito 15s).</li>
+                            <li><strong>Hechizo:</strong> Cometa Azur + Terra Magica.</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'paladin',
+                    name: 'Paladín Inmortal',
+                    sub: 'Build Fuerza / Fe',
+                    img: 'img/blasfema.jpg',
+                    stats: [{ l: 'Arma', v: 'Blasfema' }, { l: 'Supervivencia', v: 'Infinita' }],
+                    guide: `
+                        <p>Literalmente no puedes morir. Cada golpe te cura, y tienes defensa y daño de fuego masivo.</p>
+                        <br>
+                        <h4>🛠️ Equipamiento Clave:</h4>
+                        <ul>
+                            <li><strong>Arma:</strong> Hoja Blasfema (Su skill cura mucha vida).</li>
+                            <li><strong>Talismán:</strong> Fragmento de Alexander + Icono de Godfrey.</li>
+                            <li><strong>Encantamientos:</strong> Voto Dorado y Llama, dame fuerza.</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'bonk',
+                    name: 'Gigante Aplastador',
+                    sub: 'Build Fuerza Pura',
+                    img: 'https://eldenring.wiki.fextralife.com/file/Elden-Ring/giant-crusher_colossal_hammer_elden_ring_wiki_guide_200px.png',
+                    stats: [{ l: 'Arma', v: 'Trituradora' }, { l: 'Stat', v: 'Fuerza 99' }],
+                    guide: `
+                        <p>La estrategia es simple: saltar y golpear (Bonk). Rompe la postura de casi cualquier enemigo de 2 golpes.</p>
+                        <br>
+                        <h4>🛠️ Equipamiento Clave:</h4>
+                        <ul>
+                            <li><strong>Arma:</strong> Trituradora de Gigantes (con ceniza Determinación de Caballero Real).</li>
+                            <li><strong>Pecho:</strong> Plumas Negras (Potencia salto).</li>
+                            <li><strong>Talismán:</strong> Insignia con Garra (+Daño salto).</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                }
+            ],
+            tears: [
+                {
+                    id: 'hidden',
+                    name: 'Lágrima Oculta Cerúlea',
+                    sub: 'Maná Infinito (15s)',
+                    img: 'https://eldenring.wiki.fextralife.com/file/Elden-Ring/cerulean_hidden_tear_elden_ring_wiki_guide_200px.png',
+                    stats: [{ l: 'Efecto', v: 'Coste PC 0' }, { l: 'Combo', v: 'Cometa Azur' }],
+                    guide: `
+                        <p><strong>El objeto más roto para magos.</strong> Elimina todo consumo de maná durante 15 segundos. Te permite lanzar tus hechizos más potentes sin parar.</p>
+                        <br>
+                        <h4>📍 Ubicación:</h4>
+                        <ul>
+                            <li>Ve al <strong>Monte Gelmir</strong> (cerca de la Mansión del Volcán).</li>
+                            <li>Busca el <strong>Árbol Áureo Pequeño</strong> que está bajando por el camino del mapa (cerca de la gracia "Camino de la Iniquidad").</li>
+                            <li>Derrota al jefe: <strong>Espíritu del Árbol Ulcerado</strong>.</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'bubble',
+                    name: 'Lágrima de Cristal Opalina',
+                    sub: 'Escudo de Vida (90%)',
+                    img: 'https://eldenring.wiki.fextralife.com/file/Elden-Ring/opaline_bubbletear_elden_ring_wiki_guide_200px.png',
+                    stats: [{ l: 'Defensa', v: 'Casi Invencible' }, { l: 'Duración', v: '3 min o 1 golpe' }],
+                    guide: `
+                        <p>Crea una burbuja protectora que niega casi todo el daño del siguiente golpe que recibas. Es tu "vida extra" contra jefes que matan de un golpe.</p>
+                        <br>
+                        <h4>📍 Ubicación:</h4>
+                        <ul>
+                            <li>En la <strong>Península del Llanto</strong> (al sur de Necrolimbo).</li>
+                            <li>Ve al <strong>Árbol Áureo Pequeño</strong> situado en el centro de la península.</li>
+                            <li>Derrota al Avatar del Árbol Áureo.</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'magic',
+                    name: 'Lágrima Rota de Magia',
+                    sub: 'Buff de Daño Mágico',
+                    img: 'https://eldenring.wiki.fextralife.com/file/Elden-Ring/magic-shrouding_cracked_tear_elden_ring_wiki_guide_200px.png',
+                    stats: [{ l: 'Daño', v: '+20% Magia' }, { l: 'Duración', v: '3 Minutos' }],
+                    guide: `
+                        <p>Aumenta todo tu daño de tipo mágico en un 20%. Es obligatorio si usas bastones o armas como la Hoja de la Luna Negra.</p>
+                        <br>
+                        <h4>📍 Ubicación:</h4>
+                        <ul>
+                            <li>En <strong>Liurnia de los Lagos (Noreste)</strong>.</li>
+                            <li>Busca el Árbol Áureo Pequeño que está cerca del Mausoleo Errante (cerca de la Iglesia de los Votos).</li>
+                            <li>Derrota al Avatar del Árbol.</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'thorny',
+                    name: 'Lágrima Rota con Espinas',
+                    sub: 'Ataques Consecutivos',
+                    img: 'https://eldenring.wiki.fextralife.com/file/Elden-Ring/thorny_cracked_tear_elden_ring_wiki_guide_200px.png',
+                    stats: [{ l: 'Efecto', v: 'Daño Progresivo' }, { l: 'Meta', v: 'Dex/Sangrado' }],
+                    guide: `
+                        <p>Aumenta tu ataque cuanto más golpeas seguido. Se combina con la insignia de espada alada para hacer un daño monstruoso con armas rápidas.</p>
+                        <br>
+                        <h4>📍 Ubicación:</h4>
+                        <ul>
+                            <li>En el <strong>Campo de Nieve Consagrado</strong> (zona secreta de la nieve).</li>
+                            <li>Ve al Árbol Áureo Pequeño situado al este de "Ordina, ciudad litúrgica".</li>
+                            <li>Derrota al Avatar Putrefacto (Cuidado, causa putrefacción roja).</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                }
+            ],
+            stones: [
+                // --- PIEDRAS DE FORJA NORMALES (1-24) ---
+                {
+                    id: 's1',
+                    name: 'Esfera de Minero [1]',
+                    sub: 'Piedras Normales +3/+6',
+                    img: 'img/esferas.jpg',
+                    stats: [{ l: 'Desbloquea', v: 'Piedras [1] y [2]' }, { l: 'Zona', v: 'Liurnia' }],
+                    guide: `
+                        <p>Entrega esta esfera a las Doncellas Gemelas en la Mesa Redonda para comprar <strong>Piedras de Forja [1] y [2]</strong> de forma infinita.</p>
+                        <br>
+                        <h4>📍 Ubicación Paso a Paso:</h4>
+                        <ul>
+                            <li>Ve a la región de <strong>Liurnia de los Lagos</strong>.</li>
+                            <li>Busca la mazmorra <strong>"Mina de Cristal de Raya Lucaria"</strong> en la parte noreste del lago.</li>
+                            <li>Completa la mazmorra y derrota al jefe final: <strong>Cristaliano</strong>.</li>
+                        </ul>
+                        <br>
+                        <p><em>💡 Consejo: Los enemigos aquí son resistentes a los cortes. Usa armas contundentes (mazas) o ataques de salto, o equípate magia de piedra.</em></p>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 's2',
+                    name: 'Esfera de Minero [2]',
+                    sub: 'Piedras Normales +9/+12',
+                    img: 'img/esferas.jpg',
+                    stats: [{ l: 'Desbloquea', v: 'Piedras [3] y [4]' }, { l: 'Zona', v: 'Meseta Altus' }],
+                    guide: `
+                        <p>Desbloquea la compra ilimitada de <strong>Piedras de Forja [3] y [4]</strong>. Esencial para el mid-game.</p>
+                        <br>
+                        <h4>📍 Ubicación Paso a Paso:</h4>
+                        <ul>
+                            <li>Dirígete a la <strong>Meseta Altus</strong> (necesitas el Medallón de Dectus).</li>
+                            <li>Ve al <strong>"Túnel Sellado"</strong>, situado al sureste de la capital, bajando al lago cerca del muro exterior.</li>
+                            <li><strong>¡OJO!</strong> Esta esfera NO la tiene el jefe. Está dentro de un <strong>cofre</strong> en la primera zona secreta del túnel (golpea las paredes ilusorias).</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 's3',
+                    name: 'Esfera de Minero [3]',
+                    sub: 'Piedras Normales +15/+18',
+                    img: 'img/esferas.jpg',
+                    stats: [{ l: 'Desbloquea', v: 'Piedras [5] y [6]' }, { l: 'Zona', v: 'Picos Gigantes' }],
+                    guide: `
+                        <p>Permite comprar <strong>Piedras de Forja [5] y [6]</strong>.</p>
+                        <br>
+                        <h4>📍 Ubicación Paso a Paso:</h4>
+                        <ul>
+                            <li>Avanza hasta los <strong>Picos de los Gigantes</strong>.</li>
+                            <li>Busca las <strong>Ruinas de Zamor</strong> (justo al subir el Gran Elevador de Rold).</li>
+                            <li>Encontrarás unas escaleras que bajan a un sótano con un cofre. La esfera está dentro.</li>
+                        </ul>
+                        <br>
+                        <p><em>⚠️ Cuidado con los Caballeros de Zamor en la zona, son rápidos y hacen mucho daño de hielo.</em></p>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 's4',
+                    name: 'Esfera de Minero [4]',
+                    sub: 'Piedras Normales +21/+24',
+                    img: 'img/esferas.jpg',
+                    stats: [{ l: 'Desbloquea', v: 'Piedras [7] y [8]' }, { l: 'Zona', v: 'Farum Azula' }],
+                    guide: `
+                        <p>La última esfera para armas normales. Desbloquea <strong>Piedras de Forja [7] y [8]</strong>.</p>
+                        <br>
+                        <h4>📍 Ubicación:</h4>
+                        <ul>
+                            <li>Debes llegar a <strong>Farum Azula, la ciudad en ruinas</strong> (tras quemar el árbol).</li>
+                            <li>Derrota al jefe obligatorio: <strong>Dúo Sacrodermo</strong>.</li>
+                            <li>Soltarán la esfera automáticamente al morir.</li>
+                        </ul>
+                        <br>
+                        <p><em>💡 Estrategia: Usa bombas de sueño (Sleep Pots) para dormir a uno mientras matas al otro.</em></p>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+
+                // --- PIEDRAS SOMBRÍAS (ARMAS ESPECIALES) ---
+                {
+                    id: 'ss1',
+                    name: 'Esfera Sombría [1]',
+                    sub: 'Sombría +1 / +2',
+                    img: 'img/esferas.jpg',
+                    stats: [{ l: 'Desbloquea', v: 'Sombrías [1] y [2]' }, { l: 'Zona', v: 'Caelid' }],
+                    guide: `
+                        <p>Permite subir armas especiales (de jefes) hasta +2 rápidamente.</p>
+                        <br>
+                        <h4>📍 Ubicación:</h4>
+                        <ul>
+                            <li>Ve a la región de <strong>Caelid</strong> (pantano rojo).</li>
+                            <li>Entra en el <strong>"Túnel de Cristal de Sellia"</strong> (al noroeste del pantano).</li>
+                            <li>Derrota al jefe: <strong>Bestia de la Estrella Fugaz</strong>.</li>
+                        </ul>
+                        <br>
+                        <p><em>Es un combate difícil para nivel bajo. Se recomienda nivel 50+.</em></p>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'ss2',
+                    name: 'Esfera Sombría [2]',
+                    sub: 'Sombría +3 / +4',
+                    img: 'img/esferas.jpg',
+                    stats: [{ l: 'Desbloquea', v: 'Sombrías [3] y [4]' }, { l: 'Zona', v: 'Meseta Altus' }],
+                    guide: `
+                        <p>Permite comprar <strong>Piedras de Forja Sombrías [3] y [4]</strong>.</p>
+                        <br>
+                        <h4>📍 Ubicación:</h4>
+                        <ul>
+                            <li>Ve al <strong>"Túnel de Altus"</strong>, situado en el centro de la Meseta Altus (bosque).</li>
+                            <li>Derrota al jefe final: <strong>Dúo de Cristalianos</strong> (Lanza y Espada).</li>
+                        </ul>
+                        <br>
+                        <p><em>💡 Consejo: Usa armas contundentes para romper su postura.</em></p>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'ss3',
+                    name: 'Esfera Sombría [3]',
+                    sub: 'Sombría +5 / +6',
+                    img: 'img/esferas.jpg',
+                    stats: [{ l: 'Desbloquea', v: 'Sombrías [5] y [6]' }, { l: 'Zona', v: 'Picos Gigantes' }],
+                    guide: `
+                        <p>Desbloquea la compra de <strong>Piedras Sombrías [5] y [6]</strong>.</p>
+                        <br>
+                        <h4>📍 Ubicación:</h4>
+                        <ul>
+                            <li>En los <strong>Picos de los Gigantes</strong>, ve al lago congelado.</li>
+                            <li>Dirígete a la <strong>Primera Iglesia de Marika</strong> (al sur del lago).</li>
+                            <li>Encontrarás la esfera en un cadáver justo a la entrada de la iglesia. No hay jefe necesario, solo llegar allí.</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'ss4',
+                    name: 'Esfera Sombría [4]',
+                    sub: 'Sombría +7 / +8',
+                    img: 'img/esferas.jpg',
+                    stats: [{ l: 'Desbloquea', v: 'Sombrías [7] y [8]' }, { l: 'Zona', v: 'Farum Azula' }],
+                    guide: `
+                        <p>Permite comprar las muy escasas <strong>Piedras Sombrías [7] y [8]</strong>.</p>
+                        <br>
+                        <h4>📍 Ubicación:</h4>
+                        <ul>
+                            <li>En <strong>Farum Azula</strong>, desde la gracia "Balcón frente a la tempestad".</li>
+                            <li>Avanza y encontrarás un cadáver en el borde de un acantilado mirando hacia un templo.</li>
+                            <li>Recógela rápido antes de que te ataquen los hombres bestia.</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'ss5',
+                    name: 'Esfera Sombría [5]',
+                    sub: 'Sombría +9',
+                    img: 'img/esferas.jpg',
+                    stats: [{ l: 'Desbloquea', v: 'Sombría [9]' }, { l: 'Zona', v: 'Farum Azula' }],
+                    guide: `
+                        <p>La esfera definitiva. Permite comprar <strong>Piedras Sombrías [9]</strong> (aunque son caras).</p>
+                        <br>
+                        <h4>📍 Ubicación:</h4>
+                        <ul>
+                            <li>En <strong>Farum Azula</strong>, cerca de la gracia "Lateral del Gran Puente".</li>
+                            <li>Baja en el ascensor y entra en la sala llena de hombres bestia.</li>
+                            <li>La esfera está en el altar al fondo, custodiada por un hombre bestia, justo antes de salir hacia el dragón.</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                }
+            ],
+
+            // --- SECCIÓN OPTIMIZADA CON SEO (Copia y pega esto) ---
+
+            npcs: [
+                { 
+                    id:'ranni', name:'Ranni la Bruja', sub:'Quest Principal (Final)', img:'img/npc_ranni.jpg', 
+                    stats:[{l:'Ubicación',v:'Torre de Ranni'}, {l:'Recompensa',v:'Luna Negra'}], 
+                    guide:`
+                        <p><strong>La misión más importante de Elden Ring.</strong> Completar la quest de Ranni es obligatorio para desbloquear el final "Era de las Estrellas" y conseguir el legendario <strong>Espadón de la Luna Negra</strong>.</p>
+                        <br>
+                        <h4>📍 Pasos rápidos:</h4>
+                        <ul>
+                            <li>Encuéntrala en las <strong>Tres Hermanas</strong> (detrás de la Mansión de los Caria).</li>
+                            <li>Derrota a Radahn para abrir el paso a Nokron.</li>
+                            <li>Consigue la Hoja Dactilicida y entrégasela.</li>
+                        </ul>
+                    `, videoId:'ID_VIDEO' 
+                },
+                { 
+                    id:'alexander', name:'Alexander Puño de Hierro', sub:'Quest del Tarro', img:'img/npc_alexander.jpg', 
+                    stats:[{l:'Tipo',v:'Guerrero Jarra'}, {l:'Item',v:'Fragmento Alex.'}], 
+                    guide:`
+                        <p>Este carismático tarro te dará el <strong>mejor talismán del juego</strong> para aumentar el daño de las habilidades (+15%).</p>
+                        <br>
+                        <h4>📍 Ubicaciones Clave:</h4>
+                        <ul>
+                            <li>Limgrave (Atascado en el suelo).</li>
+                            <li>Castillo de la Melena Roja (Festival de Radahn).</li>
+                            <li>Farum Azula (Duelo final).</li>
+                        </ul>
+                    `, videoId:'ID_VIDEO' 
+                },
+                { 
+                    id:'millicent', name:'Millicent', sub:'Hija de la Putrefacción', img:'img/npc_millicent.jpg', 
+                    stats:[{l:'Lore',v:'Malenia'}, {l:'Recompensa',v:'Insignia Alada'}], 
+                    guide:`
+                        <p>Vital para builds de destreza y sangrado. Si la ayudas, conseguirás la <strong>Insignia de Espada Alada Podrida</strong>, que aumenta tu daño al atacar rápido.</p>
+                        <p>Cúrala en la Iglesia de la Plaga (Caelid) usando la Aguja de Oro Puro.</p>
+                    `, videoId:'ID_VIDEO' 
+                },
+                { 
+                    id:'melina', name:'Melina', sub:'La Doncella', img:'img/npc_melina.jpg', 
+                    stats:[{l:'Rol',v:'Subir Nivel'}, {l:'Destino',v:'Forja Gigantes'}], 
+                    guide:`
+                        <p>Tu guía en las Tierras Intermedias. Ella te entrega a <strong>Torrentera</strong> y te permite subir de nivel.</p>
+                        <p><strong>¡Cuidado!</strong> Si abrazas los Tres Dedos antes de la Forja, ella te abandonará para siempre.</p>
+                    `, videoId:'ID_VIDEO' 
+                }
+            ],
+
+            items: [
+                { 
+                    id:'mimic', name:'Lágrima Mimética', sub:'Invocación Legendaria', img:'img/lagrima_mimetica.jpg', 
+                    stats:[{l:'Coste',v:'660 Vida'}, {l:'Tier',v:'S+ (God)'}], 
+                    guide:`
+                        <p>Considerada la <strong>mejor invocación de Elden Ring</strong>. Crea un clon exacto de tu personaje que usa tus mismas armas, armadura y hechizos.</p>
+                        <p><strong>Ubicación:</strong> Se encuentra en un cofre detrás de una puerta de piedraspetra en la "Tierra Sacra de la Noche" (Nokron).</p>
+                    `, videoId:'ID_VIDEO' 
+                },
+                { 
+                    id:'shard', name:'Fragmento de Alexander', sub:'Talismán Meta', img:'img/talismas_alexander.jpg', 
+                    stats:[{l:'Efecto',v:'+15% Skill Dmg'}], 
+                    guide:`
+                        <p>El talismán obligatorio para cualquier build que use Cenizas de Guerra (como Ríos de Sangre o Velo Lunar).</p>
+                        <p>Se consigue al completar la quest de Alexander en Farum Azula.</p>
+                    `, videoId:'ID_VIDEO' 
+                },
+                { 
+                    id:'scarab', name:'Escarabeo de Oro', sub:'Farmear Runas', img:'img/talisman escarabeo.jpg', 
+                    stats:[{l:'Efecto',v:'+20% Runas'}], 
+                    guide:`
+                        <p>Objeto vital para subir de nivel rápido. Equípalo siempre justo después de matar a un jefe para ganar un extra de runas.</p>
+                        <p><strong>Ubicación:</strong> Cueva Abandonada en Caelid (necesitas resistencia a la podredumbre).</p>
+                    `, videoId:'ID_VIDEO' 
+                },
+                { 
+                    id:'larval', name:'Lágrima Larvaria', sub:'Objeto de Renacer', img:'img/larvaria.jpg', 
+                    stats:[{l:'Uso',v:'Respet Stats'}, {l:'NPC',v:'Rennala'}], 
+                    guide:`
+                        <p>¿Tu build no funciona? Entrega este objeto a <strong>Rennala</strong> en la Academia Raya Lucaria para reiniciar tus atributos desde cero.</p>
+                        <p>Son limitadas (hay unas 18 por partida), así que úsalas con sabiduría.</p>
+                    `, videoId:'ID_VIDEO' 
+                }
+            ],
+
+            endings: [
+                { 
+                    id:'ranni_end', name:'Era de las Estrellas', sub:'Final Bueno (Good Ending)', img:'img/final_ranni.jpg', 
+                    stats:[{l:'Req',v:'Quest Ranni'}, {l:'Logro',v:'Sí'}], 
+                    guide:`
+                        <p>El final más popular. Rechazas la Orden Dorada y traes una era de noche y magia junto a Ranni. Dura 1000 años.</p>
+                        <p>Para activarlo, invoca a Ranni desde la señal azul en el suelo tras derrotar al jefe final.</p>
+                    `, videoId:'ID_VIDEO' 
+                },
+                { 
+                    id:'chaos_end', name:'Señor de la Llama Frenética', sub:'Final Malo (Chaos)', img:'img/final_caos.jpg', 
+                    stats:[{l:'Req',v:'3 Dedos'}, {l:'Consecuencia',v:'Melina Enemiga'}], 
+                    guide:`
+                        <p>Quemas el mundo entero para unirlo en el caos. Es el final visualmente más espectacular.</p>
+                        <p><strong>Requisito:</strong> Debes bajar a las profundidades de Leyndell, desnudarte y dejar que los Tres Dedos te abracen.</p>
+                    `, videoId:'ID_VIDEO' 
+                },
+                { 
+                    id:'elden_end', name:'Señor del Círculo', sub:'Final Estándar', img:'img/final_trono.jpg', 
+                    stats:[{l:'Variantes',v:'4 Opciones'}, {l:'Logro',v:'Sí'}], 
+                    guide:`
+                        <p>El final por defecto. Te sientas en el trono y reparas el Círculo de Elden.</p>
+                        <p>Dependiendo de las runas que tengas (Fia, Zampaheces, Máscara Dorada), el color del cielo y la era cambiarán.</p>
+                    `, videoId:'ID_VIDEO' 
+                }
+            ],
+
+            maps: [
+                { 
+                    id:'worldmap', name:'Tierras Intermedias', sub:'Mapa Completo', img:'img/mapa_eldenring.jpg', 
+                    stats:[{l:'Resolución',v:'4K'}, {l:'Zonas',v:'Todas'}], 
+                    // AQUÍ ESTÁ EL TRUCO DEL MAPA INTERACTIVO:
+                    guide:`
+                        <p>Este es el mapa completo de las Tierras Intermedias.</p>
+                        <br>
+                        <button onclick="openMapModal()" style="background:var(--gold-main); color:black; border:none; padding:10px 20px; font-weight:bold; cursor:pointer; border-radius:4px; width:100%;">
+                            🔍 ABRIR MAPA INTERACTIVO (ZOOM)
+                        </button>
+                    `, videoId:'ID_VIDEO' 
+                }
+            ],
+
+            talismans: [
+                // --- EL MÁS BUSCADO (FARMEO) ---
+                {
+                    id: 'gold',
+                    name: 'Escarabeo de Oro',
+                    sub: '¡Vital para Farmear!',
+                    img: 'img/talisman escarabeo.jpg',
+                    stats: [{ l: 'Efecto', v: '+20% Runas' }, { l: 'Stack', v: 'Sí' }],
+                    guide: `
+                        <p>El objeto más importante para subir de nivel. Aumenta las runas obtenidas de enemigos en un 20%.</p>
+                        <br>
+                        <h4>📍 Ubicación (Cueva Abandonada):</h4>
+                        <ul>
+                            <li>Ve a <strong>Caelid</strong>. Desde la "Hoguera del Muro en Llamas", cruza el barranco usando las ramas de los árboles hacia el este.</li>
+                            <li>Entra en la <strong>Cueva Abandonada</strong> (necesitarás bolos para la putrefacción roja).</li>
+                            <li>Derrota al doble jefe: Caballero de la Putrefacción (Lanza y Hoz).</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+
+                // --- LEGENDARIOS (META BUILDS) ---
+                {
+                    id: 'alexander',
+                    name: 'Fragmento de Alexander',
+                    sub: 'El mejor Talismán',
+                    img: 'img/talismas_alexander.jpg',
+                    stats: [{ l: 'Efecto', v: '+15% Skill Dmg' }, { l: 'Peso', v: '0.9' }],
+                    guide: `
+                        <p>Aumenta enormemente el daño de las habilidades de las armas (L2/LT). Es obligatorio en el 90% de las builds finales.</p>
+                        <br>
+                        <h4>📍 Cómo conseguirlo:</h4>
+                        <ul>
+                            <li>Debes completar TODA la quest de <strong>Alexander, Puño de Hierro</strong>.</li>
+                            <li>Encuentros: Necrolimbo > Túnel Gael > Festival Radahn > Liurnia > Monte Gelmir.</li>
+                            <li>Batalla final: En <strong>Farum Azula</strong>, derrótalo en un duelo honorable para obtener su fragmento.</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'erdtree2',
+                    name: 'Favor del Árbol Áureo +2',
+                    sub: 'Legendario',
+                    img: 'img/talisman_arbol.jpg',
+                    stats: [{ l: 'Vida', v: '+4%' }, { l: 'Stamina', v: '+9.6%' }, { l: 'Carga', v: '+8%' }],
+                    guide: `
+                        <p>La mejor versión de este talismán. Otorga mucha vida, resistencia y peso de equipo. ¡Cuidado, está muy protegido!</p>
+                        <br>
+                        <h4>📍 Ubicación:</h4>
+                        <ul>
+                            <li>Solo disponible en <strong>Leyndell, Capital de Ceniza</strong> (al final del juego).</li>
+                            <li>Desde la gracia "Tierras Prohibidas", vuelve hacia atrás en el ascensor hacia la capital.</li>
+                            <li>Está en un tronco de árbol en medio de un patio lleno de <strong>Espíritus del Árbol Ulcerados</strong> (hay 3). Corre, cógelo y huye.</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'dragoncrest',
+                    name: 'Gran Escudo de Dragón',
+                    sub: 'Legendario (Defensa)',
+                    img: 'img/talisman_escudo.jpg',
+                    stats: [{ l: 'Defensa Física', v: '+20%' }, { l: 'Uso', v: 'Tanque' }],
+                    guide: `
+                        <p>Reduce todo el daño físico recibido en un 20%. Es la diferencia entre morir de dos golpes o aguantar tres.</p>
+                        <br>
+                        <h4>📍 Ubicación:</h4>
+                        <ul>
+                            <li>En el <strong>Árbol Hierático de Miquella</strong> (zona final de Malenia).</li>
+                            <li>Desde la gracia "Canal de desagüe", sal por las ramas y déjate caer al tejado de la iglesia.</li>
+                            <li>Entra por un agujero en el techo a las vigas y déjate caer sobre un cofre rodeado de plagas.</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'godfrey',
+                    name: 'Icono de Godfrey',
+                    sub: 'Legendario',
+                    img: 'img/icono_godfrey.jpg',
+                    stats: [{ l: 'Hechizos', v: 'Cargados' }, { l: 'Bonus', v: '+15%' }],
+                    guide: `
+                        <p>Aumenta el daño de hechizos y habilidades si mantienes pulsado el botón para cargarlos al máximo.</p>
+                        <br>
+                        <h4>📍 Ubicación:</h4>
+                        <ul>
+                            <li>En la <strong>Meseta Altus</strong>.</li>
+                            <li>Entra en la <strong>Cárcel Eterna del Linaje Dorado</strong> (al sur del Gran Elevador de Dectus).</li>
+                            <li>Derrota a <strong>Godefroy el Injertado</strong> (es idéntico a Godrick).</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'marika',
+                    name: 'Marca Ulcerada de Marika',
+                    sub: 'Legendario',
+                    img: 'https://eldenring.wiki.fextralife.com/file/Elden-Ring/marikas_soreseal_talisman_elden_ring_wiki_guide_200px.png',
+                    stats: [{ l: 'Stats', v: '+5 Mágicos' }, { l: 'Daño Recibido', v: '+15%' }],
+                    guide: `
+                        <p>Otorga +5 en Mente, Inteligencia, Fe y Arcano (+20 niveles gratis), pero recibes más daño. Ideal para magos glass-cannon.</p>
+                        <br>
+                        <h4>📍 Ubicación:</h4>
+                        <ul>
+                            <li>En <strong>Elphael, Tutor del Árbol Hierático</strong>.</li>
+                            <li>Necesitas una <strong>Llave de Espada Pétrea</strong>.</li>
+                            <li>Busca la puerta de niebla en la zona inferior de las murallas, donde patrullan los Revenants (los enemigos que gritan y tienen muchas manos).</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'radagon',
+                    name: 'Icono de Radagon',
+                    sub: 'Legendario',
+                    img: 'https://eldenring.wiki.fextralife.com/file/Elden-Ring/radagon_icon_talisman_elden_ring_wiki_guide_200px.png',
+                    stats: [{ l: 'Casteo', v: '+Velocidad' }, { l: 'Clase', v: 'Mago' }],
+                    guide: `
+                        <p>Reduce el tiempo de lanzamiento de hechizos. Equivale a tener +30 de Destreza virtualmente para el casteo.</p>
+                        <br>
+                        <h4>📍 Ubicación:</h4>
+                        <ul>
+                            <li>En la <strong>Academia de Raya Lucaria</strong>.</li>
+                            <li>Desde la gracia "Salón de Plenos" (Lobo Rojo), sal al patio, gira a la derecha y salta la barandilla.</li>
+                            <li>Sube la escalera de mano y entra por la ventana rota al segundo piso del salón. Está en un cofre.</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                }
+            ],
+
+            spirits: [
+                {
+                    id: 'mimic',
+                    name: 'Lágrima Mimética',
+                    sub: 'El Clon (Meta)',
+                    img: 'img/lagrima_mimetica.jpg',
+                    stats: [{ l: 'Coste', v: '660 HP' }, { l: 'Habilidad', v: 'Copia tu Build' }],
+                    guide: `
+                        <p>La invocación más fuerte del juego. Crea una copia exacta de ti mismo que usa tus armas, armadura, hechizos y objetos equipados.</p>
+                        <br>
+                        <h4>📍 Ubicación (Nokron):</h4>
+                        <ul>
+                            <li>Necesitas desbloquear <strong>Nokron, Ciudad Eterna</strong> (matando a Radahn).</li>
+                            <li>Avanza hasta la zona "Tierra Sacra de la Noche".</li>
+                            <li>Necesitas una <strong>Llave de Espada Pétrea</strong> para abrir una sala sellada antes de llegar a la gran bola de piedra. Está en el cofre.</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'tiche',
+                    name: 'Tiche, la Cuchillo Negro',
+                    sub: 'Asesina Legendaria',
+                    img: 'img/tiche.jpg',
+                    stats: [{ l: 'Coste', v: '132 PC' }, { l: 'Efecto', v: 'Quema Vida %' }],
+                    guide: `
+                        <p>Esquiva casi todo y lanza un proyectil de muerte que reduce la vida máxima del jefe y le quita vida porcentualmente. Perfecta para el Boss Final.</p>
+                        <br>
+                        <h4>📍 Ubicación:</h4>
+                        <ul>
+                            <li>Debes llegar al <strong>Altar Lunar</strong> (final de la quest de Ranni).</li>
+                            <li>Ve a la esquina noroeste del mapa, a la <strong>"Cárcel Eterna de la Jefa"</strong>.</li>
+                            <li>Vence a Alecto (es un combate 1vs1 duro, no puedes invocar).</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'finlay',
+                    name: 'Caballero Finlay',
+                    sub: 'Guerrera Legendaria',
+                    img: 'https://eldenring.wiki.fextralife.com/file/Elden-Ring/cleanrot_knight_finlay_ashes_elden_ring_wiki_guide_200px.png',
+                    stats: [{ l: 'Coste', v: '127 PC' }, { l: 'Buff', v: 'Defensa/Daño' }],
+                    guide: `
+                        <p>Una guerrera muy versátil que lanza discos sagrados a distancia y usa lanza/espada cuerpo a cuerpo. Te da un buff de defensa.</p>
+                        <br>
+                        <h4>📍 Ubicación:</h4>
+                        <ul>
+                            <li>En <strong>Elphael, Tutor del Árbol Hierático</strong>.</li>
+                            <li>Desde la gracia "Sala de Oración", sal y baja las escaleras. Salta a un arco de piedra a la derecha que lleva a una terraza.</li>
+                            <li>Está en un cofre custodiado por un Caballero Cleanrot fuerte.</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'rollo',
+                    name: 'Asesino de Augurios Rollo',
+                    sub: 'Tanque Brutal',
+                    img: 'https://eldenring.wiki.fextralife.com/file/Elden-Ring/omenkiller_rollo_ashes_elden_ring_wiki_guide_200px.png',
+                    stats: [{ l: 'Coste', v: '113 PC' }, { l: 'Daño', v: 'Fuego/Sangrado' }],
+                    guide: `
+                        <p>Un tanque que no para de atacar. Usa dos machetes para causar sangrado y escupe fuego en área. Muy bueno para limpiar grupos.</p>
+                        <br>
+                        <h4>📍 Ubicación:</h4>
+                        <ul>
+                            <li>Ve hacia la <strong>Torre Divina de Altus Este</strong> (afueras de la Capital).</li>
+                            <li>Al acercarte a la puerta de la torre, el mundo se volverá oscuro.</li>
+                            <li>Tendrás que vencer a los <strong>Mellizos Abominables</strong> para conseguir la ceniza.</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                }
+            ],
+
+            weapons: [
+                // --- TOP META (LAS MÁS BUSCADAS) ---
+                {
+                    id: 'rios',
+                    name: 'Ríos de Sangre',
+                    sub: 'Katana (Sangrado)',
+                    img: 'img/rios.jpg',
+                    stats: [{ l: 'Requisito', v: 'ARC 20' }, { l: 'Escalado', v: 'DES/ARC' }],
+                    guide: `
+                        <p>Posiblemente la katana más famosa del juego. Su habilidad "Apilador de Cadáveres" destroza a los jefes con sangrado.</p>
+                        <br>
+                        <h4>📍 Ubicación Exacta:</h4>
+                        <ul>
+                            <li>Debes llegar a los <strong>Picos de los Gigantes (Zona Este)</strong>.</li>
+                            <li>Dirígete a la <strong>Iglesia del Reposo</strong> (al sur, cerca de donde peleas contra el Gigante de Fuego).</li>
+                            <li>Al acercarte a la iglesia, te invadirá el NPC <strong>Okina, Dedo Sangriento</strong>. Mátalo para obtener el arma.</li>
+                        </ul>
+                        <br>
+                        <p><em>⚠️ Atención: Si matas al Gigante de Fuego antes que a Okina, es posible que no te invada. Ve antes del boss.</em></p>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'moonveil',
+                    name: 'Velo Lunar',
+                    sub: 'Katana Mágica',
+                    img: 'img/velolunar.jpg',
+                    stats: [{ l: 'Requisito', v: 'INT 23' }, { l: 'Clase', v: 'Mago-Guerrero' }],
+                    guide: `
+                        <p>La mejor arma para builds de Inteligencia/Destreza. Dispara ondas de luz mágica muy rápidas que rompen postura.</p>
+                        <br>
+                        <h4>📍 Ubicación:</h4>
+                        <ul>
+                            <li>Ve a Caelid, pero entra por el límite con Necrolimbo.</li>
+                            <li>Busca el <strong>"Túnel Gael"</strong> (hay una entrada trasera desde Necrolimbo y una principal desde Caelid).</li>
+                            <li>Derrota al jefe final: <strong>Dragón de Magma</strong>.</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'guts',
+                    name: 'Espadón (Guts)',
+                    sub: 'Colosal',
+                    img: 'https://eldenring.wiki.fextralife.com/file/Elden-Ring/greatsword_colossal_sword_elden_ring_wiki_guide_200px.png',
+                    stats: [{ l: 'Requisito', v: 'FUE 31' }, { l: 'Estilo', v: 'Berserk' }],
+                    guide: `
+                        <p>El homenaje a Berserk. Un trozo de hierro gigantesco capaz de aplastar a cualquier enemigo común de un golpe.</p>
+                        <br>
+                        <h4>📍 Ubicación:</h4>
+                        <ul>
+                            <li>Entra en la región de <strong>Caelid</strong> por la carretera principal del norte.</li>
+                            <li>Cerca de las "Ruinas de Caelem", verás un <strong>carruaje fúnebre abandonado</strong> rodeado de perros gigantes (T-Rex dogs).</li>
+                            <li>El arma está en el cofre trasero del carruaje. Puedes cogerla corriendo y huir sin matar a los perros.</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'blasfema',
+                    name: 'Hoja Blasfema',
+                    sub: 'Espadón (Fuego)',
+                    img: 'img/blasfema.jpg',
+                    stats: [{ l: 'Efecto', v: 'Robo de Vida' }, { l: 'Requisito', v: 'FE 21' }],
+                    guide: `
+                        <p>El "Modo Fácil" de Elden Ring. Su habilidad te cura una gran cantidad de vida cada vez que golpea.</p>
+                        <br>
+                        <h4>📍 Cómo conseguirla:</h4>
+                        <ul>
+                            <li>Completa la <strong>Mansión del Volcán</strong> y mata al semidiós <strong>Rykard, Señor de la Blasfemia</strong>.</li>
+                            <li>Obtén el "Recuerdo del Blasfemo".</li>
+                            <li>Intercámbialo con la Lectora de Dedos Enia en la Mesa Redonda.</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+
+                // --- ARMAS LEGENDARIAS (LOGRO) ---
+                {
+                    id: 'bolt',
+                    name: 'Rayo de Gransax',
+                    sub: 'Lanza Legendaria',
+                    img: 'https://eldenring.wiki.fextralife.com/file/Elden-Ring/bolt_of_gransax_spear_elden_ring_wiki_guide_200px.png',
+                    stats: [{ l: 'Alcance', v: 'Francotirador' }, { l: 'Tipo', v: 'Perdible' }],
+                    guide: `
+                        <p>Una lanza que se transforma en un rayo rojo de largo alcance. <strong>¡CUIDADO! Es un objeto perdible.</strong></p>
+                        <br>
+                        <h4>📍 Ubicación:</h4>
+                        <ul>
+                            <li>En <strong>Leyndell, Capital Real</strong> (antes de que se convierta en ceniza).</li>
+                            <li>Desde el santuario del Godfrey (sombra), baja en el ascensor y mira hacia la lanza gigante clavada en el dragón de piedra.</li>
+                            <li>Tienes que saltar a la lanza gigante y subir por ella. El arma está clavada en la lanza de piedra.</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'darkmoon',
+                    name: 'Espadón Luna Negra',
+                    sub: 'Espadón Legendario',
+                    img: 'https://eldenring.wiki.fextralife.com/file/Elden-Ring/dark_moon_greatsword_weapon_elden_ring_wiki_guide_200px.png',
+                    stats: [{ l: 'Daño', v: 'Magia/Hielo' }, { l: 'Quest', v: 'Ranni' }],
+                    guide: `
+                        <p>El regalo de bodas de Ranni. Lanza proyectiles de hielo sin coste de maná (tras activar la habilidad).</p>
+                        <br>
+                        <h4>📍 Cómo conseguirla:</h4>
+                        <ul>
+                            <li>Debes completar TODA la <strong>misión de la Bruja Ranni</strong>.</li>
+                            <li>Esto implica: Nokron, Lago de la Putrefacción y vencer a Astel.</li>
+                            <li>Al final, sube al elevador del Pozo Profundo de Ainsel hacia el "Altar Lunar". El arma está en la Catedral de Manus Celes.</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'nightflame',
+                    name: 'Noche y Llama',
+                    sub: 'Recta Legendaria',
+                    img: 'https://eldenring.wiki.fextralife.com/file/Elden-Ring/sword_of_night_and_flame_straight_sword_elden_ring_wiki_guide_200px.png',
+                    stats: [{ l: 'Requisito', v: 'INT 24 / FE 24' }, { l: 'Skill', v: 'Láser/Fuego' }],
+                    guide: `
+                        <p>Famosa por tener dos habilidades: un cometa mágico (ataque ligero) y una llamarada de fuego (ataque fuerte).</p>
+                        <br>
+                        <h4>📍 Ubicación:</h4>
+                        <ul>
+                            <li>En la <strong>Mansión de los Caria</strong> (Liurnia Norte).</li>
+                            <li>Desde la gracia "Planta baja de la mansión", sal y avanza por las murallas.</li>
+                            <li>Desde la tercera torre, mira abajo a la izquierda: salta a un tejado cercano y luego baja por una escalera de mano. Está en un cofre.</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'ruins',
+                    name: 'Espadón de las Ruinas',
+                    sub: 'Colosal Legendaria',
+                    img: 'https://eldenring.wiki.fextralife.com/file/Elden-Ring/ruins_greatsword_colossal_sword_elden_ring_wiki_guide_200px.png',
+                    stats: [{ l: 'Requisito', v: 'FUE 50' }, { l: 'Escalado', v: 'S' }],
+                    guide: `
+                        <p>Golpea el suelo con gravedad gravitacional morada.</p>
+                        <br>
+                        <h4>📍 Ubicación:</h4>
+                        <ul>
+                            <li>En el <strong>Castillo de la Melena Roja (Caelid)</strong>.</li>
+                            <li>Debes ir cuando NO esté activo el festival de Radahn (antes o después).</li>
+                            <li>Derrota al jefe doble: Guerrero Bastardo y Caballero del Crisol en la plaza.</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'marais',
+                    name: 'Espada de Marais',
+                    sub: 'Espadón Legendario',
+                    img: 'https://eldenring.wiki.fextralife.com/file/Elden-Ring/marais_executioners_sword_greatsword_elden_ring_wiki_guide_200px.png',
+                    stats: [{ l: 'Especial', v: 'Taladro' }, { l: 'Arcano', v: 'A' }],
+                    guide: `
+                        <p>Su habilidad lanza la espada como un taladro a distancia controlada con telequinesis.</p>
+                        <br>
+                        <h4>📍 Ubicación:</h4>
+                        <ul>
+                            <li>Ve al <strong>Castillo Sombrío</strong> (norte de Altus, en la zona verde venenosa).</li>
+                            <li>Derrota al jefe final del castillo: <strong>Elemer de la Zarza</strong>.</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'eclipse',
+                    name: 'Shotel del Eclipse',
+                    sub: 'Curva Legendaria',
+                    img: 'https://eldenring.wiki.fextralife.com/file/Elden-Ring/eclipse_shotel_curved_sword_elden_ring_wiki_guide_200px.png',
+                    stats: [{ l: 'Efecto', v: 'Muerte Instant' }, { l: 'Uso', v: 'PVP' }],
+                    guide: `
+                        <p>Imbuye el arma con Necroplaga. Si llenas la barra del enemigo, muere al instante.</p>
+                        <br>
+                        <h4>📍 Ubicación:</h4>
+                        <ul>
+                            <li>En el <strong>Castillo Sól</strong> (Picos de los Gigantes Norte).</li>
+                            <li>En la iglesia dentro del castillo (antes del jefe Comandante Niall).</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'goldenorder',
+                    name: 'Espadón Orden Dorada',
+                    sub: 'Espadón Legendario',
+                    img: 'https://eldenring.wiki.fextralife.com/file/Elden-Ring/golden_order_greatsword_greatsword_elden_ring_wiki_guide_200px.png',
+                    stats: [{ l: 'Daño', v: 'Sagrado' }, { l: 'Fe', v: 'B' }],
+                    guide: `
+                        <p>El arma icónica de Radagon. Crea una explosión de luz dorada.</p>
+                        <br>
+                        <h4>📍 Ubicación:</h4>
+                        <ul>
+                            <li>Campo de Nieve Consagrado (zona secreta de la nieve).</li>
+                            <li>Busca la <strong>"Cueva de los Desamparados"</strong> al este del río congelado.</li>
+                            <li>Mata al jefe final (Cruzado Bastardo) para obtenerla.</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'grafted',
+                    name: 'Hoja Injertada',
+                    sub: 'Colosal Legendaria',
+                    img: 'https://eldenring.wiki.fextralife.com/file/Elden-Ring/grafted_blade_greatsword_colossal_sword_elden_ring_wiki_guide_200px.png',
+                    stats: [{ l: 'Buff', v: '+5 Todos Stats' }, { l: 'Fuerza', v: '40' }],
+                    guide: `
+                        <p>Homenaje a Juego de Tronos. Su habilidad te aumenta todos los atributos temporalmente.</p>
+                        <br>
+                        <h4>📍 Ubicación:</h4>
+                        <ul>
+                            <li>Al sur del todo, en la Península del Llanto.</li>
+                            <li>Completa el <strong>Castillo de Morne</strong>.</li>
+                            <li>Derrota al jefe en la playa trasera: <strong>Bastardo Leonino</strong>.</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'devourer',
+                    name: 'Cetro de Devorador',
+                    sub: 'Martillo Legendario',
+                    img: 'https://eldenring.wiki.fextralife.com/file/Elden-Ring/devourers_scepter_warhammer_elden_ring_wiki_guide_200px.png',
+                    stats: [{ l: 'Skill', v: 'Robo Vida Área' }],
+                    guide: `
+                        <p>Cuidado, es muy fácil de perder si avanzas mucho.</p>
+                        <br>
+                        <h4>📍 Ubicación:</h4>
+                        <ul>
+                            <li>Lo tiene el NPC <strong>Bernahl</strong>.</li>
+                            <li>Opción A: Mátalo al inicio del juego en la "Cabaña del Señor de la Guerra" (Necrolimbo).</li>
+                            <li>Opción B: Completa su quest en la Mansión del Volcán y espera a que te invada en Farum Azula (cerca del cofre del Talismán del Antiguo Señor).</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+
+                // --- OTRAS ARMAS NOTABLES ---
+                {
+                    id: 'hand',
+                    name: 'Mano de Malenia',
+                    sub: 'Katana',
+                    img: 'https://eldenring.wiki.fextralife.com/file/Elden-Ring/hand_of_malenia_katana_elden_ring_wiki_guide_200px.png',
+                    stats: [{ l: 'Destreza', v: '48' }, { l: 'Skill', v: 'Danza del Agua' }],
+                    guide: `
+                        <p>Te permite hacer el famoso ataque de "Waterfowl Dance" de Malenia.</p>
+                        <br>
+                        <h4>📍 Cómo conseguirla:</h4>
+                        <ul>
+                            <li>Derrota a <strong>Malenia, Espada de Miquella</strong> en el Árbol Hierático.</li>
+                            <li>Canjea su recuerdo con Enia en la Mesa Redonda.</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'godskin',
+                    name: 'Pelador Sacrodermo',
+                    sub: 'Hoja Doble',
+                    img: 'https://eldenring.wiki.fextralife.com/file/Elden-Ring/godskin_peeler_twinblade_elden_ring_wiki_guide_200px.png',
+                    stats: [{ l: 'Meta', v: 'Build Sangrado' }, { l: 'Infusión', v: 'Oculto' }],
+                    guide: `
+                        <p>La mejor arma para aplicar estados alterados (sangrado/frío) usando ataque de salto.</p>
+                        <br>
+                        <h4>📍 Ubicación:</h4>
+                        <ul>
+                            <li>En la <strong>Meseta Altus</strong>, ve al "Molino de Viento" (norte).</li>
+                            <li>Sube a lo alto de la aldea y derrota al <strong>Apóstol Sacrodermo</strong>.</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'sacred',
+                    name: 'Espada Reliquia Sagrada',
+                    sub: 'Espadón Final',
+                    img: 'https://eldenring.wiki.fextralife.com/file/Elden-Ring/sacred_relic_sword_greatsword_elden_ring_wiki_guide_200px.png',
+                    stats: [{ l: 'Uso', v: 'Farmear Runas' }, { l: 'Skill', v: 'Ola Dorada' }],
+                    guide: `
+                        <p>El arma definitiva para farmear runas en el Palacio de Mohgwyn. Mata a 20 enemigos de un golpe.</p>
+                        <br>
+                        <h4>📍 Cómo conseguirla:</h4>
+                        <ul>
+                            <li>Derrota al <strong>Jefe Final del Juego (Bestia del Círculo)</strong>.</li>
+                            <li>Canjea el recuerdo con Enia.</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                }
+            ],
+
+            magic: [
+                // --- HECHIZOS (SORCERIES) ---
+                {
+                    id: 'comet',
+                    name: 'Cometa Azur',
+                    sub: 'Hechizo Legendario',
+                    img: 'https://eldenring.wiki.fextralife.com/file/Elden-Ring/comet_azur_sorcery_elden_ring_wiki_guide_200px.png',
+                    stats: [{ l: 'Requisito', v: 'INT 60' }, { l: 'Tipo', v: 'Rayo Continuo' }],
+                    guide: `
+                        <p>El famoso "Kamehameha". Es capaz de borrar la barra de vida de un jefe en segundos si se combina con la <strong>Lágrima Oculta Cerúlea</strong> (Maná infinito).</p>
+                        <br>
+                        <h4>📍 Ubicación:</h4>
+                        <ul>
+                            <li>Ve al <strong>Monte Gelmir</strong>. Debes dar toda la vuelta al volcán hasta llegar a la "Aldea del Ermitaño".</li>
+                            <li>Sigue avanzando hasta encontrar al <strong>Hechicero Primigenio Azur</strong> (un NPC que parece una piedra verde).</li>
+                            <li>Habla con él (no dice nada) y te dará el hechizo.</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'moon',
+                    name: 'Luna Negra de Ranni',
+                    sub: 'Hechizo Legendario',
+                    img: 'https://eldenring.wiki.fextralife.com/file/Elden-Ring/rannis_dark_moon_sorcery_elden_ring_wiki_guide_200px.png',
+                    stats: [{ l: 'Requisito', v: 'INT 68' }, { l: 'Efecto', v: 'Debuff Magia' }],
+                    guide: `
+                        <p>Lanza una luna fría que persigue al enemigo. Lo mejor es que <strong>reduce la resistencia mágica del enemigo</strong>, haciendo que tus siguientes ataques peguen más fuerte.</p>
+                        <br>
+                        <h4>📍 Ubicación:</h4>
+                        <ul>
+                            <li>Necesitas acceso al <strong>Altar Lunar</strong> (Final de la Quest de Ranni).</li>
+                            <li>Ve a la <strong>Torre de Chelona</strong> (al suroeste de la meseta).</li>
+                            <li>Resuelve el puzle de "buscar 3 grandes bestias sabias" (tortugas gigantes fantasmas).</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'rock',
+                    name: 'Lanzarrocas',
+                    sub: 'Hechizo de Gravedad',
+                    img: 'https://eldenring.wiki.fextralife.com/file/Elden-Ring/rock_sling_sorcery_elden_ring_wiki_guide_200px.png',
+                    stats: [{ l: 'Requisito', v: 'INT 18' }, { l: 'Uso', v: 'Romper Postura' }],
+                    guide: `
+                        <p>El mejor hechizo para el inicio y mitad del juego. Hace daño físico y rompe la postura de los jefes (stun) con facilidad.</p>
+                        <br>
+                        <h4>📍 Ubicación:</h4>
+                        <ul>
+                            <li>En <strong>Caelid</strong>, ve a las "Ruinas de la Calle de los Sabios" (en el pantano).</li>
+                            <li>Está en un cofre subterráneo, en la misma zona donde consigues el <strong>Bastón de Meteorito</strong>.</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+
+                // --- ENCANTAMIENTOS (INCANTATIONS) ---
+                {
+                    id: 'rot',
+                    name: 'Aliento Podrido',
+                    sub: 'Encantamiento Dragón',
+                    img: 'https://eldenring.wiki.fextralife.com/file/Elden-Ring/rotten_breath_incantation_elden_ring_wiki_guide_200px.png',
+                    stats: [{ l: 'Requisito', v: 'FE 15 / ARC 12' }, { l: 'Efecto', v: 'Putrefacción' }],
+                    guide: `
+                        <p>La forma más fácil de matar jefes difíciles (como Radahn). Infecta al enemigo con putrefacción roja y solo tienes que esperar a que muera.</p>
+                        <br>
+                        <h4>📍 Dónde comprarlo:</h4>
+                        <ul>
+                            <li>Catedral de la Comunión del Dragón (Caelid, Sur).</li>
+                            <li>Cuesta <strong>1 Corazón de Dragón</strong> (mata a cualquier dragón para obtenerlo).</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'vow',
+                    name: 'Voto Dorado',
+                    sub: 'Buff Esencial',
+                    img: 'https://eldenring.wiki.fextralife.com/file/Elden-Ring/golden_vow_spell_elden_ring_wiki_guide_200px.png',
+                    stats: [{ l: 'Requisito', v: 'FE 25' }, { l: 'Buff', v: '+15% Atk/Def' }],
+                    guide: `
+                        <p>El mejor buff del juego. Aumenta tu daño y tu defensa un 15% durante 80 segundos. Úsalo siempre antes de entrar a un jefe.</p>
+                        <br>
+                        <h4>📍 Ubicación:</h4>
+                        <ul>
+                            <li>En el <strong>Monte Gelmir</strong>.</li>
+                            <li>Dirígete a la "Cabaña del Olor a Cadáver" (Corpse-Stench Shack).</li>
+                            <li>Tendrás que pasar por el puente donde te invade Anastasia.</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'flamegrant',
+                    name: '¡Llama, dame fuerza!',
+                    sub: 'Buff Ofensivo',
+                    img: 'https://eldenring.wiki.fextralife.com/file/Elden-Ring/flame_grant_me_strength_incantation_elden_ring_wiki_guide_200px.png',
+                    stats: [{ l: 'Requisito', v: 'FE 15' }, { l: 'Buff', v: '+20% Físico/Fuego' }],
+                    guide: `
+                        <p>Aumenta el daño físico y de fuego un 20%. Se acumula con el Voto Dorado. Esencial para builds de fuerza o piromancia.</p>
+                        <br>
+                        <h4>📍 Ubicación:</h4>
+                        <ul>
+                            <li>En <strong>Caelid</strong>, detrás del Fuerte Gael.</li>
+                            <li>Busca entre dos carros lanzallamas (cuidado, explotan).</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+
+                // --- CENIZAS DE GUERRA (ASHES OF WAR) ---
+                {
+                    id: 'seppuku',
+                    name: 'Seppuku',
+                    sub: 'Ceniza de Guerra',
+                    img: 'https://eldenring.wiki.fextralife.com/file/Elden-Ring/ash_of_war_seppuku_elden_ring_wiki_guide_200px.png',
+                    stats: [{ l: 'Tipo', v: 'Oculto/Sangre' }, { l: 'Meta', v: 'Build Sangrado' }],
+                    guide: `
+                        <p>Clavas el arma en tu estómago para aumentar masivamente el sangrado. Obligatorio para builds de Katanas o Hojas Dobles.</p>
+                        <br>
+                        <h4>📍 Ubicación:</h4>
+                        <ul>
+                            <li>En los <strong>Picos de los Gigantes</strong>, en el lago congelado.</li>
+                            <li>Busca un <strong>escarabeo invisible</strong> que deja huellas brillantes cerca del árbol seco al este.</li>
+                            <li>Debes golpearlo calculando su ruta.</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'step',
+                    name: 'Paso del Sabueso',
+                    sub: 'Ceniza de Guerra',
+                    img: 'https://eldenring.wiki.fextralife.com/file/Elden-Ring/ash_of_war_bloodhound_step_elden_ring_wiki_guide_200px.png',
+                    stats: [{ l: 'Uso', v: 'Esquiva God' }, { l: 'Coste', v: 'Bajo PC' }],
+                    guide: `
+                        <p>Te hace invisible y te desplaza rápido. Es mucho mejor que rodar, permitiéndote esquivar ataques imposibles de jefes como Malenia.</p>
+                        <br>
+                        <h4>📍 Ubicación:</h4>
+                        <ul>
+                            <li>En <strong>Caelid (Noreste)</strong>, cerca del puente de Lenne.</li>
+                            <li>Por la noche, aparecerá un jefe "Caballería Nocturna" en el puente.</li>
+                            <li>Mátalo (puedes hacer que se caiga por el puente) para obtenerla.</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                }
+            ],
+            // === JEFES (IMÁGENES IGN) ===
+            bosses: [
+                // --- JEFES DE HISTORIA (OBLIGATORIOS Y PORTADORES) ---
+                {
+                    id: 'margit',
+                    name: 'Margit, el Augurio Caído',
+                    sub: 'Primer Gran Filtro',
+                    img: 'img/biss_margit.jpg',
+                    stats: [{ l: 'Debilidad', v: 'Sangrado/Grilletes' }, { l: 'Nivel Rec.', v: '20-25' }],
+                    guide: `
+                        <p>El jefe que enseña a jugar. Sus ataques retardados castigan el "panic roll" (rodar sin pensar).</p>
+                        <br>
+                        <h4>💡 Estrategia para ganar:</h4>
+                        <ul>
+                            <li><strong>Objeto Clave:</strong> Compra los "Grilletes de Margit" a Parches para aturdirlo 2 veces en la primera fase.</li>
+                            <li><strong>Invocación:</strong> Usa los Lobos Solitarios o la Medusa para distraerlo.</li>
+                            <li>Invoca al hechicero Rogier justo antes de la niebla.</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'godrick',
+                    name: 'Godrick el Injertado',
+                    sub: 'Señor de Velo Tormenta',
+                    img: 'img/boss_godrick.jpg',
+                    stats: [{ l: 'Recompensa', v: 'Gran Runa' }, { l: 'Fase 2', v: 'Dragón' }],
+                    guide: `
+                        <p>El semidiós más débil, pero peligroso por su fuego. "¡Contemplad, un verdadero dragón!"</p>
+                        <br>
+                        <h4>📍 Consejos de Combate:</h4>
+                        <ul>
+                            <li>En la fase 2, cuando empiece a gritar y cortarse el brazo, CORRE hacia él para ponerte a su espalda. Es el lugar más seguro.</li>
+                            <li>Salta sus ataques de terremoto (golpe al suelo) en lugar de rodar.</li>
+                            <li>Habla con la guerrera Nepheli Loux cerca de la celda aislada para invocarla.</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'rennala',
+                    name: 'Rennala, Reina de la Luna',
+                    sub: 'La Maga de Raya Lucaria',
+                    img: 'img/boss_renala.jpg',
+                    stats: [{ l: 'Resistencia', v: 'Alta a Magia' }, { l: 'Debilidad', v: 'Físico' }],
+                    guide: `
+                        <p>Un combate visualmente hermoso dividido en dos fases muy distintas. Es vital para poder renacer (cambiar stats).</p>
+                        <br>
+                        <h4>💡 Cómo vencerla:</h4>
+                        <ul>
+                            <li><strong>Fase 1:</strong> Golpea a los estudiantes que tienen un aura dorada ("cantando") para hacer caer a Rennala.</li>
+                            <li><strong>Fase 2:</strong> Es muy fácil aturdirla (stagger). Usa armas pesadas o agresivas.</li>
+                            <li>Si invoca dragones o gigantes, simplemente corre hasta que desaparezcan.</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'radahn',
+                    name: 'Radahn, Azote de las Estrellas',
+                    sub: 'Festival de Combate (Raid)',
+                    img: 'img/boss_radahn.jpg',
+                    stats: [{ l: 'Debilidad', v: 'Putrefacción Roja' }, { l: 'Mecánica', v: 'Invocar NPCs' }],
+                    guide: `
+                        <p>El combate más épico del early-mid game. Permite invocar a decenas de NPCs a la vez.</p>
+                        <br>
+                        <h4>📍 Estrategia "Queso" (Fácil):</h4>
+                        <ul>
+                            <li>No pelees cuerpo a cuerpo si te cuesta. Cabalga con Torrente resucitando a los NPCs infinitamente.</li>
+                            <li>Usa el encantamiento "Aliento Podrido" (Dragón) para infectarlo y huye hasta que muera.</li>
+                            <li>Cuidado con el meteorito en la Fase 2: corre en línea recta hacia un lado.</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'rykard',
+                    name: 'Rykard, Señor de la Blasfemia',
+                    sub: 'Gimmick Boss (Arma Especial)',
+                    img: 'img/boss_rykard.jpg',
+                    stats: [{ l: 'Arma Clave', v: 'Cazador de Serpientes' }, { l: 'Daño', v: 'Fuego/Lava' }],
+                    guide: `
+                        <p>No uses tus armas normales. Al entrar, coge la lanza <strong>"Cazador de Serpientes"</strong> a la izquierda. No necesitas stats para usarla.</p>
+                        <br>
+                        <h4>💡 Truco:</h4>
+                        <ul>
+                            <li>Mejora la lanza un poco en la herrería si te cuesta.</li>
+                            <li>El ataque especial de la lanza (L2/LT) lo aturde casi siempre. Spamea ese ataque con frascos de maná azules.</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'morgott',
+                    name: 'Morgott, Rey de los Augurios',
+                    sub: 'El Guardián de la Capital',
+                    img: 'img/boss_morgott.jpg',
+                    stats: [{ l: 'Debilidad', v: 'Grilletes Margit' }, { l: 'Requisito', v: 'Nivel 80+' }],
+                    guide: `
+                        <p>La verdadera forma de Margit. Es mucho más rápido y agresivo, mezclando espadas santas con martillos y dagas.</p>
+                        <br>
+                        <h4>📍 Consejos:</h4>
+                        <ul>
+                            <li>El objeto "Grilletes de Margit" TAMBIÉN funciona aquí en la primera fase.</li>
+                            <li>Invoca a Melina (sí, ella pelea) justo antes de la puerta. Es una gran ayuda curando y atacando.</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'giant',
+                    name: 'Gigante de Fuego',
+                    sub: 'El Portero del Final',
+                    img: 'img/boss_firegiant.jpg',
+                    stats: [{ l: 'HP', v: 'Masiva' }, { l: 'Punto Débil', v: 'Tobillo Izq / Ojo' }],
+                    guide: `
+                        <p>Uno de los jefes más odiados por su enorme vida y capacidad de rodar lejos.</p>
+                        <br>
+                        <h4>💡 Estrategia:</h4>
+                        <ul>
+                            <li><strong>Fase 1:</strong> Pégale siempre en el tobillo izquierdo (el que tiene una cuerda) hasta que se rompa.</li>
+                            <li><strong>Fase 2:</strong> Cuando se arranque la pierna, ataca a las manos o al ojo si puedes, pero lo más seguro es quedarse detrás y tener paciencia.</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'godskin',
+                    name: 'Dúo Sacrodermo',
+                    sub: 'El Muro de Farum Azula',
+                    img: 'img/boss_duo.jpg',
+                    stats: [{ l: 'Debilidad', v: 'SUEÑO (Sleep)' }, { l: 'Dificultad', v: 'Injusta' }],
+                    guide: `
+                        <p>Dos jefes a la vez que reviven si matas a uno. Es considerado uno de los combates más molestos.</p>
+                        <br>
+                        <h4>📍 La Solución Maestra (Sleep Pots):</h4>
+                        <ul>
+                            <li>Fabrica <strong>Frascos de Sueño</strong> (necesitas Lirios de Trina).</li>
+                            <li>Tírale uno al grandullón (Noble) para dormirlo.</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'maliketh',
+                    name: 'Maliketh, la Hoja Negra',
+                    sub: 'Vínculo de Farum Azula',
+                    img: 'img/maliketh.jpg',
+                    stats: [{ l: 'Debilidad', v: 'Sagrado' }, { l: 'Nivel Rec.', v: '120+' }],
+                    guide: `
+                        <p>Un jefe final con movimientos rápidos y letales. Evita el estado "mutilación" manteniendo distancia cuando carga.</p>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'godfrey',
+                    name: 'Godfrey, Primer Señor Elden',
+                    sub: 'Antiguo Señor',
+                    img: 'img/godfrey.jpg',
+                    stats: [{ l: 'Recompensa', v: 'Gran Runa' }, { l: 'Fase 2', v: 'Ilíada' }],
+                    guide: `
+                        <p>Rápido y con golpes aplastantes. Permanece a su espalda y esquiva en el momento justo tras el rugido.</p>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'radagon',
+                    name: 'Radagon de la Orden Dorada',
+                    sub: 'Combinación Final',
+                    img: 'https://oyster.ignimgs.com/mediawiki/apis.ign.com/elden-ring/a/a9/Radagon_of_the_Golden_Order.jpg',
+                    stats: [{ l: 'Debilidad', v: 'Sagrado' }, { l: 'HP', v: '13k aprox.' }],
+                    guide: `
+                        <p>Formidable en agilidad. Prefiere ataques rápidos y combos; responde con parry o esquiva hacia atrás.</p>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'beast',
+                    name: 'Bestia del Anillo',
+                    sub: 'Elden Beast (Final)',
+                    img: 'img/elden beast.jpg',
+                    stats: [{ l: 'HP', v: 'Masiva' }, { l: 'Fase', v: 'Eterea' }],
+                    guide: `
+                        <p>Combate final con movimientos espectrales; es más una coreografía que un enfrentamiento tradicional.</p>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'malenia',
+                    name: 'Malenia, La Desgarradora',
+                    sub: 'Jefa Única (Malenia)',
+                    img: 'img/malenia_boss.jpg',
+                    stats: [{ l: 'Debilidad', v: 'Parry/Poise' }, { l: 'Peligro', v: 'Alto' }],
+                    guide: `
+                        <p>Considerada la jefa más difícil. Su habilidad para curarse con cada golpe te obliga a interrumpir y esquivar perfectamente.</p>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'mohg',
+                    name: 'Mohg, Señor de la Sangre',
+                    sub: 'Culto Carmesí',
+                    img: 'img/boss_mohj.jpg',
+                    stats: [{ l: 'Debilidad', v: 'Sagrado' }, { l: 'Mecánica', v: 'Sangre' }],
+                    guide: `
+                        <p>Controla maldiciones de sangre y puede teletransportarse. Lleva resistencia alta a sangrado o usa curaciones frecuentes.</p>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'placi',
+                    name: 'Placidusax, Señor Dragón',
+                    sub: 'Recuerdo Antiguo',
+                    img: 'img/boss_placidusax.jpg',
+                    stats: [{ l: 'HP', v: '26k' }],
+                    guide: `
+                        <p>Un combate fácil si evitas sus saltos y rodillas; dispara a su cabeza cuando aterriza para daño extra.</p>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'forti',
+                    name: 'Fortissax, Guardián Lich',
+                    sub: 'Secreto (Recuerdo)',
+                    img: 'https://oyster.ignimgs.com/mediawiki/apis.ign.com/elden-ring/2/2e/Lichdragon_Fortissax.jpg',
+                    stats: [{ l: 'HP', v: '12k' }],
+                    guide: `
+                        <p>Jefe con fases y ataques mágicos; usa resistencia mágica o grandes curaciones entre fases.</p>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'astel',
+                    name: 'Astel, Nacido del Vacío',
+                    sub: 'Recuerdo',
+                    img: 'https://oyster.ignimgs.com/mediawiki/apis.ign.com/elden-ring/1/18/Astel_Naturalborn_of_the_Void.jpg',
+                    stats: [{ l: 'HP', v: '11k' }],
+                    guide: `
+                        <p>Jefe de aire y gravedad; evita volver la mirada cuando invoca rayos celestes.</p>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'ancestor',
+                    name: 'Espíritu Ancestral',
+                    sub: 'Recuerdo',
+                    img: 'https://oyster.ignimgs.com/mediawiki/apis.ign.com/elden-ring/3/3e/Regal_Ancestor_Spirit.jpg',
+                    stats: [{ l: 'HP', v: '6k' }],
+                    guide: `
+                        <p>Un adversario ágil con combos rápidos y cambios de dirección; intenta golpear tras su combo principal.</p>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                }
+            ],
+            caves: [
+                {
+                    id: 'nokron',
+                    name: 'Nokron, Ciudad Eterna',
+                    sub: 'Zona Secreta (Mimic)',
+                    img: 'https://oyster.ignimgs.com/mediawiki/apis.ign.com/elden-ring/4/4e/Nokron%2C_Eternal_City_Location.png',
+                    stats: [{ l: 'Requisito', v: 'Matar Radahn' }, { l: 'Loot', v: 'Lágrima Mimética' }],
+                    guide: `
+                        <p>Una ciudad subterránea llena de secretos. Es obligatoria para la quest de Ranni y para conseguir la invocación más fuerte del juego.</p>
+                        <br>
+                        <h4>📍 Cómo entrar:</h4>
+                        <ul>
+                            <li>Primero debes derrotar a <strong>Radahn, Azote de las Estrellas</strong> en Caelid.</li>
+                            <li>Una estrella caerá en el <strong>Necrolimbo (Este)</strong>, cerca del Fuerte Haight.</li>
+                            <li>Baja por el inmenso cráter que se ha formado en el suelo para llegar a la ciudad.</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'mohgwyn',
+                    name: 'Palacio de Mohgwyn',
+                    sub: 'El Mejor Farm de Runas',
+                    img: 'https://oyster.ignimgs.com/mediawiki/apis.ign.com/elden-ring/e/e1/Mohgwyn_Palace_Map_Fragment.jpg',
+                    stats: [{ l: 'Loot', v: '40k Runas/min' }, { l: 'Zona', v: 'Subsuelo' }],
+                    guide: `
+                        <p>El lugar definitivo para subir de nivel rápido. Aquí puedes disparar al "pájaro gigante" para que caiga por el barranco o usar la Espada Reliquia para matar a los albinaúricos.</p>
+                        <br>
+                        <h4>📍 Cómo llegar temprano:</h4>
+                        <ul>
+                            <li>Completa la quest de <strong>Varré</strong> (el primer NPC que conoces) en la Iglesia de la Rosa (Liurnia).</li>
+                            <li>Usa la "Medalla de Caballero de Sangre Pura" que te regala para teletransportarte directamente.</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'abdn',
+                    name: 'Cueva Abandonada',
+                    sub: 'Escarabeo de Oro',
+                    img: 'https://oyster.ignimgs.com/mediawiki/apis.ign.com/elden-ring/6/64/Abandoned_Cave.jpg',
+                    stats: [{ l: 'Loot', v: '+20% Runas' }, { l: 'Peligro', v: 'Putrefacción' }],
+                    guide: `
+                        <p>Esta cueva en Caelid esconde el talismán <strong>Escarabeo de Oro</strong>. El suelo está cubierto de putrefacción roja, lleva bolos o el encantamiento "Llama, límpiame".</p>
+                        <br>
+                        <h4>📍 Ubicación:</h4>
+                        <ul>
+                            <li>Desde la gracia "Muro en Llamas" en Caelid, ve hacia el este hasta el barranco.</li>
+                            <li>Cruza usando las ramas de los árboles secos hasta la cueva en la pared del acantilado.</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'fringe',
+                    name: 'Tumba del Héroe de los Aledaños',
+                    sub: 'Secreto del Inicio',
+                    img: 'https://oyster.ignimgs.com/mediawiki/apis.ign.com/elden-ring/e/e3/Fringefolk_Heros_Grave.jpg',
+                    stats: [{ l: 'Requisito', v: '2 Llaves Pétreas' }, { l: 'Loot', v: 'Favor del Árbol' }],
+                    guide: `
+                        <p>Justo donde empiezas el juego (Cementerio de los Náufragos), hay una niebla a la derecha. Es una mazmorra muy difícil con un carro asesino.</p>
+                        <br>
+                        <h4>📍 Secretos:</h4>
+                        <ul>
+                            <li>Debes correr cronometrando el movimiento del carro.</li>
+                            <li>En un punto donde el puente se estrecha, déjate caer al borde para encontrar el <strong>Talismán Favor del Árbol</strong>.</li>
+                            <li>Mata al jefe final para obtener la invocación "Caballero Proscrito Oleg".</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'castle_sol',
+                    name: 'Castillo Sól',
+                    sub: 'Acceso al Árbol Hierático',
+                    img: 'https://oyster.ignimgs.com/mediawiki/apis.ign.com/elden-ring/a/a5/Castle_Sol_Location.png',
+                    stats: [{ l: 'Jefe', v: 'Comandante Niall' }, { l: 'Loot', v: 'Medallón Secreto' }],
+                    guide: `
+                        <p>Una fortaleza helada en el norte de los Picos de los Gigantes. Es obligatoria para llegar a Malenia.</p>
+                        <br>
+                        <h4>📍 Guía Rápida:</h4>
+                        <ul>
+                            <li>Encuentra el <strong>Shotel del Eclipse</strong> (arma legendaria) en la iglesia del interior.</li>
+                            <li>Derrota al Comandante Niall para conseguir la mitad izquierda del <strong>Medallón Secreto del Árbol Hierático</strong>.</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'deeproot',
+                    name: 'Fondo de Raíz Profunda',
+                    sub: 'Final de Fia',
+                    img: 'https://oyster.ignimgs.com/mediawiki/apis.ign.com/elden-ring/5/5e/Deeproot_Depths_Location.png',
+                    stats: [{ l: 'Acceso', v: 'Ataúd' }, { l: 'Jefe', v: 'Dragón Liche' }],
+                    guide: `
+                        <p>Una zona secreta situada en las raíces del Árbol Áureo. Aquí termina la misión de Fia (la compañera de cama de muerte).</p>
+                        <br>
+                        <h4>📍 Cómo llegar:</h4>
+                        <ul>
+                            <li>Opción A: Desde el acueducto de Siofra, derrota a las Gárgolas Denodadas y métete en el ataúd de piedra al final de la cascada.</li>
+                            <li>Opción B: A través de una pared ilusoria cerca de la Llama Frenética en el subsuelo de Leyndell.</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'gaol',
+                    name: 'Cueva de la Cárcel',
+                    sub: 'Arma Regalia de Eochaid',
+                    img: 'https://oyster.ignimgs.com/mediawiki/apis.ign.com/elden-ring/c/c3/Gaol_Cave.jpg',
+                    stats: [{ l: 'Zona', v: 'Caelid' }, { l: 'Mecánica', v: 'Palancas' }],
+                    guide: `
+                        <p>Una cueva llena de celdas cerradas. Debes explorarla para abrir las palancas.</p>
+                        <br>
+                        <h4>📍 El Secreto:</h4>
+                        <ul>
+                            <li>Al completar la cueva, NO salgas por la entrada. Sal por el otro lado.</li>
+                            <li>Aparecerás en una cornisa de Necrolimbo inaccesible de otra forma, donde encontrarás la espada <strong>Regalia de Eochaid</strong> (una de las mejores armas arcanas).</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                },
+                {
+                    id: 'sellia',
+                    name: 'Túnel de Cristal de Sellia',
+                    sub: 'Trampa de Cofre',
+                    img: 'https://oyster.ignimgs.com/mediawiki/apis.ign.com/elden-ring/f/f3/Sellia_Crystal_Tunnel.jpg',
+                    stats: [{ l: 'Loot', v: 'Esfera Sombría [1]' }, { l: 'Dificultad', v: 'Alta' }],
+                    guide: `
+                        <p>Seguramente llegaste aquí porque un cofre trampa en el lago de Agheel te teletransportó. Es una zona de alto nivel.</p>
+                        <br>
+                        <h4>📍 Cómo salir y Loot:</h4>
+                        <ul>
+                            <li>Corre hacia abajo (ignorando a los enemigos ciempiés) para encontrar la gracia.</li>
+                            <li>El jefe final (Bestia de la Estrella Fugaz) suelta la <strong>Esfera de Minero de Piedra Sombría [1]</strong>.</li>
+                        </ul>
+                    `,
+                    videoId: 'ID_VIDEO_AQUI'
+                }
+            ],
+            dlc: [
+                {
+                    id: 'messmer',
+                    name: 'Messmer el Empalador',
+                    sub: 'Jefe Leyenda',
+                    img: 'img/messmer.jpg',
+                    stats: [{ l: 'HP', v: '38k' }, { l: 'Debilidad', v: 'Sangrado' }],
+                    guide: `<p>El jefe principal de la expansión. Necesitas derrotarlo para quemar el árbol de las sombras.</p><br><h4>📍 Ubicación:</h4><ul><li>Cima de la Fortaleza Sombría (Shadow Keep).</li></ul>`,
+                    videoId: 'ID_VIDEO'
+                },
+                {
+                    id: 'scadutree',
+                    name: 'Fragmento Árbol Umbrío',
+                    sub: 'Mejora Vital',
+                    img: 'img/fragmento.jpg',
+                    stats: [{ l: 'Efecto', v: '+Daño/Defensa' }, { l: 'Zona', v: 'Cruces' }],
+                    guide: `<p>Aumentan tu daño y defensa SOLO en el DLC. Búscalos en las Cruces de Miquella.</p>`,
+                    videoId: 'ID_VIDEO'
+                },
+                {
+                    id: 'milady',
+                    name: 'Milady',
+                    sub: 'Espada Ligera',
+                    img: 'https://eldenring.wiki.fextralife.com/file/Elden-Ring/milady_light_greatsword_weapon_elden_ring_shadow_of_the_erdtree_dlc_wiki_guide_200px.png',
+                    stats: [{ l: 'Moveset', v: 'Rápido' }, { l: 'Clase', v: 'Nueva' }],
+                    guide: `<p>Una espada elegante con movimientos de esgrima. Está en un cofre en lo alto de una torre en el Castillo de Ensis.</p>`,
+                    videoId: 'ID_VIDEO'
+                },
+                {
+                    id: 'backhand',
+                    name: 'Hoja de Revés',
+                    sub: 'Arma Meta',
+                    img: 'https://eldenring.wiki.fextralife.com/file/Elden-Ring/backhand_blade_weapon_elden_ring_shadow_of_the_erdtree_dlc_wiki_guide_200px.png',
+                    stats: [{ l: 'Skill', v: 'Dash Lateral' }, { l: 'Uso', v: 'PvP' }],
+                    guide: `<p>Permite esquivar y atacar a la vez. Se encuentra en un mausoleo al norte de la Llanura de las Tumbas.</p>`,
+                    videoId: 'ID_VIDEO'
+                }
+            ]
+        };
+
+        // --- MEJORA DE INTERFAZ: BUSCADOR GLOBAL Y REORDENAMIENTO ---
+        // 1. Inyectar Buscador en el Header (Hero)
+        const header = document.querySelector('header');
+        if (header) {
+            const heroSearch = document.createElement('div');
+            heroSearch.innerHTML = `
+                <div style="margin-top: 30px; position: relative;">
+                    <input type="text" id="globalSearch" placeholder="¿Qué buscas, Sinluz? (Ej: Ríos de Sangre, Malenia...)" 
+                    style="padding: 15px 25px; width: 300px; max-width: 90vw; border-radius: 30px; border: 2px solid var(--gold-main); background: rgba(0,0,0,0.8); color: #fff; font-family: 'Inter'; outline: none; box-shadow: 0 0 20px rgba(201,169,89,0.2);">
+                    <div id="searchResults" style="position: absolute; top: 110%; left: 0; width: 100%; background: #111; border: 1px solid #333; border-radius: 8px; max-height: 300px; overflow-y: auto; display: none; z-index: 100;"></div>
+                </div>
+            `;
+            header.appendChild(heroSearch);
+
+            // Lógica del buscador INTELIGENTE (Sin tildes ni mayúsculas)
+            const searchInput = document.getElementById('globalSearch');
+            const resultsBox = document.getElementById('searchResults');
+
+            // Función de respaldo: cleanTextSmart (sin tildes ni mayúsculas)
+            const cleanTextSmart = (str) => { return str.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); };
+
+            // Función para "limpiar" texto (Quitar tildes y pasar a minúsculas)
+            const cleanText = (str) => {
+                return str.normalize("NFD").replace(/[ 3020-\u036f]/g, "").toLowerCase();
+            };
+
+            if (searchInput) {
+                searchInput.addEventListener('keyup', (e) => {
+                    const rawTerm = e.target.value;
+                    const term = cleanTextSmart(rawTerm); // Limpiamos lo que escribe el usuario
+
+                    resultsBox.innerHTML = '';
+
+                    // Si escribe menos de 2 letras, ocultamos
+                    if (rawTerm.length < 2) { resultsBox.style.display = 'none'; return; }
+
+                    let matches = [];
+
+                    // Buscar en todas las categorías de la DB
+                    for (const [cat, items] of Object.entries(db)) {
+                        items.forEach(item => {
+                            // Limpiamos el nombre del objeto también antes de comparar
+                            const itemName = cleanTextSmart(item.name || '');
+                            const itemSub = cleanTextSmart(item.sub || '');
+
+                            if (itemName.includes(term) || itemSub.includes(term)) {
+                                matches.push({ ...item, cat });
+                            }
+                        });
+                    }
+
+                    if (matches.length > 0) {
+                        resultsBox.style.display = 'block';
+                        matches.slice(0, 6).forEach(m => { // Mostrar max 6 resultados
+                            const div = document.createElement('div');
+                            div.style.padding = '10px';
+                            div.style.borderBottom = '1px solid #222';
+                            div.style.cursor = 'pointer';
+                            div.style.display = 'flex';
+                            div.style.alignItems = 'center';
+                            div.style.gap = '10px';
+                            div.innerHTML = `<img src="${m.img}" style="width:35px; height:35px; object-fit:cover; border-radius:4px; border:1px solid #333;"> 
+                                             <div>
+                                                <div style="color:#e0e0e0; font-weight:bold; font-size:0.9rem;">${m.name}</div>
+                                                <div style="color:#888; font-size:0.75rem;">${m.sub}</div>
+                                             </div>`;
+
+                            // Efecto Hover en JS
+                            div.onmouseover = () => div.style.background = '#1a1a1a';
+                            div.onmouseout = () => div.style.background = 'transparent';
+
+                            div.onclick = () => { openModal(m.cat, m.id); resultsBox.style.display = 'none'; searchInput.value = ''; };
+                            resultsBox.appendChild(div);
+                        });
+                    } else {
+                        resultsBox.style.display = 'none';
+                    }
+                });
+
+                // Cerrar buscador si haces clic fuera
+                document.addEventListener('click', (e) => {
+                    if (e.target !== searchInput && e.target !== resultsBox && !resultsBox.contains(e.target)) {
+                        resultsBox.style.display = 'none';
+                    }
+                });
+            }
+        }
+
+        // 2. REORDENAR SECCIONES (El truco del DOM)
+        const main = document.getElementById('mainContent');
+        const sectionDLC = document.getElementById('dlc');
+        const sectionWeapons = document.getElementById('armas');
+        const sectionBosses = document.getElementById('jefes');
+
+        // Si existen las secciones, muévelas al principio
+        if (main && sectionDLC) main.prepend(sectionDLC); // DLC el primero
+        if (sectionWeapons && sectionDLC) sectionDLC.after(sectionWeapons); // Armas después del DLC
+        if (sectionBosses && sectionWeapons) sectionWeapons.after(sectionBosses); // Jefes después de armas
+
+        // --- RENDERIZADO GENÉRICO ---
+        function render(cat, containerId) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = '';
+            let items = db[cat];
+            if (containerId === 'weapons-preview') items = items.slice(0, 8);
+
+            items.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.onclick = () => openModal(cat, item.id);
+
+                let tagClass = 'legend';
+                if (item.sub.includes('Legendaria') || item.sub.includes('Legendario')) tagClass = 'legend';
+                else if (item.sub.includes('Sangre')) tagClass = 'meta';
+                else if (item.sub.includes('Hechizo')) tagClass = 'magic';
+                else if (item.sub.includes('Portador') || item.sub.includes('Final')) tagClass = 'god';
+                else if (item.sub.includes('Sombría') || item.sub.includes('Esfera')) tagClass = 'stone';
+                else if (item.sub === 'Legendario') tagClass = 'talisman';
+                else if (item.sub === 'Clase Inicial') tagClass = 'class';
+                else if (item.sub === 'Vial') tagClass = 'tear';
+
+                card.innerHTML = `
+                    <div class="card-img-wrap">
+                        <img src="${item.img}" loading="lazy" decoding="async" onerror="handleImgError(this)">
+                        <span class="tag ${tagClass}">${item.sub || 'Objeto'}</span>
+                    </div>
+                    <div class="card-content">
+                        <h3>${item.name}</h3>
+                        <p style="color:#666;">${item.stats[0]?.v || ''}</p>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // --- MODAL YOUTUBE ---
+        function openModal(cat, id) {
+            const item = db[cat].find(i => i.id === id);
+
+            // Reemplazar el modal-hero con la nueva estructura de imagen
+            const modalHero = document.getElementById('modalHero');
+            if (modalHero) {
+                modalHero.innerHTML = `
+                    <div class="modal-img-container">
+                        <img src="${item.img}" id="modalImg" onerror="handleImgError(this)">
+                    </div>
+                `;
+            }
+
+            // Textos
+            document.getElementById('modalTitle').innerText = item.name;
+            document.getElementById('modalSubtitle').innerText = item.sub;
+
+            // Stats
+            let stats = '';
+            if (item.stats) {
+                item.stats.forEach(s => stats += `<div class="stat-row"><span class="stat-label">${s.l}</span><span class="stat-val">${s.v}</span></div>`);
+            }
+            document.getElementById('modalStats').innerHTML = stats;
+            document.getElementById('modalGuide').innerHTML = `<h4>GUÍA</h4><div>${item.guide}</div>`;
+
+            const vidContainer = document.getElementById('videoContainer');
+            if (item.videoId && item.videoId !== 'ID_VIDEO') {
+                vidContainer.innerHTML = `<a href="https://www.youtube.com/watch?v=${item.videoId}" target="_blank" class="video-btn"><i class="fab fa-youtube"></i> VER VÍDEO GUÍA</a>`;
+            } else {
+                vidContainer.innerHTML = `<a href="https://www.youtube.com/results?search_query=Elden+Ring+${item.name}+Location" target="_blank" class="video-btn"><i class="fab fa-youtube"></i> BUSCAR GUÍA</a>`;
+            }
+
+            const modal = document.getElementById('itemModal');
+            const inner = modal.querySelector('.modal-inner');
+
+            modal.style.display = 'block';
+            void modal.offsetWidth;
+            inner.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('itemModal');
+            const inner = modal.querySelector('.modal-inner');
+            inner.classList.remove('active');
+
+            setTimeout(() => {
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+                document.getElementById('videoContainer').innerHTML = '';
+            }, 300);
+        }
+
+        function toggleDLC(show) {
+            const page = document.getElementById('dlcPage');
+            const pageGrid = document.getElementById('dlc-page-grid');
+            if (!page) return;
+            if (show) {
+                page.style.display = 'block';
+                document.body.style.overflow = 'hidden';
+                // render into the fullpage grid
+                if (pageGrid) render('dlc', 'dlc-page-grid');
+            } else {
+                page.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // --- CONTROL DEL MENÚ MÓVIL ---
+        function toggleMenu() {
+            const sidebar = document.getElementById('mainSidebar');
+            const overlay = document.getElementById('menuOverlay');
+
+            // Si la pantalla es pequeña (móvil/tablet), activamos el toggle
+            if (window.innerWidth <= 900) {
+                sidebar.classList.toggle('active');
+                overlay.classList.toggle('active');
+            }
+        }
+
+        // INIT
+        render('runes', 'runes-grid');
+        render('classes', 'classes-grid');
+        render('tears', 'tears-grid');
+        render('stones', 'stones-grid');
+        render('talismans', 'talismans-grid');
+        render('spirits', 'spirits-grid');
+        render('weapons', 'weapons-preview');
+        render('magic', 'magic-grid');
+        render('bosses', 'bosses-grid');
+        render('caves', 'caves-grid');
+        render('builds', 'builds-grid');
+        render('dlc', 'dlc-grid');
+        // Renderizar las nuevas secciones
+        render('npcs', 'npcs-grid');
+        render('items', 'items-grid');
+        render('maps', 'maps-grid');
+        render('endings', 'endings-grid');
+        renderPosts();
+        renderChecklist();
+
+        // --- LÓGICA DEL MAPA INTERACTIVO ---
+        function openMapModal() {
+            const modal = document.getElementById('mapModalOverlay');
+            modal.style.display = 'flex';
+            // Efecto de entrada suave
+            modal.style.opacity = '0';
+            setTimeout(() => modal.style.opacity = '1', 10);
+        }
+
+        function closeMapModal() {
+            document.getElementById('mapModalOverlay').style.display = 'none';
+        }
+
+        // Permitir cerrar con la tecla ESC
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeMapModal();
+        });
+
+        // BOTÓN VOLVER ARRIBA
+        const mybutton = document.getElementById("backToTopBtn");
+
+        window.onscroll = function() {scrollFunction()};
+
+        function scrollFunction() {
+            // Si baja 500px, aparece el botón
+            if (document.body.scrollTop > 500 || document.documentElement.scrollTop > 500) {
+                mybutton.style.display = "block";
+            } else {
+                mybutton.style.display = "none";
+            }
+        }
+
+        function scrollToTop() {
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        // FUNCIÓN MENÚ MÓVIL
+        function toggleMobileMenu() {
+            const sidebar = document.querySelector('.sidebar');
+            sidebar.classList.toggle('active');
+        }
+
+        // Cerrar menú al hacer clic en un enlace (para que no moleste)
+        document.querySelectorAll('.sidebar a').forEach(link => {
+            link.addEventListener('click', () => {
+                const sidebar = document.querySelector('.sidebar');
+                if (window.innerWidth <= 768) { // Solo en móvil
+                    sidebar.classList.remove('active');
+                }
+            });
+        });
+
+    </script>
+</body>
+
+</html>
